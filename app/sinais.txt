@@ -1,0 +1,32 @@
+﻿# O que o Turbo PC procura. tipo, estado, explicacao, busca (separado por TAB)
+mina	Perigo	Está minerando criptomoeda no seu PC.	stratum\+(tcp|ssl|udp)://|(^|[\\\s\"/])(xmrig|xmr-stak|nbminer|t-rex|lolminer|phoenixminer|teamredminer|gminer|cpuminer|minerd|ethminer|nanominer|srbminer[\w-]*|wildrig)(\.exe)?([\s\"]|$)|--donate-level|--coin[= ]\S+.*--url|-a(lgo)?[= ]+(rx/0|randomx|kawpow|ethash|etchash|autolykos2?)\b
+inicio	Perigo	Roda um comando embaralhado escondido. Muito usado por vírus.	(powershell|pwsh)\S*\s.*-e(nc|ncodedcommand|c)?\s+[A-Za-z0-9+/=]{40,}|FromBase64String
+inicio	Conferir	Baixa coisa da internet sozinho e executa.	DownloadString|DownloadFile|DownloadData|mshta(\.exe)?[\"\s]+(https?:|javascript:|vbscript:)|bitsadmin.*/transfer|certutil.*-urlcache|regsvr32.*https?:|(powershell|pwsh).*(iwr|irm|invoke-webrequest|invoke-restmethod|curl)\s
+site	Conferir		malwarebytes|kaspersky|virustotal|bitdefender|avast|avg\.com|\beset\b|norton|mcafee|sophos|trendmicro|windowsupdate|update\.microsoft
+nome		Driver com falha de segurança que vírus aproveita	^VulnerableDriver
+nome		O antivírus do Windows foi desligado por fora. Se foi você, tudo bem	DefenderTampering
+nome		Mexe na identificação do PC (spoofer). Comum em cheat, e vírus também usa	RemoveTPM|Spoof|HWID
+nome		Minerador de criptomoeda: usa seu PC pra dar dinheiro pros outros	CoinMiner|Miner|BitCoin
+nome		Ladrão de senhas	^PWS|Stealer|Lumma|RedLine|Vidar|Raccoon|InfoSteal|^TrojanSpy|^Spyware
+nome		Dá controle do seu PC pra outra pessoa	^Backdoor|RAT\b|Remcos|AsyncRat|NjRat|QuasarRat|^RemoteAccess
+nome		Sequestra seus arquivos e cobra resgate	^Ransom
+nome		Baixa outros vírus	^TrojanDownloader|^TrojanDropper
+nome		Ferramenta de pirataria ou trapaça: pode ser alarme falso, confere antes	^HackTool|Keygen|Crack|^GameHack|Patcher|AutoKMS
+nome		Programa chato que mostra propaganda	^PUA|^PUADl|^Adware|^BrowserModifier|^SoftwareBundler|^App:
+nome		Vírus que se espalha pros outros arquivos	^Virus|^Worm
+nome		Parece vírus pelo comportamento: pode ser alarme falso, confere antes	!ml|Wacatac|!MTB|^Behavior|Wacapew|Bearfoos|Sabsik
+nome		Vírus disfarçado de programa normal	^Trojan|^Exploit
+jogo		Densidade de população mais baixa ajuda bastante quando o processador é o gargalo (trânsito e pedestres).	^FiveM|Grand Theft Auto V|^GTA ?V
+jogo		MSAA mais baixo e sombra no médio dão o maior ganho. Deixa o NVIDIA Reflex ligado, se tiver.	Counter-Strike
+jogo		Liga a renderização com vários núcleos e deixa material, detalhe e interface no baixo.	VALORANT
+jogo		Modo de renderização em Desempenho: é a opção que mais aumenta o FPS em PC fraco.	Fortnite
+jogo		O mod Sodium (com Fabric) aumenta muito o FPS sem mudar o visual.	Minecraft
+jogo		Tira a qualidade gráfica do automático e baixa até ficar liso.	Roblox
+jogo		Desliga sombra e deixa efeitos no médio: ajuda na luta de time.	League of Legends
+jogo		Desliga o cabelo em fios (strand hair): é pesado e quase não aparece durante a partida.	EA SPORTS FC|^FC ?2\d|FIFA
+jogo		Desliga o streaming de textura sob demanda e deixa a meta de VRAM em 80%.	Call of Duty|Warzone
+jogo		Densidade de multidão no baixo alivia o processador. Reflexo em tela no baixo alivia a placa.	Cyberpunk
+jogo		MSAA desligado, física da água e volumétricos no médio: são os três que mais pesam.	Red Dead Redemption 2
+jogo		Sombra, pós-processamento e efeitos no muito baixo. Textura pode ficar no médio.	PUBG
+jogo		Sombra e qualidade da água no mínimo ajudam muito em base cheia.	Rust$
+jogo		Espera terminar de montar os shaders no menu antes de jogar, senão trava muito.	The Last of Us
