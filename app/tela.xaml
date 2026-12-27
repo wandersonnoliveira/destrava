@@ -94,7 +94,7 @@
       <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition Height="96"/><RowDefinition Height="*"/><RowDefinition Height="42"/></Grid.RowDefinitions>
       <Grid x:Name="Topo" Background="Transparent">
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <TextBlock Text="Destrava" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/><TextBlock x:Name="TxtVersao" Text="" Style="{StaticResource Fraco}" FontSize="12" VerticalAlignment="Center" Margin="7,3,0,0"/>
+          <TextBlock Text="Destrava" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/><Button x:Name="TxtVersao" Content="" Style="{StaticResource Botao}" Background="Transparent" Foreground="#A3A9AD" FontSize="12" Padding="8,4" Margin="4,3,0,0" VerticalAlignment="Center" ToolTip="Clica pra buscar atualização"/>
           <Ellipse x:Name="Bolinha" Width="9" Height="9" Fill="#6B7175" VerticalAlignment="Center" Margin="18,2,7,0"/>
           <TextBlock x:Name="TxtStatus" Text="Medindo" Style="{StaticResource Fraco}" VerticalAlignment="Center" Margin="0,2,0,0"/>
         </StackPanel>
@@ -159,10 +159,12 @@
 
       <Grid x:Name="PainelTrab" Grid.Row="2" Margin="0,16,0,6" Visibility="Collapsed"><Grid.RenderTransform><TranslateTransform x:Name="DeslizaTrab"/></Grid.RenderTransform>
         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-        <DockPanel Margin="0,0,0,14">
+        <StackPanel><DockPanel Margin="0,0,0,14">
           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0,0,0">
             <Button x:Name="BtnParar" Content="Parar" Style="{StaticResource Botao}"/>
             <Button x:Name="BtnVoltar" Content="Voltar" Style="{StaticResource Botao}" Visibility="Collapsed"/>
+            <Button x:Name="BtnCapa" Content="Trocar capa" Style="{StaticResource Botao}" Margin="8,0,0,0" Visibility="Collapsed"/>
+            <Button x:Name="BtnTudo" Content="Marcar tudo" Style="{StaticResource Botao}" Margin="8,0,0,0" Visibility="Collapsed"/>
             <Button x:Name="BtnOriginal" Content="Reverter" Style="{StaticResource Botao}" Margin="8,0,0,0" Visibility="Collapsed"/>
             <Button x:Name="BtnAtualizar" Content="Baixar e instalar" Style="{StaticResource Botao}" Background="#4E7668" Margin="8,0,0,0" Visibility="Collapsed"/>
           </StackPanel>
@@ -176,6 +178,12 @@
             <TextBlock x:Name="TxtEtapa" Text="" Style="{StaticResource Fraco}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="38"/>
           </StackPanel>
         </DockPanel>
+        <Border x:Name="Nota" CornerRadius="14" Background="#E625282B" BorderThickness="1.5" Padding="20,15" Margin="0,0,6,12" Visibility="Collapsed"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center" Margin="0,0,20,0"><TextBlock x:Name="NotaTit" FontSize="22" FontWeight="Bold" TextWrapping="Wrap"/><TextBlock x:Name="NotaSub" Style="{StaticResource Fraco}" FontSize="12.5" TextWrapping="Wrap" Margin="0,5,0,0"/></StackPanel>
+          <ItemsControl x:Name="NotaLista" Grid.Column="1" VerticalAlignment="Center"><ItemsControl.ItemTemplate><DataTemplate>
+            <StackPanel Margin="0,5"><DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding E}" Foreground="{Binding C}" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="{Binding N}" FontWeight="SemiBold" FontSize="13"/><TextBlock Text="{Binding X}" Style="{StaticResource Fraco}" FontSize="12" Margin="8,1,0,0" TextTrimming="CharacterEllipsis"/></DockPanel>
+              <Grid Height="7" Margin="0,5,0,0"><Border Background="#34383C" CornerRadius="3.5"/><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="{Binding P}"/><ColumnDefinition Width="{Binding R}"/></Grid.ColumnDefinitions><Border Background="{Binding C}" CornerRadius="3.5" RenderTransformOrigin="0,0.5"><Border.RenderTransform><ScaleTransform/></Border.RenderTransform><Border.Triggers><EventTrigger RoutedEvent="FrameworkElement.Loaded"><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0" To="1" Duration="0:0:1.1"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></EventTrigger></Border.Triggers></Border></Grid></Grid></StackPanel>
+          </DataTemplate></ItemsControl.ItemTemplate></ItemsControl></Grid></Border></StackPanel>
         <ListBox x:Name="ListaFeita" Grid.Row="1" Background="Transparent" BorderThickness="0" Foreground="#F1F3F2" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
           <ListBox.ItemTemplate><DataTemplate>
             <Border Background="#25282B" CornerRadius="10" Padding="14,9" Margin="0,0,6,6">
