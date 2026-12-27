@@ -1206,6 +1206,17 @@ function Ler-Scanner([string]$t) {
     }
     @{ Itens=@($l); Limpo=($t -match 'No infection found'); Achou=($t -match 'Threat detected:'); Fim=($t -match 'Finished On') }
 }
+function Listar-Do-Scanner($v) {
+    foreach ($x in $v.Itens) { if ($x.Caminho) { Novo-Achado $x.Caminho 'arquivo' (Split-Path $x.Caminho -Leaf) "$(Traduzir-Ameaca $x.Ameaca) ($($x.Ameaca))." $x.Caminho 'Perigo' ([bool](Test-Path -LiteralPath $x.Caminho)) 'scanner' } else { Novo-Achado "scanner|$($x.Outro)" 'aviso' $x.Ameaca (Traduzir-Ameaca $x.Ameaca) $x.Outro $(if ($x.Ameaca -match 'DefenderTampering') {'Conferir'} else {'Perigo'}) $false } }
+}
+function Texto-Do-Log { $l=Join-Path $env:SystemRoot 'debug\msert.log'; if (Test-Path -LiteralPath $l) { $t=[IO.File]::ReadAllText($l); if ($t.Contains([string][char]0)) { $t=[Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes($l)) }; $t } }
+function Tem-Ultimo { try { @((Ler-Scanner "$(Texto-Do-Log)").Itens | Where-Object { $_.Caminho -and (Test-Path -LiteralPath $_.Caminho) }).Count } catch { 0 } }
+# mostra de novo o que a ultima leitura dos discos achou e ainda esta no PC
+function Ultimo-Resultado {
+    $global:Sync.Virus=[hashtable]::Synchronized(@{}); $script:Rel=New-Object System.Collections.ArrayList; $v=Ler-Scanner "$(Texto-Do-Log)"
+    $v.Itens=@($v.Itens | Where-Object { $_.Caminho -and (Test-Path -LiteralPath $_.Caminho) }); Listar-Do-Scanner $v
+    Etapa 100 ''; "$($v.Itens.Count) item(ns) da última leitura dos discos ainda estão no PC."
+}
 function Rodar-Scanner {
     $pasta=Join-Path $script:Pasta 'baixados'; $arq=Join-Path $pasta 'msert.exe'; $log=Join-Path $env:SystemRoot 'debug\msert.log'; $p=$null
     try {
@@ -1223,7 +1234,7 @@ function Rodar-Scanner {
         if (-not (Test-Path -LiteralPath $log) -or (Get-Item -LiteralPath $log).LastWriteTime -le $antes) { throw "O scanner fechou sem deixar resultado (código $($p.ExitCode))." }
         $t=[IO.File]::ReadAllText($log); if ($t.Contains([string][char]0)) { $t=[Text.Encoding]::Unicode.GetString([IO.File]::ReadAllBytes($log)) }
         $v=Ler-Scanner $t; [void]$script:Rel.Add(''); [void]$script:Rel.Add("== Scanner da Microsoft (código $($p.ExitCode))"); $j=$t.LastIndexOf('Started On'); [void]$script:Rel.Add($t.Substring([Math]::Max(0,$j)))
-        foreach ($x in $v.Itens) { if ($x.Caminho) { Novo-Achado $x.Caminho 'arquivo' (Split-Path $x.Caminho -Leaf) "$(Traduzir-Ameaca $x.Ameaca) ($($x.Ameaca))." $x.Caminho 'Perigo' ([bool](Test-Path -LiteralPath $x.Caminho)) } else { Novo-Achado "scanner|$($x.Outro)" 'aviso' $x.Ameaca (Traduzir-Ameaca $x.Ameaca) $x.Outro $(if ($x.Ameaca -match 'DefenderTampering') {'Conferir'} else {'Perigo'}) $false } }
+        Listar-Do-Scanner $v
         if ($v.Itens.Count) { Mostrar 'msert' $null "Achou $($v.Itens.Count) item(ns). Estão na lista." 'Terminou'; return '' }
         if ($v.Limpo -and -not $v.Achou) { Mostrar 'msert' $null 'Leu todos os discos e não achou ameaça.' 'Limpo'; return '' }
         throw 'O scanner terminou, mas não consegui entender o resultado. Está guardado no virus.txt.'
@@ -1259,12 +1270,13 @@ function Cortar-Ligacoes([string]$c) {
     foreach ($t in @(Get-ScheduledTask -ErrorAction SilentlyContinue)) { foreach ($a in @($t.Actions)) { if ($a.Execute -and [Environment]::ExpandEnvironmentVariables("$($a.Execute)").Trim('" ') -eq $c -and "$($t.State)" -ne 'Disabled') { try { Parar-Tarefa $t.TaskPath $t.TaskName } catch {} } } }
     foreach ($k in @(Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' -ErrorAction SilentlyContinue)) { $l="$($k.GetValue('ImagePath'))"; if ($l -and [int]$k.GetValue('Start',4) -ne 4 -and (Tirar-Caminho $l) -eq $c) { try { Parar-Servico $k.PSChildName } catch {} } }
 }
-function Pode-Tirar([string]$c) {
+function Pode-Tirar([string]$c,[bool]$doScanner=$false) {
     if (Do-Turbo $c) { throw 'É do próprio Destrava.' }
     if (-not (Test-Path -LiteralPath $c -PathType Leaf)) { throw 'O arquivo não está mais lá.' }
     if ($c -like "$env:SystemRoot\*" -and $script:NomesWin -contains [IO.Path]::GetFileNameWithoutExtension($c)) { throw 'É uma peça do Windows, no lugar certo. Não mexo.' }
     if ($c -like "$env:SystemRoot\*" -and -not (Assinatura-Funciona)) { throw 'O Windows não está conferindo assinaturas neste PC. Por segurança não mexo na pasta dele.' }
-    if ((Assinatura $c) -eq 'microsoft') { throw 'É um arquivo original da Microsoft. Não mexo.' }
+    # se o proprio scanner da Microsoft acusou, o selo dela no arquivo nao protege
+    if (-not $doScanner -and (Assinatura $c) -eq 'microsoft') { throw 'É um arquivo original da Microsoft. Não mexo.' }
     if ($c -like "$env:SystemRoot\*" -and (Assinatura $c) -eq 'ilegivel') { throw 'Está na pasta do Windows e não deu pra ler a assinatura. Não mexo.' }
 }
 function Forcar-Arquivo([string]$c,[string]$dest) {
@@ -1292,7 +1304,7 @@ function Remover-Ameacas {
         try {
             $e=$a.Extra; $onde=''; $d=$false
             if ($a.Tipo -eq 'arquivo') {
-                Pode-Tirar $id; foreach ($x in @(Cortar-Ligacoes $id)) { if ($x) { [void]$lig.Add($x) } }
+                Pode-Tirar $id ($a.Extra -eq 'scanner'); foreach ($x in @(Cortar-Ligacoes $id)) { if ($x) { [void]$lig.Add($x) } }
                 $vivo=Matar-Do-Arquivo $id
                 $dest=Join-Path $script:Quar ('{0:yyyyMMddHHmmss}_{1}.bloqueado' -f (Get-Date),[guid]::NewGuid().ToString('N').Substring(0,8)); [void](New-Item -ItemType Directory -Path $script:Quar -Force)
                 $f=Forcar-Arquivo $id $dest; $onde=$f.Onde; $d=[bool]($f.Depois -or ($vivo -and (Matar-Do-Arquivo $id)))
@@ -1504,6 +1516,18 @@ function Buscar-Capas {
     $n=0; $l=@($global:Sync.Jogos); $ruim=0
     foreach ($j in $l) { $n++; Etapa ([int](70+28*$n/$l.Count)) "Pegando a capa de $($j.Nome)"; if ($ruim -ge 3) { break }; try { $j.Capa=Buscar-Capa $j } catch { $ruim++; Gravar "Capa de $($j.Nome): $($_.Exception.Message)" } }
 }
+# levanta os arquivos de configuracao dos jogos que ainda nao sei ajustar (so graficos, so le, fica neste PC)
+function Levantar-Configs {
+    $o=New-Object System.Collections.ArrayList; $doc=[Environment]::GetFolderPath('MyDocuments')
+    foreach ($j in @($global:Sync.Jogos)) {
+        if (@(Configs-Do-Jogo $j).Count) { continue }; $a=Limpar-Nome $j.Nome; if ($a.Length -lt 3) { continue }; [void]$o.Add("#### $($j.Nome) | $($j.Pasta)")
+        $al=New-Object System.Collections.ArrayList; [void]$al.Add($j.Pasta)
+        foreach ($b in $env:LOCALAPPDATA,(Join-Path $env:USERPROFILE 'AppData\LocalLow'),$env:APPDATA,$doc,(Join-Path $doc 'My Games'),(Join-Path $env:USERPROFILE 'Saved Games')) { foreach ($d in @(Get-ChildItem -LiteralPath $b -Directory -ErrorAction SilentlyContinue)) { foreach ($x in @($d)+@(Get-ChildItem -LiteralPath $d.FullName -Directory -ErrorAction SilentlyContinue)) { $n=Limpar-Nome $x.Name; if ($n.Length -ge 4 -and ($n -eq $a -or $n.StartsWith($a) -or ($n.Length -ge 6 -and $a.StartsWith($n)))) { [void]$al.Add($x.FullName) } } } }
+        foreach ($p in @($al | Select-Object -Unique)) { foreach ($f in @(Get-ChildItem -LiteralPath $p -File -Recurse -Depth 3 -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 200KB -and $_.Name -match '\.(ini|cfg|json|xml|txt|config)$' -and $_.Name -match 'graph|video|setting|config|option|display|render|screen|setup|engine|prefs' -and $_.Name -notmatch 'user(name|data)|account|login|token|auth|crash|log' } | Select-Object -First 8)) {
+            [void]$o.Add("== $($f.FullName)"); foreach ($l in @(Get-Content -LiteralPath $f.FullName -TotalCount 90 -ErrorAction SilentlyContinue)) { if ($l -match 'graph|qualit|shadow|textur|resol|vsync|aa|scale|dlss|fsr|detail|effect|light|reflect|frame|fps|window|full|level|preset|height|width|foliage|volumetric' -and $l -notmatch 'token|pass|mail|user|account|session|key"') { [void]$o.Add("  $($l.Substring(0,[Math]::Min(160,$l.Length)))") } } } }
+    }
+    Set-Content -LiteralPath (Join-Path $script:Dados 'configs_jogos.txt') -Value $o -Encoding UTF8
+}
 function Achar-Jogos {
     $l=New-Object System.Collections.ArrayList; $falhas=New-Object System.Collections.ArrayList
     function Fonte($n,[scriptblock]$b) { try { & $b } catch { [void]$falhas.Add("${n}: $($_.Exception.Message)") } }
@@ -1548,7 +1572,7 @@ function Achar-Jogos {
     }
     Etapa 68 'Conferindo os jogos'
     foreach ($j in $l) { if (-not $j.Exe -or -not (Test-Path -LiteralPath $j.Exe)) { $j.Exe=Exe-Do-Jogo $j.Pasta } }
-    $f=@($l | Sort-Object Nome); $global:Sync.Jogos=$f; Buscar-Capas
+    $f=@($l | Sort-Object Nome); $global:Sync.Jogos=$f; Buscar-Capas; try { Levantar-Configs } catch { Gravar "Configurações dos jogos: $($_.Exception.Message)" }
     Set-Content -LiteralPath (Join-Path $script:Dados 'jogos.txt') -Encoding UTF8 -Value (@("MEUS JOGOS $(Get-Date -Format 'dd/MM/yyyy HH:mm') | PC $((Nivel-Pc).Nivel) | $((Nivel-Pc).Nome)")+@($f | ForEach-Object { "$($_.Nome) | $($_.Loja) | $($_.Pasta) | $($_.Exe) | capa: $([bool]$_.Capa) | config: $(@(Configs-Do-Jogo $_ | ForEach-Object { "$($_.Tipo) $($_.Arquivo)" }) -join ' ; ')" })+$falhas)
     Etapa 100 ''; $(if ($f.Count) { "$($f.Count) jogo(s) neste PC. Clica num pra ver o que dá pra melhorar." } else { 'Não achei jogos instalados neste PC.' })
 }
@@ -1559,6 +1583,8 @@ function Configs-Do-Jogo($j) {
     if ($j.Nome -match '^FiveM') { $a=Join-Path $env:APPDATA 'CitizenFX\gta5_settings.xml'; if (Test-Path -LiteralPath $a) { [pscustomobject]@{ Tipo='gta'; Arquivo=$a } }; return }
     if ($j.Nome -match 'Grand Theft Auto V(?!I)|^GTA ?(V|5)\b') { foreach ($n in $(if ($j.Nome -match 'Enhanced') {,'GTAV Enhanced'} else {,'GTA V'})) { $a=Join-Path $doc "Rockstar Games\$n\settings.xml"; if (Test-Path -LiteralPath $a) { [pscustomobject]@{ Tipo='gta'; Arquivo=$a } } }; return }
     if ($j.Nome -eq 'Minecraft') { $a=Join-Path $j.Pasta 'options.txt'; if (Test-Path -LiteralPath $a) { [pscustomobject]@{ Tipo='mine'; Arquivo=$a } }; return }
+    if ($j.Nome -match 'Counter-Strike') { $st="$([Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Valve\Steam','SteamPath',''))".Replace('/','\'); foreach ($a in @(Get-ChildItem -Path (Join-Path $st 'userdata\*\730\local\cfg\cs2_video.txt') -ErrorAction SilentlyContinue)) { [pscustomobject]@{ Tipo='cs2'; Arquivo=$a.FullName } }; return }
+    if ($j.Nome -match '^(EA SPORTS )?FC ?(\d\d)|FIFA') { foreach ($d in @(Get-ChildItem -LiteralPath $env:LOCALAPPDATA -Directory -Filter 'EA SPORTS FC*' -ErrorAction SilentlyContinue)) { $a=Join-Path $d.FullName 'fcsetup.ini'; if ($j.Nome -match '(\d\d)' -and $d.Name -like "*$($matches[1])*" -and (Test-Path -LiteralPath $a)) { [pscustomobject]@{ Tipo='fc'; Arquivo=$a } } }; return }
     if ($j.Loja -eq 'Riot') { return }
     $nm=New-Object System.Collections.ArrayList
     foreach ($p in @(Get-ChildItem -LiteralPath $j.Pasta -Directory -Recurse -Depth 3 -Filter Paks -ErrorAction SilentlyContinue)) { $c=Split-Path $p.FullName; if ((Split-Path $c -Leaf) -eq 'Content') { $q=Split-Path $c; while ($q -and $q.Length -ge $j.Pasta.Length) { [void]$nm.Add((Split-Path $q -Leaf)); $q=Split-Path $q } } }
@@ -1594,16 +1620,30 @@ $script:RegrasMine=@(
     @('Gráficos','graphicsMode',0,1,1,'Modo rápido.'),
     @('Partículas','particles',2,1,0,'Menos fumaça e faísca.'),
     @('Mistura de biomas','biomeBlendRadius',0,2,2,'Cor da grama. Quase não se nota.'))
-function Busca-Chave($tipo,$k) { $e=[regex]::Escape($k); switch ($tipo) { 'gta' { '(<'+$e+'\s+value=")(-?[\d\.]+)(")' } 'mine' { '(?m)(^'+$e+':)(-?[\d\.]+)()' } default { '(?m)(^'+$e+'=)(-?[\d\.]+)()' } } }
+$script:RegrasCs=@(
+    @('Suavização (MSAA)','setting.msaa_samples',2,4,4,'Um dos que mais pesa no CS2.'),
+    @('Sombras','setting.videocfg_shadow_quality',0,1,2,'Sombra é cara em mapa aberto.'),
+    @('Qualidade dos efeitos de luz','setting.shaderquality',0,0,1,'Alivia a placa.'),
+    @('Partículas','setting.videocfg_particle_detail',0,1,2,'Menos queda com smoke e molotov.'),
+    @('Oclusão de ambiente','setting.videocfg_ao_detail',0,0,2,'Sombra leve nos cantos.'),
+    @('Texturas','setting.videocfg_texture_detail',0,1,2,'Tem que caber na memória da placa.'))
+$script:RegrasFc=@(
+    @('Cabelo em fios','STRAND_BASED_HAIR',0,0,0,'Pesado e quase não aparece durante a partida.'),
+    @('Qualidade geral','RENDERINGQUALITY',0,1,3,'Baixa gramado, torcida e estádio.'),
+    @('Suavização (MSAA)','MSAA_LEVEL',0,1,2,'Pesa bastante na placa.'))
+function Regras-Do-Tipo($t) { switch ($t) { 'gta' {$script:RegrasGta} 'mine' {$script:RegrasMine} 'cs2' {$script:RegrasCs} 'fc' {$script:RegrasFc} default {$script:RegrasUnreal} } }
+function Busca-Chave($tipo,$k) { $e=[regex]::Escape($k); switch ($tipo) { 'cs2' { '("'+$e+'"\s+")(-?[\d\.]+)(")' } 'fc' { '(?m)(^\s*'+$e+'\s*=\s*)(-?[\d\.]+)()' } 'gta' { '(<'+$e+'\s+value=")(-?[\d\.]+)(")' } 'mine' { '(?m)(^'+$e+':)(-?[\d\.]+)()' } default { '(?m)(^'+$e+'=)(-?[\d\.]+)()' } } }
 function Opcoes-Config($c,$nivel) {
     $t=(Ler-Texto $c.Arquivo).Texto; $i=$(switch ($nivel) { 'fraco' {2} 'medio' {3} default {4} }); $ic=[Globalization.CultureInfo]::InvariantCulture
-    foreach ($r in $(switch ($c.Tipo) { 'gta' {$script:RegrasGta} 'mine' {$script:RegrasMine} default {$script:RegrasUnreal} })) {
+    foreach ($r in @(Regras-Do-Tipo $c.Tipo)) {
         $m=[regex]::Match($t,(Busca-Chave $c.Tipo $r[1])); if (-not $m.Success) { continue }
         $a=[double]::Parse($m.Groups[2].Value,$ic); $q=[double]$r[$i]
         $pior=$(if ($c.Tipo -eq 'mine' -and $r[1] -eq 'particles') { $a -lt $q } else { $a -gt $q })
         # resolucao 0 quer dizer "o jogo decide"
         if ($r[1] -eq 'sg.ResolutionQuality' -and $a -le 0) { continue }
-        [pscustomobject]@{ Id="$($c.Tipo)|$($r[1])"; Nome=$r[0]; Atual=$a; Novo=$q; Muda=$pior; Texto=$r[5] }
+        # nada a baixar pelo nivel do PC: ainda oferece um degrau a menos, desmarcado, pra quem quer mais FPS
+        $ext=$false; if (-not $pior -and -not ($c.Tipo -eq 'mine' -and $r[1] -eq 'particles')) { foreach ($z in 3,2) { if ($z -lt $i -and $a -gt [double]$r[$z] -and $r[1] -ne 'sg.ResolutionQuality') { $q=[double]$r[$z]; $ext=$true; break } } }
+        [pscustomobject]@{ Extra=$ext; Id="$($c.Tipo)|$($r[1])"; Nome=$r[0]; Atual=$a; Novo=$q; Muda=$pior; Texto=$r[5] }
     }
 }
 function Dicas-Do-Jogo($n,$pc,$hz) {
@@ -1620,15 +1660,15 @@ function Ler-Copia($j) { $a=Join-Path $script:JogosDir "$(Id-Jogo $j).json"; if 
 $script:ChaveGpu='HKEY_CURRENT_USER\Software\Microsoft\DirectX\UserGpuPreferences'
 function Opcoes-Do-Jogo {
     $j=Jogo-Atual; if (-not $j) { throw 'Esse jogo não está mais na lista. Procura de novo.' }
-    Etapa 20 "Olhando $($j.Nome)"; $pc=Nivel-Pc; $muda=0
+    Etapa 20 "Olhando $($j.Nome)"; $pc=Nivel-Pc; $muda=0; $opc=0
     $hd=(Tipos-Disco)["$($j.Pasta.Substring(0,2).ToUpper())"]
     if ($hd -eq 'HD') { Mostrar 'dhd' 'Este jogo está num HD' 'Passa pro SSD: carrega muito mais rápido e trava menos em mapa grande.' 'Dica' }
     if ($pc.Placas -ge 2 -and $j.Exe) { $f="$([Microsoft.Win32.Registry]::GetValue($script:ChaveGpu,$j.Exe,''))" -match 'GpuPreference=2'; if (-not $f) { $muda++ }; Mostrar 'gpu' 'Usar sempre a placa de vídeo mais forte' 'Este PC tem duas placas. Sem isso o jogo pode abrir na fraca.' $(if ($f) {'Já está'} else {'Recomendado'}) (-not $f) $false }
-    foreach ($c in @(Configs-Do-Jogo $j)) { foreach ($o in @(Opcoes-Config $c $pc.Nivel)) { if ($o.Muda) { $muda++; Mostrar $o.Id $o.Nome "$($o.Texto) Hoje em $($o.Atual), vai pra $($o.Novo)." 'Recomendado' $true $false } else { Mostrar $o.Id $o.Nome $o.Texto 'Já está bom' } } }
+    foreach ($c in @(Configs-Do-Jogo $j)) { foreach ($o in @(Opcoes-Config $c $pc.Nivel)) { if ($o.Muda) { $muda++; Mostrar $o.Id $o.Nome "$($o.Texto) Hoje em $($o.Atual), vai pra $($o.Novo)." 'Recomendado' $true $false } elseif ($o.Extra) { $opc++; Mostrar $o.Id $o.Nome "$($o.Texto) Hoje em $($o.Atual). Marca se quiser mais FPS: vai pra $($o.Novo)." 'Opcional' $true $true } else { Mostrar $o.Id $o.Nome $o.Texto 'Já está bom' } } }
     $hz=0; try { Carregar-Tela; $hz=[int](@([TurboPC.Tela]::Ver() | Where-Object Principal)[0].Hz) } catch {}
     $k=0; foreach ($d in @(Dicas-Do-Jogo $j.Nome $pc $hz)) { $k++; Mostrar "dica$k" $d 'Muda dentro do jogo, nas opções de vídeo.' 'Dica' }
     $global:Sync.TemCopia=[bool](Ler-Copia $j)
-    Etapa 100 ''; $(if ($muda) { "Marquei o que vale a pena pro seu PC ($($pc.Nivel -replace 'medio','médio')). Desmarca o que não quiser." } elseif ($pc.Nivel -eq 'forte') { 'Seu PC dá conta deste jogo. Nada pra baixar; as dicas são pra deixar mais liso.' } else { 'Este jogo eu não consigo mudar por aqui. Segue as dicas dentro dele.' })
+    Etapa 100 ''; $(if ($muda) { "Marquei o que vale a pena pro seu PC ($($pc.Nivel -replace 'medio','médio')). Desmarca o que não quiser e clica em Aplicar." } elseif ($opc) { 'Seu PC dá conta deste jogo. Se quiser ainda mais FPS, marca o que topa baixar e clica em Aplicar.' } else { 'Este jogo eu não consigo mudar por aqui. Segue as dicas dentro dele.' })
 }
 function Aplicar-Jogo {
     $j=Jogo-Atual; if (-not $j) { throw 'Esse jogo não está mais na lista.' }; $ids=@($global:Sync.Escolha); $ok=0
@@ -1637,7 +1677,7 @@ function Aplicar-Jogo {
     $cop=Ler-Copia $j; $arqs=New-Object System.Collections.ArrayList; if ($cop) { foreach ($x in @($cop.Arquivos)) { if ($x) { [void]$arqs.Add($x) } } }; $gpu=$(if ($cop) { $cop.Gpu })
     function Guardar { [IO.File]::WriteAllText("$base.json",(ConvertTo-Json -InputObject ([pscustomobject]@{ Nome=$j.Nome; Exe=$j.Exe; Gpu=$gpu; Arquivos=@($arqs) }) -Depth 5)) }
     foreach ($c in @(Configs-Do-Jogo $j)) {
-        $op=@(Opcoes-Config $c (Nivel-Pc).Nivel | Where-Object { $_.Muda -and $ids -contains $_.Id }); if (-not $op.Count) { continue }
+        $op=@(Opcoes-Config $c (Nivel-Pc).Nivel | Where-Object { ($_.Muda -or $_.Extra) -and $ids -contains $_.Id }); if (-not $op.Count) { continue }
         Etapa 40 'Guardando a configuração original'
         # a copia e sempre a primeira: aplicar duas vezes nao perde o original
         if (-not @($arqs | Where-Object { $_.De -eq $c.Arquivo }).Count) { $g="$base.$($arqs.Count).original"; Copy-Item -LiteralPath $c.Arquivo -Destination $g -Force; [void]$arqs.Add([pscustomobject]@{ De=$c.Arquivo; Copia=$g }); Guardar }
@@ -1649,7 +1689,7 @@ function Aplicar-Jogo {
     }
     if ($ids -contains 'gpu') { $a="$([Microsoft.Win32.Registry]::GetValue($script:ChaveGpu,$j.Exe,''))"; if (-not $cop -or $null -eq $cop.Gpu) { $gpu=$a; Guardar }; [Microsoft.Win32.Registry]::SetValue($script:ChaveGpu,$j.Exe,'GpuPreference=2;',[Microsoft.Win32.RegistryValueKind]::String); $ok++; Mostrar 'gpu' $null 'O jogo vai abrir na placa forte.' 'Feito' }
     Gravar "JOGO $($j.Nome): $ok ajuste(s): $($ids -join ', ')"; $global:Sync.TemCopia=[bool](Ler-Copia $j)
-    Etapa 100 ''; "$ok ajuste(s) no $($j.Nome). Abre o jogo e sente a diferença. Não gostou? Clica em Voltar como era."
+    Etapa 100 ''; "$ok ajuste(s) no $($j.Nome). Abre o jogo e sente a diferença. Não gostou? Clica em Reverter."
 }
 function Restaurar-Jogo {
     $j=Jogo-Atual; $c=Ler-Copia $j; if (-not $c) { throw 'Não tem nada guardado deste jogo.' }
@@ -1662,7 +1702,7 @@ function Restaurar-Jogo {
 
 # ================= ATUALIZACAO ONLINE =================
 # versao.json diz qual e a versao nova e o sha256 do zip; versao.sig e a assinatura dele. Sem assinatura valida, nada e instalado.
-$script:Versao = '3.0'
+$script:Versao = '3.1'
 $script:ChavePublica = '<RSAKeyValue><Modulus>wlLjKOD8JUcEzf/B96eKZha7dj1VdNvM3/Va7/A6BOFithiZw2ou9fQR5K1OIiSxr93lVEthq+UT5dgxHEgC3i7RjQGzxYEXSKCyNvelnx8Jh8hYebYe86ZsjiI1AiQ0/yNQw6pHwuyhl09pSyIXYDKSlb4bMmWzl7lpbUBvXE0Db0fB4GqgIpzwIj/KpdUOovQ94RPuCut+sweQaG0JB4PUkE9w6GeOO/hC1z8T96lKFHxCFnkh1v3VBB/OloYCAP4qLRpIhyJ+Ckfd1RPLH7ysttb850RwC6TdB+nG6rUmgRWvskjnT/Of2YGRzr8jJgV3M9cuvomGMSBJQgLI/HeMgNXW3dGMBkAq0oSyLYzJhLBf7gNw/8st83mSTd37aekMcrRFdCyi5QWa+nccYHQcit1Cm9aWDvPP4a8CMFA4eEgGRECpQn5+P6T8Tlk8mIngJl+c1B5l1gJs7PRrP5+2AC8+XYKMuYZfYO38e2yP7zDnn3PBzMIdOHaiJl4b</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>'
 function Repo-Online { $a=Join-Path $script:Pasta 'repo.txt'; if (Test-Path -LiteralPath $a) { $r="$(Get-Content -LiteralPath $a -TotalCount 1)".Trim([char]0xFEFF,' '); if ($r -match '^[\w.-]+/[\w.-]+$') { $r } } }
 function Pegar-Online([string]$n) {
@@ -1794,7 +1834,7 @@ function Abrir-Pagina($p) {
     $ui.TxtGrande.Text=$g.B; $ui.TitPag.Text=$g.T; $ui.SubPag.Text=$g.S; $ui.ListaOQue.ItemsSource=@($g.L)
     if ($p -eq 'Jogo' -and $script:JogoLigado) { $ui.TxtGrande.Text='DESLIGAR'; $ui.TitPag.Text='Modo jogo ligado'; $ui.SubPag.Text='Parou de jogar? Desliga pra voltar ao normal.' }
     $ui.ChkAuto.Visibility=$(if ($p -eq 'Jogo') {'Visible'} else {'Collapsed'})
-    $ui.ChkFundo.Visibility=$(if ($p -eq 'Virus') {'Visible'} else {'Collapsed'}); $ui.BtnQuar.Visibility=$(if ($p -eq 'Virus' -and @(Ler-Quarentena).Count) {'Visible'} else {'Collapsed'})
+    $ui.ChkFundo.Visibility=$(if ($p -eq 'Virus') {'Visible'} else {'Collapsed'}); $ui.BtnUltimo.Visibility=$(if ($p -eq 'Virus' -and (Tem-Ultimo)) {'Visible'} else {'Collapsed'}); $ui.BtnQuar.Visibility=$(if ($p -eq 'Virus' -and @(Ler-Quarentena).Count) {'Visible'} else {'Collapsed'})
     $ui.PainelTrab.Visibility='Collapsed'; $ui.PainelInicio.Visibility='Visible'; Animar 'AnimEntrar'
 }
 $script:Linhas = New-Object 'System.Collections.ObjectModel.ObservableCollection[object]'
@@ -1845,7 +1885,7 @@ function Encerrar-Trabalho {
     while ($global:Sync.Msgs.Count) { Receber ($global:Sync.Msgs.Dequeue()) }
     if ($global:Sync.Reiniciar) { $ui.CaixaReiniciar.Visibility='Visible' }
     if ($script:Qual -in 'virus','remover','quarentena') { $ui.BtnAtualizar.Content=$(if ($script:Qual -eq 'quarentena') {'Devolver marcados'} else {'Remover marcados'}); $script:Acao=$(if ($script:Qual -eq 'quarentena') {'devolver'} else {'remover'}) } elseif ($script:Qual -in 'drivers','atualizar') { $ui.BtnAtualizar.Content='Baixar e instalar'; $script:Acao='atualizar' } elseif ($false) {}
-    elseif ($script:Qual -in 'equip','aplicartela') { $ui.BtnAtualizar.Content='Aplicar marcados'; $script:Acao='aplicartela' } elseif ($script:Qual -in 'opcoes','aplicarjogo','voltarjogo') { $ui.BtnAtualizar.Content='Aplicar marcados'; $script:Acao='aplicarjogo'; if ($global:Sync.TemCopia) { $ui.BtnOriginal.Visibility='Visible' } }
+    elseif ($script:Qual -in 'equip','aplicartela') { $ui.BtnAtualizar.Content='Aplicar marcados'; $script:Acao='aplicartela' } elseif ($script:Qual -in 'opcoes','aplicarjogo','voltarjogo') { $ui.BtnAtualizar.Content='Aplicar'; $script:Acao='aplicarjogo'; if ($global:Sync.TemCopia) { $ui.BtnOriginal.Visibility='Visible' } }
     if ($script:Qual -in 'atualizar','virus','remover','quarentena','equip','aplicartela','opcoes','aplicarjogo' -and @($script:Linhas | Where-Object { $_.PodeMarcar }).Count) { $ui.BtnAtualizar.Visibility='Visible' }
     if ($global:Sync.Erro) { Som 'alerta' } else { Som 'pronto'; Animar 'AnimFlash' }
     if ($global:Sync.Erro -eq 'PARADO') { $ui.TxtTitulo.Text='Parado'; $ui.TxtEtapa.Text='Você parou no meio. O que já foi feito continua valendo.'; return }
@@ -1909,6 +1949,7 @@ $ui.BtnDesfazer.Add_Click({
         Comecar 'desfazer' $script:CodDesfazer 'Desfazendo os ajustes'
     }
 })
+$ui.BtnUltimo.Add_Click({ Comecar 'virus' 'Ultimo-Resultado' 'Lendo a última procura' })
 $ui.BtnQuar.Add_Click({ Comecar 'quarentena' 'Listar-Quarentena' 'Abrindo a quarentena' })
 $ui.BtnReiniciar.Add_Click({ $global:Sync.Fim=$true; & "$env:SystemRoot\System32\shutdown.exe" /r /t 0; $win.Close() })
 $ui.BtnDepois.Add_Click({ $ui.CaixaReiniciar.Visibility='Collapsed' })
