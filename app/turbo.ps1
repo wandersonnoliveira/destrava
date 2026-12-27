@@ -1870,6 +1870,111 @@ function Trocar-Tema([string]$novo) {
     foreach ($n in $script:Temas.Keys) { $ui["Tema$n"].IsEnabled=($n -ne $novo) }
 }
 
+# ================= VISUAL (RESHADE) =================
+# O ReShade e baixado do site oficial na hora de ativar (o autor nao permite distribuir junto). O filtro Destrava.fx e nosso.
+$script:VisDir = Join-Path $script:Pasta 'reshade'
+$script:VisCampos = 'Nitidez','Cor','Contraste','Sombras','Temperatura','Vinheta','Noite'
+$script:Estilos = [ordered]@{
+    natural=@('Natural','Um pouco mais nítido e vivo, sem parecer filtro.',0.35,0.10,0.12,0.05,0,0,0.9)
+    nitido=@('Nítido','Tira o borrão da imagem. Bom junto com DLSS ou FSR.',0.75,0.05,0.10,0.05,0,0,0.9)
+    vivo=@('Cores vivas','Céu, mato e carro mais coloridos.',0.45,0.55,0.25,0.05,0.05,0,0.8)
+    realista=@('Realista','Cor mais contida e contraste de câmera.',0.5,-0.08,0.30,0,0.05,0.15,0.8)
+    cinema=@('Cinema','Contraste forte, tom quente e bordas mais escuras.',0.35,-0.05,0.45,-0.05,0.12,0.35,0.75)
+    quente=@('Fim de tarde','Tudo puxado pro dourado.',0.4,0.2,0.2,0.05,0.45,0.1,0.8)
+    frio=@('Frio','Tom azulado, bom pra neve, chuva e terror.',0.45,0.05,0.25,0,-0.4,0.15,0.8)
+    noite=@('Noite clara','Clareia caverna, floresta e rua escura.',0.5,0.10,-0.05,0.6,0,0,1)
+    preto=@('Preto profundo','Preto forte, cara de TV OLED. Fica escuro à noite.',0.45,0.2,0.6,-0.25,0,0.15,0.6)
+    enxergar=@('Enxergar melhor','Sombra clara e imagem nítida pra achar inimigo.',0.7,0.35,0.05,0.45,0,0,1)
+}
+$script:EstiloJogo = @(@('Grand Theft Auto V|^GTA ?(V|5)\b','vivo'),@('Red Dead Redemption','quente'),@('Days Gone','natural'),@('Sons Of The Forest|The Forest','noite'),@('Last of Us','realista'),@('Cyberpunk','vivo'),@('Witcher','quente'),@('Elden Ring|Dark Souls|Sekiro','natural'),@('Resident Evil|Silent Hill|Dead Space|Alan Wake|Outlast','frio'),@('God of War|Horizon|Ghost of Tsushima|Assassin','vivo'),@('It Takes Two|Split Fiction|Hogwarts','vivo'),@('Forza|Need for Speed|Assetto|BeamNG|Euro Truck','realista'),@('Skyrim|Fallout|Starfield','cinema'),@('Metro|S\.?T\.?A\.?L\.?K\.?E\.?R','realista'),@('Subnautica|No Man','vivo'),@('Hitman|Mafia|Max Payne','cinema'))
+function Estilo-Recomendado([string]$n) { foreach ($e in $script:EstiloJogo) { if ($n -match $e[0]) { return $e[1] } }; 'natural' }
+function Visual-Lugar($j) { if ($j.Exe -and (Test-Path -LiteralPath $j.Exe)) { Split-Path $j.Exe } }
+function Visual-Estado($j) { $d=Visual-Lugar $j; if ($d) { $a=Join-Path $d 'destrava-visual\estado.json'; if (Test-Path -LiteralPath $a) { try { ConvertFrom-Json ([IO.File]::ReadAllText($a)) } catch {} } } }
+# jogo que so e online, ou com vigia contra trapaca, pode dar banimento: nesses nao entra
+function Visual-Bloqueio($j) {
+    if (-not (Visual-Lugar $j)) { return 'Não achei o programa deste jogo. Usa "Não achou seu jogo? Procure" e mostra o arquivo que abre ele.' }
+    if ($j.Exe -match 'scarlett|xboxone') { return 'Este jogo já usa um programa próprio pra abrir, e um filtro por cima pode derrubar ele. Aqui eu não mexo.' }
+    if ($j.Loja -eq 'Riot' -or $j.Nome -match 'Counter-Strike|VALORANT|League of Legends|Fortnite|PUBG|Apex Legends|Call of Duty|Warzone|Overwatch|Rainbow Six|Roblox|FiveM|eFootball|EA SPORTS FC|^FC ?\d\d|FIFA|^Rust$|Tarkov|Destiny|Genshin|Free Fire|Dota|Marvel Rivals|The Finals|Battlefield|ARC Raiders|Rocket League|Dead by Daylight') { return 'Jogo online com proteção contra trapaça. O filtro pode dar banimento, então aqui eu não coloco.' }
+    if ($j.Nome -match 'Minecraft') { return 'No Minecraft o visual vem de shader próprio (Iris ou OptiFine). O ReShade não é o caminho.' }
+    if (Visual-SoHistoria $j) { return }
+    $ac=@(Get-ChildItem -LiteralPath $j.Pasta -Recurse -Depth 3 -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(EasyAntiCheat.*|start_protected_game\.exe|BattlEye|BEService.*|BEClient.*|EAAntiCheat.*|GameGuard|xigncode|EQU8.*|vgk\.sys|pbsvc.*)$' } | Select-Object -First 1)
+    if ($ac.Count) { return 'Este jogo tem proteção contra trapaça na pasta dele. O filtro pode dar banimento, então aqui eu não coloco.' }
+}
+function Visual-SoHistoria($j) { $j.Nome -match 'Grand Theft Auto V(?!I)|^GTA ?(V|5)\b|Red Dead Redemption (2|II)' }
+# le do proprio programa do jogo se e 32 ou 64 bits e qual motor de imagem ele usa
+function Ler-Motor([string]$exe) {
+    $f=[IO.File]::Open($exe,'Open','Read','ReadWrite'); $r=New-Object IO.BinaryReader $f
+    try {
+        $f.Position=0x3C; $pe=$r.ReadInt32(); $f.Position=$pe+4; $m=$r.ReadUInt16(); $ns=$r.ReadUInt16(); $f.Position=$pe+20; $to=$r.ReadUInt16(); $op=$pe+24; $x64=($m -eq 0x8664)
+        $f.Position=$op+$(if ($x64) {112} else {96})+8; $irva=$r.ReadUInt32(); $se=@(); for ($i=0; $i -lt $ns; $i++) { $f.Position=$op+$to+40*$i+8; $vs=$r.ReadUInt32(); $va=$r.ReadUInt32(); $rs=$r.ReadUInt32(); $ro=$r.ReadUInt32(); $se+=,@($va,[Math]::Max($vs,$rs),$ro) }
+        $onde={ param($v) foreach ($s in $se) { if ($v -ge $s[0] -and $v -lt $s[0]+$s[1]) { return [long]$v-$s[0]+$s[2] } }; -1 }
+        $l=@(); if ($irva) { $p=& $onde $irva; for ($i=0; $p -ge 0 -and $i -lt 400; $i++) { $f.Position=$p+20*$i+12; $nr=$r.ReadUInt32(); if (-not $nr) { break }; $q=& $onde $nr; if ($q -lt 0) { break }; $f.Position=$q; $t=''; while ($t.Length -lt 80) { $b=$r.ReadByte(); if (-not $b) { break }; $t+=[char]$b }; $l+=$t.ToLower() } }
+        @{ X64=$x64; Usa=$l }
+    } finally { $r.Close() }
+}
+function Dll-Do-Jogo($j) {
+    $m=Ler-Motor $j.Exe; $u=$m.Usa -join ' '; $dx=($u -match 'dxgi|d3d1[012]')
+    $n=$(if ($dx) {'dxgi.dll'} elseif ($u -match 'd3d9') {'d3d9.dll'} elseif ($u -match 'opengl32') {'opengl32.dll'} elseif ($u -match 'vulkan-1' -and $j.Nome -notmatch 'Red Dead') { throw 'Este jogo usa Vulkan, e nesse caso o filtro entraria em todos os jogos do PC. Se ele tiver a opção DirectX, troca dentro dele e tenta de novo.' } else {'dxgi.dll'})
+    @{ Nome=$n; X64=$m.X64 }
+}
+function Pegar-ReShade {
+    [Net.ServicePointManager]::SecurityProtocol=[Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $tenho=@(Get-ChildItem -LiteralPath $script:VisDir -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^\d+(\.\d+)+$' -and (Test-Path -LiteralPath (Join-Path $_.FullName 'ReShade64.dll')) } | Sort-Object { [version]$_.Name } -Descending)
+    if ($tenho.Count -and $tenho[0].LastWriteTime -gt (Get-Date).AddDays(-30)) { return $tenho[0].FullName }
+    try {
+        Etapa 15 'Vendo a versão mais nova do ReShade'; $pg=[Text.Encoding]::UTF8.GetString((Baixar-Bytes 'https://reshade.me/' 20000)); $v=@([regex]::Matches($pg,'ReShade_Setup_(\d+(?:\.\d+)+)\.exe') | ForEach-Object { $_.Groups[1].Value } | Sort-Object { [version]$_ } -Descending)[0]
+        if (-not $v) { throw 'o site mudou' }; $d=Join-Path $script:VisDir $v; if (Test-Path -LiteralPath (Join-Path $d 'ReShade64.dll')) { (Get-Item -LiteralPath $d).LastWriteTime=Get-Date; return $d }
+        Etapa 30 "Baixando o ReShade $v do site oficial"; $b=Baixar-Bytes "https://reshade.me/downloads/ReShade_Setup_$v.exe" 60000
+        Guardar-ReShade $b $d; return $d
+    } catch { if ($tenho.Count) { Gravar "ReShade: usando o que já tenho ($($_.Exception.Message))"; return $tenho[0].FullName }; throw "Não consegui baixar o ReShade do site oficial: $($_.Exception.Message)" }
+}
+function Guardar-ReShade([byte[]]$b,[string]$d) {
+    [void](New-Item -ItemType Directory -Path $d -Force); $e=Join-Path $d 'setup.exe'; [IO.File]::WriteAllBytes($e,$b); $s=Get-AuthenticodeSignature -LiteralPath $e; Gravar "ReShade: assinatura $($s.Status) $($s.SignerCertificate.Subject)"
+    if ("$($s.Status)" -eq 'HashMismatch') { Remove-Item -LiteralPath $d -Recurse -Force; throw 'o arquivo veio alterado' }
+    # os arquivos ficam num zip no fim do instalador
+    $i=-1; for ($p=0; $p+30 -lt $b.Length; $p+=512) { if ($b[$p] -eq 0x50 -and $b[$p+1] -eq 0x4B -and $b[$p+2] -eq 3 -and $b[$p+3] -eq 4) { $i=$p; break } }; if ($i -lt 0) { throw 'o pacote veio diferente do esperado' }
+    Add-Type -AssemblyName System.IO.Compression; $m=New-Object IO.MemoryStream; $m.Write($b,$i,$b.Length-$i); $m.Position=0; $z=[IO.Compression.ZipArchive]::new($m,[IO.Compression.ZipArchiveMode]::Read)
+    try { foreach ($n in 'ReShade32.dll','ReShade64.dll') { $x=$z.GetEntry($n); if (-not $x) { throw 'o pacote veio sem o ReShade' }; $o=[IO.File]::Create((Join-Path $d $n)); $q=$x.Open(); try { $q.CopyTo($o) } finally { $o.Close(); $q.Close() } } } finally { $z.Dispose() }
+    Remove-Item -LiteralPath $e -Force
+}
+function Resumo-Arq([string]$a) { if (Test-Path -LiteralPath $a) { (Get-FileHash -LiteralPath $a -Algorithm SHA256).Hash } }
+function Ver-Visual {
+    $j=Jogo-Atual; if (-not $j) { throw 'Esse jogo não está mais na lista. Procura de novo.' }; $global:Sync.VisualOk=$false; $global:Sync.VisualLigado=$false; $global:Sync.VisualAtual=''
+    $m=Visual-Bloqueio $j; if ($m) { Etapa 100 ''; return $m }
+    $s=Visual-Estado $j; $rec=Estilo-Recomendado $j.Nome; $at=$(if ($s) { "$($s.Estilo)" }); $sel=$(if ($at) {$at} else {$rec}); $global:Sync.VisualOk=$true; $global:Sync.VisualLigado=[bool]$s; $global:Sync.VisualAtual=$at
+    $val=@{}; $e=$script:Estilos[$sel]; for ($i=0; $i -lt 7; $i++) { $k=$script:VisCampos[$i]; $val[$k]=[double]$(if ($s -and $null -ne $s.Valores.$k) { $s.Valores.$k } else { $e[$i+2] }) }; $global:Sync.VisualVal=$val
+    foreach ($k in @($sel)+@($script:Estilos.Keys | Where-Object { $_ -ne $sel })) { $e=$script:Estilos[$k]; Mostrar "visual|$k" $e[0] $e[1] $(if ($k -eq $at) {'Ativado'} elseif ($k -eq $rec) {'Recomendado'} else {''}) $true ($k -ne $sel) }
+    Etapa 100 ''; $(if ($s) { 'Escolhe outro estilo ou mexe na cor, e clica em Ativar. Dentro do jogo, F8 liga e desliga.' } else { 'Escolhe um estilo e clica em Ativar. Dentro do jogo, F8 liga e desliga.' })
+}
+function Num($v) { ([double]$v).ToString('0.000',[Globalization.CultureInfo]::InvariantCulture) }
+function Aplicar-Visual {
+    $j=Jogo-Atual; $m=Visual-Bloqueio $j; if ($m) { throw $m }; $id="$(@($global:Sync.Escolha)[0])".Split('|')[1]; if (-not $script:Estilos.Contains($id)) { throw 'Marca um estilo.' }
+    if (@(Get-Process | Where-Object { $x=$null; try { $x=$_.Path } catch {}; $x -and $x -like "$($j.Pasta)\*" }).Count) { throw "Fecha o $($j.Nome) antes." }
+    $d=Visual-Lugar $j; $s=Visual-Estado $j; $dll=Dll-Do-Jogo $j; $alvo=Join-Path $d $dll.Nome; $ini=Join-Path $d 'ReShade.ini'
+    if (-not $s -and (Test-Path -LiteralPath $alvo)) { throw "Já existe um $($dll.Nome) na pasta deste jogo (mod ou outro ReShade). Tira ele primeiro pra não brigar com o meu." }
+    if (-not $s -and (Test-Path -LiteralPath $ini)) { Copy-Item -LiteralPath $ini -Destination "$ini.antes_destrava" -Force }
+    $rs=Pegar-ReShade; Etapa 70 'Colocando no jogo'
+    $v=Join-Path $d 'destrava-visual'; [void](New-Item -ItemType Directory -Path $v -Force); Copy-Item -LiteralPath (Join-Path $script:Pasta 'Destrava.fx') -Destination $v -Force
+    $val=$global:Sync.VisualVal; $p=@('Techniques=Destrava@Destrava.fx','TechniqueSorting=Destrava@Destrava.fx','','[Destrava.fx]')+@($script:VisCampos | ForEach-Object { "$_=$(Num $val[$_])" }); [IO.File]::WriteAllLines((Join-Path $v 'Destrava.ini'),[string[]]$p)
+    if (-not $s) { [IO.File]::WriteAllLines($ini,[string[]]@('[GENERAL]','EffectSearchPaths=.\destrava-visual','TextureSearchPaths=.\destrava-visual','PresetPath=.\destrava-visual\Destrava.ini','PerformanceMode=1','','[INPUT]','KeyEffects=119,0,0,0','KeyOverlay=36,0,0,0','','[OVERLAY]','TutorialProgress=4','ShowScreenshotMessage=0')) }
+    Copy-Item -LiteralPath (Join-Path $rs $(if ($dll.X64) {'ReShade64.dll'} else {'ReShade32.dll'})) -Destination $alvo -Force
+    # Red Dead 2 vem em Vulkan: passa pra DirectX 12, que e onde o filtro entra sozinho no jogo
+    $rdr=$(if ($s) { $s.Rdr }); if ($j.Nome -match 'Red Dead Redemption (2|II)') { $sx=Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Rockstar Games\Red Dead Redemption 2\Settings\system.xml'; if (Test-Path -LiteralPath $sx) { $t=Ler-Texto $sx; if ($t.Texto.Contains('kSettingAPI_Vulkan')) { [IO.File]::WriteAllText($sx,$t.Texto.Replace('kSettingAPI_Vulkan','kSettingAPI_DX12'),$t.Cod); $rdr=$sx } } }
+    [IO.File]::WriteAllText((Join-Path $v 'estado.json'),(ConvertTo-Json ([pscustomobject]@{ Estilo=$id; Valores=$val; Dll=$dll.Nome; Hash=(Resumo-Arq $alvo); Rdr=$rdr }) -Depth 4))
+    $global:Sync.VisualLigado=$true; $global:Sync.VisualAtual=$id; foreach ($k in $script:Estilos.Keys) { Mostrar "visual|$k" $null $null $(if ($k -eq $id) {'Ativado'} else {''}) $true ($k -ne $id) }
+    Gravar "VISUAL $($j.Nome): $id em $alvo ($((Split-Path $rs -Leaf)))"; Etapa 100 ''; "Visual $($script:Estilos[$id][0]) ativado no $($j.Nome). Abre o jogo: F8 liga e desliga pra comparar."
+}
+function Tirar-Visual {
+    $j=Jogo-Atual; $s=Visual-Estado $j; if (-not $s) { throw 'Não tem visual ativado neste jogo.' }; $d=Visual-Lugar $j
+    if (@(Get-Process | Where-Object { $x=$null; try { $x=$_.Path } catch {}; $x -and $x -like "$($j.Pasta)\*" }).Count) { throw "Fecha o $($j.Nome) antes." }
+    $a=Join-Path $d "$($s.Dll)"; if ("$($s.Dll)" -match '^(dxgi|d3d9|opengl32)\.dll$' -and (Resumo-Arq $a) -eq $s.Hash) { Remove-Item -LiteralPath $a -Force }
+    foreach ($n in 'ReShade.ini','ReShade.log','ReShade2.ini') { Remove-Item -LiteralPath (Join-Path $d $n) -Force -ErrorAction SilentlyContinue }; $o=Join-Path $d 'ReShade.ini.antes_destrava'; if (Test-Path -LiteralPath $o) { Move-Item -LiteralPath $o -Destination (Join-Path $d 'ReShade.ini') -Force }
+    $rx=Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Rockstar Games\Red Dead Redemption 2\Settings\system.xml'; if ($s.Rdr -and (Test-Path -LiteralPath $rx)) { $t=Ler-Texto $rx; [IO.File]::WriteAllText($rx,$t.Texto.Replace('kSettingAPI_DX12','kSettingAPI_Vulkan'),$t.Cod) }
+    Remove-Item -LiteralPath (Join-Path $d 'destrava-visual') -Recurse -Force; $global:Sync.VisualLigado=$false; $global:Sync.VisualAtual=''
+    foreach ($k in $script:Estilos.Keys) { Mostrar "visual|$k" $null $null $(if ($k -eq (Estilo-Recomendado $j.Nome)) {'Recomendado'} else {''}) $true ($k -ne $s.Estilo) }
+    Gravar "VISUAL $($j.Nome): tirado"; Etapa 100 ''; "O $($j.Nome) voltou ao visual original."
+}
+
 # ================= IDIOMAS =================
 # O programa e escrito em portugues. Cada arquivo de idiomas\ traz: frase original, TAB, traducao. {1} {2} sao os pedacos que mudam.
 $script:ArqIdioma = Join-Path $script:Pasta 'idioma.txt'
@@ -1931,7 +2036,7 @@ function Caixa([string]$t,[string]$tit='Destrava',$b='OK',$i='None') { [Windows.
 
 # ================= ATUALIZACAO ONLINE =================
 # versao.json diz qual e a versao nova e o sha256 do zip; versao.sig e a assinatura dele. Sem assinatura valida, nada e instalado.
-$script:Versao = '3.7'
+$script:Versao = '3.8'
 $script:ChavePublica = '<RSAKeyValue><Modulus>wlLjKOD8JUcEzf/B96eKZha7dj1VdNvM3/Va7/A6BOFithiZw2ou9fQR5K1OIiSxr93lVEthq+UT5dgxHEgC3i7RjQGzxYEXSKCyNvelnx8Jh8hYebYe86ZsjiI1AiQ0/yNQw6pHwuyhl09pSyIXYDKSlb4bMmWzl7lpbUBvXE0Db0fB4GqgIpzwIj/KpdUOovQ94RPuCut+sweQaG0JB4PUkE9w6GeOO/hC1z8T96lKFHxCFnkh1v3VBB/OloYCAP4qLRpIhyJ+Ckfd1RPLH7ysttb850RwC6TdB+nG6rUmgRWvskjnT/Of2YGRzr8jJgV3M9cuvomGMSBJQgLI/HeMgNXW3dGMBkAq0oSyLYzJhLBf7gNw/8st83mSTd37aekMcrRFdCyi5QWa+nccYHQcit1Cm9aWDvPP4a8CMFA4eEgGRECpQn5+P6T8Tlk8mIngJl+c1B5l1gJs7PRrP5+2AC8+XYKMuYZfYO38e2yP7zDnn3PBzMIdOHaiJl4b</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>'
 function Repo-Online { $a=Join-Path $script:Pasta 'repo.txt'; if (Test-Path -LiteralPath $a) { $r="$(Get-Content -LiteralPath $a -TotalCount 1)".Trim([char]0xFEFF,' '); if ($r -match '^[\w.-]+/[\w.-]+$') { $r } } }
 function Pegar-Online([string]$n) {
@@ -2004,7 +2109,7 @@ try {
 Carregar-Nativo
 # identidade propria: na barra de tarefas aparece o icone do programa, nao o do PowerShell
 try { Add-Type -Namespace TurboPC -Name Identidade -MemberDefinition '[DllImport("shell32.dll", CharSet=CharSet.Unicode)] public static extern int SetCurrentProcessExplicitAppUserModelID(string id);'; $script:IdOk=[TurboPC.Identidade]::SetCurrentProcessExplicitAppUserModelID('Destrava.Programa') } catch { Gravar "Identidade: $($_.Exception.Message)" }
-$global:Sync = [hashtable]::Synchronized(@{ Pct=0; Etapa=''; Msgs=([System.Collections.Queue]::Synchronized((New-Object System.Collections.Queue))); M=$null; Fim=$false; Reiniciar=$false; Resultado=$null; Drivers=0; Escolha=@(); Parar=$false; Parcial=$false; SemOpcional=$false; Instalando=$false; Erro=$null; Pausa=$false; Virus=@{}; Jogos=@(); JogoId=''; TemCopia=$false; Nota=$null; Modo='rec'; TemModos=$false; Instalar=$null; Nova=$null; NivelPc=$null })
+$global:Sync = [hashtable]::Synchronized(@{ Pct=0; Etapa=''; Msgs=([System.Collections.Queue]::Synchronized((New-Object System.Collections.Queue))); M=$null; Fim=$false; Reiniciar=$false; Resultado=$null; Drivers=0; Escolha=@(); Parar=$false; Parcial=$false; SemOpcional=$false; Instalando=$false; Erro=$null; Pausa=$false; Virus=@{}; Jogos=@(); JogoId=''; TemCopia=$false; Nota=$null; Modo='rec'; TemModos=$false; VisualOk=$false; VisualLigado=$false; VisualAtual=''; VisualVal=@{}; Instalar=$null; Nova=$null; NivelPc=$null })
 $arq = Join-Path $script:Pasta 'turbo.ps1'
 $xaml = Tr-Tela ([IO.File]::ReadAllText((Join-Path $script:Pasta 'tela.xaml'), [Text.Encoding]::UTF8))
 $win = [Windows.Markup.XamlReader]::Parse($xaml)
@@ -2080,7 +2185,7 @@ $script:Linhas = New-Object 'System.Collections.ObjectModel.ObservableCollection
 $ui.ListaFeita.ItemsSource=$script:Linhas; $script:PorId=@{}
 function Cor-Estado($e) {
     if ($e -match '^(Erro|Com problema|Não instalou|Não removeu|Não devolveu|Perigo)') { '#E8948A' } elseif ($e -match '^(Atenção|Desatualizado|Sem driver|Gargalo|Na fila|Baixando|Instalando|Conferindo|Reiniciar|Sem resposta|Pulado|Conferir|Não conferido|Removendo|Procurando|Preso|Melhorar|Recomendado)|(sobra\?|liberar)$') { '#DDBE7C' }
-    elseif ($e -match '^(Feito|Removido|Fechado|Atualizado|Pronto|Limpo|Devolvido|Já está)') { '#8DC5A5' } else { '#A3A9AD' }
+    elseif ($e -match '^(Feito|Removido|Fechado|Atualizado|Pronto|Limpo|Devolvido|Já está|Ativado)') { '#8DC5A5' } else { '#A3A9AD' }
 }
 function Receber($m) {
     if ($m.Texto) {
@@ -2100,11 +2205,19 @@ function Mostrar-Jogar {
     $j=Jogo-Atual; if (-not (Como-Abrir $j)) { return }; $f=@($script:Linhas | Where-Object { $_.Cru -eq 'Feito' } | ForEach-Object { $_.Nome -replace ' \(.*\)','' })
     $md=Modo-Jogo; if ($script:Qual -eq 'aplicarjogo' -and $f.Count -and $md -ne 'rec') { $ui.JogarTit.Text="$($j.Nome) está pronto pra jogar"; $ui.JogarSub.Text="No modo $($script:NomeModo[$md]): $($f.Count) opção(ões) mudaram." }
     elseif ($script:Qual -eq 'aplicarjogo' -and $f.Count) { $ui.JogarTit.Text="$($j.Nome) está pronto pra jogar"; $ui.JogarSub.Text="Com o que você aplicou: $($f -join ', ')." }
+    elseif ($script:Qual -in 'visual','aplicarvisual' -and $global:Sync.VisualLigado) { $ui.JogarTit.Text="$($j.Nome) está pronto pra jogar"; $ui.JogarSub.Text="Com o visual $($script:Estilos[$global:Sync.VisualAtual][0]). F8 liga e desliga dentro do jogo." }
     elseif ($global:Sync.TemCopia) { $ui.JogarTit.Text="$($j.Nome) está pronto pra jogar"; $ui.JogarSub.Text='Com as configurações que você já aplicou por aqui.' }
     else { $ui.JogarTit.Text="Jogar $($j.Nome)"; $ui.JogarSub.Text='Do jeito que está hoje. Se quiser mais FPS, aplica primeiro.' }
     $ui.CaixaJogar.Visibility='Visible'
 }
-function Mostrar-Modos { if (-not $global:Sync.TemModos) { return }; $md=Modo-Jogo; foreach ($m in $script:NomeModo.Keys) { $ui["Modo$m"].IsChecked=($m -eq $md) }; $ui.CaixaModos.Visibility='Visible' }
+function Mostrar-Visual {
+    if (-not $global:Sync.VisualOk) { return }; $ui.CaixaCor.Visibility='Visible'; $ui.BtnAtualizar.Content='Ativar'; $script:Acao='aplicarvisual'; $ui.BtnAtualizar.Visibility='Visible'; Por-Cor $global:Sync.VisualVal
+    if ($global:Sync.VisualLigado) { $ui.BtnOriginal.Content='Desativar'; $ui.BtnOriginal.Visibility='Visible' }
+}
+function Por-Cor($v) { $script:Cores=@{}; foreach ($k in $script:VisCampos) { $script:Cores[$k]=[double]$v[$k] }; $script:Pondo=$true; foreach ($k in 'Cor','Contraste','Nitidez','Sombras') { $ui["Sl$k"].Value=[Math]::Round(100*$script:Cores[$k]); $ui["Val$k"].Text="$([int]$ui["Sl$k"].Value)" }; $script:Pondo=$false }
+function Estilo-Marcado { $l=@($script:Linhas | Where-Object { $_.PodeMarcar -and $_.Marcado })[0]; if ($l) { "$($l.Id)".Split('|')[1] } }
+function Cor-Do-Estilo($k) { if ($k) { $e=$script:Estilos[$k]; $v=@{}; for ($i=0; $i -lt 7; $i++) { $v[$script:VisCampos[$i]]=$e[$i+2] }; Por-Cor $v } }
+function Mostrar-Modos { $ui.LinhaModos.Visibility='Visible'; $ui.CaixaModos.Visibility=$(if ($global:Sync.TemModos) {'Visible'} else {'Collapsed'}); if (-not $global:Sync.TemModos) { return }; $md=Modo-Jogo; foreach ($m in $script:NomeModo.Keys) { $ui["Modo$m"].IsChecked=($m -eq $md) }; }
 function Mostrar-Nota {
     $n=$global:Sync.Nota; if (-not $n) { return }; $gl={ param($v) [Windows.GridLength]::new([double]$v,[Windows.GridUnitType]::Star) }
     $ui.NotaTit.Text=$n.Titulo; $ui.NotaTit.Foreground=Cor $n.Cor; $ui.NotaSub.Text=$n.Sub; $ui.Nota.BorderBrush=Cor $n.Cor
@@ -2121,17 +2234,17 @@ function Mostrar-Vitrine {
     })
     $script:Qual='jogos'; $n=@($global:Sync.Jogos).Count
     $ui.TxtTitulo.Text='Meus jogos'; $ui.TxtEtapa.Text="$n jogo(s) neste PC. Clica num pra ver o que dá pra melhorar."; $ui.Barra.Value=100
-    $ui.BtnAchar.Visibility='Visible'; $ui.BtnAtualizar.Content='Procurar de novo'; $ui.BtnAtualizar.Visibility='Visible'; $script:Acao='jogos'; $ui.BtnVoltar.Visibility='Collapsed'; $ui.BtnCapa.Visibility='Collapsed'; $ui.BtnTudo.Visibility='Collapsed'; $ui.CaixaJogar.Visibility='Collapsed'; $ui.CaixaModos.Visibility='Collapsed'; $ui.BtnOriginal.Visibility='Collapsed'; $ui.CaixaReiniciar.Visibility='Collapsed'
+    $ui.BtnAchar.Visibility='Visible'; $ui.BtnAtualizar.Content='Procurar de novo'; $ui.BtnAtualizar.Visibility='Visible'; $script:Acao='jogos'; $ui.BtnVoltar.Visibility='Collapsed'; $ui.BtnCapa.Visibility='Collapsed'; $ui.BtnTudo.Visibility='Collapsed'; $ui.CaixaJogar.Visibility='Collapsed'; $ui.LinhaModos.Visibility='Collapsed'; $ui.CaixaCor.Visibility='Collapsed'; $ui.BtnOriginal.Visibility='Collapsed'; $ui.CaixaReiniciar.Visibility='Collapsed'
     $ui.ListaFeita.Visibility='Collapsed'; $ui.Vitrine.Visibility='Visible'; $ui.PainelInicio.Visibility='Collapsed'; $ui.PainelTrab.Visibility='Visible'; Animar 'AnimTrab'
 }
 function Travar([bool]$s) { foreach ($b in 'AbaJogos','AbaEquip','AbaJogo','AbaLimpar','AbaDiscos','AbaDrivers','AbaVirus','BtnDesfazer') { $ui[$b].IsEnabled=(-not $s) }; $ui.BtnParar.Visibility=$(if ($s) {'Visible'} else {'Collapsed'}); $ui.BtnVoltar.Visibility=$(if ($s) {'Collapsed'} else {'Visible'}); $ui.Radar.Visibility=$(if ($s -and $script:Efeitos) {'Visible'} else {'Collapsed'}); if ($s) { if ($script:Efeitos -and -not $script:EmJogo) { $win.FindResource('AnimRadar').Begin($win,$true) } } else { $win.FindResource('AnimRadar').Stop($win) } }
 function Comecar($qual,$codigo,$titulo) {
     if ($script:Trab) { return }
     $script:Qual=$qual; $s=$global:Sync; $s.Pct=0; $s.Etapa='Começando'; $s.Resultado=$null; $s.Erro=$null; $s.Reiniciar=$false; $s.Parar=$false
-    if ($qual -notin 'atualizar','remover','devolver','aplicarjogo','aplicartela') { $script:Linhas.Clear(); $script:PorId=@{} }
+    if ($qual -notin 'atualizar','remover','devolver','aplicarjogo','aplicartela','aplicarvisual','tirarvisual') { $script:Linhas.Clear(); $script:PorId=@{} }
     $script:Titulo=$titulo; $ui.TxtTitulo.Text=$titulo; $ui.Barra.Value=0; $ui.BtnParar.IsEnabled=$true
     $ui.Vitrine.Visibility='Collapsed'; $ui.ListaFeita.Visibility='Visible'
-    foreach ($b in 'CaixaReiniciar','BtnAtualizar','BtnOriginal','BtnCapa','BtnTudo','CaixaJogar','BtnAchar','Nota','CaixaModos') { $ui[$b].Visibility='Collapsed' }
+    foreach ($b in 'CaixaReiniciar','BtnAtualizar','BtnOriginal','BtnCapa','BtnTudo','CaixaJogar','BtnAchar','Nota','LinhaModos','CaixaCor') { $ui[$b].Visibility='Collapsed' }
     $ui.PainelInicio.Visibility='Collapsed'; $ui.PainelConfig.Visibility='Collapsed'; $ui.PainelTrab.Visibility='Visible'; $ui.BtnConfig.IsEnabled=$false; Travar $true; Animar 'AnimTrab'; Som 'comeco'
     $script:Trab = Novo-Trabalho "try { `$Sync.Resultado = [string](Com-Trava { $codigo }) } catch { `$Sync.Erro = `$_.Exception.Message; if (`$Sync.Erro -ne 'PARADO') { Registrar `"ERRO: `$(`$_.Exception.Message)`" } }"
 }
@@ -2142,7 +2255,7 @@ function Encerrar-Trabalho {
     if ($global:Sync.Reiniciar) { $ui.CaixaReiniciar.Visibility='Visible' }
     if ($script:Qual -in 'virus','remover','quarentena') { $ui.BtnAtualizar.Content=$(if ($script:Qual -eq 'quarentena') {'Devolver marcados'} else {'Remover marcados'}); $script:Acao=$(if ($script:Qual -eq 'quarentena') {'devolver'} else {'remover'}) } elseif ($script:Qual -in 'drivers','atualizar') { $ui.BtnAtualizar.Content='Baixar e instalar'; $script:Acao='atualizar' } elseif ($false) {}
     elseif ($script:Qual -eq 'pontos') { $ui.BtnAtualizar.Content='Voltar pra este ponto'; $script:Acao='voltarponto' }
-    elseif ($script:Qual -in 'equip','aplicartela') { $ui.BtnAtualizar.Content='Aplicar marcados'; $script:Acao='aplicartela' } elseif ($script:Qual -in 'opcoes','aplicarjogo','voltarjogo') { $ui.BtnAtualizar.Content='Aplicar'; $script:Acao='aplicarjogo'; $ui.BtnCapa.Visibility='Visible'; Mostrar-Jogar; Mostrar-Modos; if (@($script:Linhas | Where-Object { $_.PodeMarcar }).Count) { $ui.BtnTudo.Visibility='Visible' }; if ($global:Sync.TemCopia) { $ui.BtnOriginal.Visibility='Visible' } }
+    elseif ($script:Qual -in 'equip','aplicartela') { $ui.BtnAtualizar.Content='Aplicar marcados'; $script:Acao='aplicartela' } elseif ($script:Qual -in 'visual','aplicarvisual','tirarvisual') { Mostrar-Visual; Mostrar-Jogar } elseif ($script:Qual -in 'opcoes','aplicarjogo','voltarjogo') { $ui.BtnOriginal.Content='Reverter'; $ui.BtnAtualizar.Content='Aplicar'; $script:Acao='aplicarjogo'; $ui.BtnCapa.Visibility='Visible'; Mostrar-Jogar; Mostrar-Modos; if (@($script:Linhas | Where-Object { $_.PodeMarcar }).Count) { $ui.BtnTudo.Visibility='Visible' }; if ($global:Sync.TemCopia) { $ui.BtnOriginal.Visibility='Visible' } }
     if ($script:Qual -in 'atualizar','virus','remover','quarentena','pontos','equip','aplicartela','opcoes','aplicarjogo' -and @($script:Linhas | Where-Object { $_.PodeMarcar }).Count) { $ui.BtnAtualizar.Visibility='Visible' }
     if ($global:Sync.Erro) { Som 'alerta' } else { Som 'pronto'; Animar 'AnimFlash' }
     if ($global:Sync.Erro -eq 'PARADO') { $ui.TxtTitulo.Text='Parado'; $ui.TxtEtapa.Text='Você parou no meio. O que já foi feito continua valendo.'; return }
@@ -2160,6 +2273,7 @@ function Encerrar-Trabalho {
         'novoponto' { $ui.TxtTitulo.Text='Ponto criado' }
         'jogos'    { if (@($global:Sync.Jogos).Count) { Mostrar-Vitrine } else { $ui.TxtTitulo.Text='Nenhum jogo encontrado'; $ui.BtnAchar.Visibility='Visible' } }
         'opcoes'   { $ui.TxtTitulo.Text=(Jogo-Atual).Nome }
+        { $_ -in 'visual','aplicarvisual','tirarvisual' } { $ui.TxtTitulo.Text="Visual: $((Jogo-Atual).Nome)" }
         'aplicarjogo' { $ui.TxtTitulo.Text=(Jogo-Atual).Nome+' ajustado' }
         'voltarjogo'  { $ui.TxtTitulo.Text=(Jogo-Atual).Nome }
         'equip'    { $ui.TxtTitulo.Text='Este PC'; $ui.BtnVoltar.Visibility='Collapsed'; Mostrar-Nota }
@@ -2181,10 +2295,15 @@ $ui.BtnGrande.Add_Click({
     if ($script:Pag -eq 'Jogo' -and $script:JogoLigado) { Comecar 'normal' 'Desligar-Turbo' 'Voltando ao normal'; return }
     $g=$Paginas[$script:Pag]; $c=$g.C; if ($script:Pag -eq 'Virus') { $c+=$(if ($ui.ChkFundo.IsChecked) {' $true'} else {' $false'}) }; Comecar $g.Q $c $g.W
 })
-$ui.BtnVoltar.Add_Click({ Som 'clique'; Abrir-Pagina $script:Pag })
+$ui.BtnVoltar.Add_Click({ Som 'clique'; if ($script:Qual -in 'visual','aplicarvisual','tirarvisual') { Comecar 'opcoes' 'Opcoes-Do-Jogo' (Jogo-Atual).Nome; return }; Abrir-Pagina $script:Pag })
+$ui.BtnVisual.Add_Click({ if (-not $script:Trab) { Som 'clique'; Comecar 'visual' 'Ver-Visual' "Visual: $((Jogo-Atual).Nome)" } })
+$ui.BtnCorZera.Add_Click({ Som 'clique'; Cor-Do-Estilo (Estilo-Marcado) })
+foreach ($k in 'Cor','Contraste','Nitidez','Sombras') { $ui["Sl$k"].Tag=$k; if ($k -eq 'Nitidez') { $ui["Sl$k"].Minimum=0 } elseif ($k -ne 'Cor') { $ui["Sl$k"].Minimum=-50 }; $ui["Sl$k"].Add_ValueChanged({ if ($script:Pondo) { return }; $k="$($this.Tag)"; $script:Cores[$k]=$this.Value/100; $ui["Val$k"].Text="$([int]$this.Value)" }) }
+# no visual so vale um estilo por vez
+$ui.ListaFeita.AddHandler([Windows.Controls.Primitives.ButtonBase]::ClickEvent,[Windows.RoutedEventHandler]{ param($s,$e) if ($script:Qual -notin 'visual','aplicarvisual','tirarvisual') { return }; $x=$e.OriginalSource.DataContext; if (-not $x.Id) { return }; foreach ($l in $script:Linhas) { $l.Marcado=($l.Id -eq $x.Id) }; Cor-Do-Estilo ("$($x.Id)".Split('|')[1]) })
 $ui.ListaJogos.AddHandler([Windows.Controls.Primitives.ButtonBase]::ClickEvent,[Windows.RoutedEventHandler]{ param($s,$e) $id="$($e.OriginalSource.Tag)"; if ($id -and -not $script:Trab) { $global:Sync.JogoId=$id; $global:Sync.Modo='rec'; $global:Sync.TemModos=$false; Comecar 'opcoes' 'Opcoes-Do-Jogo' (Jogo-Atual).Nome } })
 $ui.BtnJogar.Add_Click({ $a=Como-Abrir (Jogo-Atual); if ($a) { try { Start-Process explorer.exe $a; Gravar "JOGAR: $((Jogo-Atual).Nome)"; $ui.TxtEtapa.Text=$(if ($script:Med.usar) {"Abrindo o jogo. O medidor aparece sozinho; F$($script:Med.tecla-111) liga e desliga."} else {'Abrindo o jogo.'}); $win.WindowState='Minimized' } catch { $ui.TxtEtapa.Text="Não abriu: $($_.Exception.Message)" } } })
-$ui.BtnOriginal.Add_Click({ if (-not $script:Trab) { Comecar 'voltarjogo' 'Restaurar-Jogo' 'Voltando como era' } })
+$ui.BtnOriginal.Add_Click({ if ($script:Trab) { return }; if ($script:Qual -in 'visual','aplicarvisual','tirarvisual') { Comecar 'tirarvisual' 'Tirar-Visual' 'Desativando o visual' } else { Comecar 'voltarjogo' 'Restaurar-Jogo' 'Voltando como era' } })
 $ui.BtnNova.Add_Click({ if (-not $script:Trab) { Comecar 'novaversao' 'Baixar-Atualizacao' 'Atualizando o Destrava' } })
 $ui.TxtVersao.Content="versão $script:Versao"
 $ui.TxtVersao.Add_Click({ if (-not $script:Trab) { Comecar 'novaversao' 'Baixar-Atualizacao' 'Buscando atualização' } })
@@ -2223,6 +2342,10 @@ $ui.BtnAtualizar.Add_Click({
         $nm=@($script:Linhas | Where-Object { $_.Id -eq $ids[0] })[0]
         if ((Caixa "Voltar o Windows pra este ponto?`n`n$($nm.Nome)`n$($nm.Detalhe)`n`nO PC reinicia na hora e pode demorar alguns minutos. Salva tudo antes.`n`nFotos, vídeos e documentos não mudam. Programas e drivers instalados depois dessa data saem." 'Ponto de restauração' 'YesNo' 'Warning') -ne 'Yes') { return }
         $global:Sync.Escolha=$ids; Comecar 'voltarponto' 'Voltar-Ponto' 'Voltando pro ponto'; return
+    }
+    if ($script:Acao -eq 'aplicarvisual') {
+        $jv=Jogo-Atual; if ((Visual-SoHistoria $jv) -and -not $global:Sync.VisualLigado -and (Caixa "No $($jv.Nome), o filtro é só pro modo história.`n`nNo online ele pode dar banimento. Antes de entrar no online, desativa ele aqui.`n`nNo iniciador da Rockstar, desliga o BattlEye pra jogar a história com o filtro.`n`nAtivar?" 'Visual do jogo' 'YesNo' 'Warning') -ne 'Yes') { return }
+        $global:Sync.VisualVal=$script:Cores; $global:Sync.Escolha=$ids; Comecar 'aplicarvisual' 'Aplicar-Visual' 'Ativando o visual'; return
     }
     if ($script:Acao -eq 'aplicarjogo') { $global:Sync.Escolha=$ids; Comecar 'aplicarjogo' 'Aplicar-Jogo' 'Aplicando'; return }
     if ($script:Acao -eq 'aplicartela') { $global:Sync.Escolha=$ids; Comecar 'aplicartela' 'Aplicar-Tela' 'Ajustando o monitor'; return }

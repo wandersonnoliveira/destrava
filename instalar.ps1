@@ -104,7 +104,7 @@ try {
     if ($dest -ne $atual -and (Test-Path -LiteralPath $dest) -and @(Get-ChildItem -LiteralPath $dest -Force).Count) { throw (T 'A pasta {1} já existe e tem outras coisas dentro. Escolhe outra ou esvazia ela.' $dest) }
     Fechar-Aberto; Parar-DaPasta $dest; if ($atual) { Parar-DaPasta $atual }
     [void](New-Item -ItemType Directory -Path $dest -Force); Trancar-Pasta $dest
-    $doPrograma='turbo.ps1','tela.xaml','abrir.vbs','automatico.vbs','turbo.ico','vigia.cs','medidor.cs','sinais.txt','clique.wav','comeco.wav','item.wav','pronto.wav','alerta.wav'
+    $doPrograma='turbo.ps1','tela.xaml','abrir.vbs','automatico.vbs','turbo.ico','vigia.cs','medidor.cs','Destrava.fx','sinais.txt','clique.wav','comeco.wav','item.wav','pronto.wav','alerta.wav'
     # mudou de pasta: leva junto preferencias, capas, copias dos jogos, quarentena e o que serve pra desfazer
     if ($atual -and $dest -ne $atual) {
         foreach ($i in @(Get-ChildItem -LiteralPath $atual -Force | Where-Object { $doPrograma -notcontains $_.Name -and $_.Name -notin 'vigia.exe','medidor.exe','destrava.ico','idiomas','baixados','instalar.ps1','DESINSTALAR.bat' })) { Copy-Item -LiteralPath $i.FullName -Destination $dest -Recurse -Force }

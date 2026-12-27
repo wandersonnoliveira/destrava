@@ -776,6 +776,58 @@ Grande	Large
 Desligado	Off
 Abrindo o jogo. O medidor aparece sozinho; {1} liga e desliga.	Opening the game. The meter shows up by itself; {1} turns it on and off.
 Escolhe a cara do programa. Muda na hora.	Pick the look of the program. It changes right away.
+Visual do jogo (ReShade)	Game look (ReShade)
+Cor	Color
+Contraste	Contrast
+Nitidez	Sharpness
+Clarear sombras	Lift shadows
+Redefinir	Reset
+Ativar	Activate
+Desativar	Deactivate
+Ativado	Active
+Visual: {1}	Look: {1}
+Natural	Natural
+Um pouco mais nítido e vivo, sem parecer filtro.	A bit sharper and livelier, without looking like a filter.
+Nítido	Sharp
+Tira o borrão da imagem. Bom junto com DLSS ou FSR.	Removes blur from the image. Good together with DLSS or FSR.
+Cores vivas	Vivid colors
+Céu, mato e carro mais coloridos.	More colorful sky, grass and cars.
+Realista	Realistic
+Cor mais contida e contraste de câmera.	More restrained color and camera-like contrast.
+Cinema	Cinema
+Contraste forte, tom quente e bordas mais escuras.	Strong contrast, warm tone and darker edges.
+Fim de tarde	Late afternoon
+Tudo puxado pro dourado.	Everything leaning golden.
+Frio	Cold
+Tom azulado, bom pra neve, chuva e terror.	Bluish tone, good for snow, rain and horror.
+Noite clara	Bright night
+Clareia caverna, floresta e rua escura.	Brightens caves, forests and dark streets.
+Preto profundo	Deep black
+Preto forte, cara de TV OLED. Fica escuro à noite.	Strong blacks, OLED TV look. Gets dark at night.
+Enxergar melhor	See better
+Sombra clara e imagem nítida pra achar inimigo.	Bright shadows and sharp image to spot enemies.
+Escolhe outro estilo ou mexe na cor, e clica em Ativar. Dentro do jogo, F8 liga e desliga.	Pick another style or adjust the color, then click Activate. In the game, F8 turns it on and off.
+Escolhe um estilo e clica em Ativar. Dentro do jogo, F8 liga e desliga.	Pick a style and click Activate. In the game, F8 turns it on and off.
+Visual {1} ativado no {2}. Abre o jogo: F8 liga e desliga pra comparar.	{1} look active in {2}. Open the game: F8 turns it on and off so you can compare.
+Com o visual {1}. F8 liga e desliga dentro do jogo.	With the {1} look. F8 turns it on and off in the game.
+O {1} voltou ao visual original.	{1} is back to its original look.
+Vendo a versão mais nova do ReShade	Checking the newest ReShade version
+Baixando o ReShade {1} do site oficial	Downloading ReShade {1} from the official site
+Não consegui baixar o ReShade do site oficial: {1}	I could not download ReShade from the official site: {1}
+Colocando no jogo	Adding it to the game
+Ativando o visual	Activating the look
+Desativando o visual	Deactivating the look
+Marca um estilo.	Select a style.
+Não tem visual ativado neste jogo.	There is no look active in this game.
+Já existe um {1} na pasta deste jogo (mod ou outro ReShade). Tira ele primeiro pra não brigar com o meu.	There is already a {1} in this game's folder (a mod or another ReShade). Remove it first so they do not clash.
+Este jogo usa Vulkan, e nesse caso o filtro entraria em todos os jogos do PC. Se ele tiver a opção DirectX, troca dentro dele e tenta de novo.	This game uses Vulkan, and in that case the filter would load in every game on the PC. If it has a DirectX option, switch to it and try again.
+Não achei o programa deste jogo. Usa "Não achou seu jogo? Procure" e mostra o arquivo que abre ele.	I could not find this game's program. Use "Game missing? Find it" and point to the file that opens it.
+Este jogo já usa um programa próprio pra abrir, e um filtro por cima pode derrubar ele. Aqui eu não mexo.	This game already uses its own program to open, and a filter on top may crash it. I leave it alone.
+Jogo online com proteção contra trapaça. O filtro pode dar banimento, então aqui eu não coloco.	Online game with anti-cheat. The filter could get you banned, so I do not add it here.
+No Minecraft o visual vem de shader próprio (Iris ou OptiFine). O ReShade não é o caminho.	In Minecraft the look comes from its own shaders (Iris or OptiFine). ReShade is not the way.
+Este jogo tem proteção contra trapaça na pasta dele. O filtro pode dar banimento, então aqui eu não coloco.	This game has anti-cheat in its folder. The filter could get you banned, so I do not add it here.
+Visual do jogo	Game look
+No {1}, o filtro é só pro modo história.\n\nNo online ele pode dar banimento. Antes de entrar no online, desativa ele aqui.\n\nNo iniciador da Rockstar, desliga o BattlEye pra jogar a história com o filtro.\n\nAtivar?	In {1}, the filter is for story mode only.\n\nOnline it could get you banned. Before going online, deactivate it here.\n\nIn the Rockstar launcher, turn off BattlEye to play the story with the filter.\n\nActivate?
 Imagens|*.jpg;*.jpeg;*.png;*.bmp	Images|*.jpg;*.jpeg;*.png;*.bmp
 Jogo|*.exe	Game|*.exe
 Backup do Destrava|*.zip	Destrava backup|*.zip

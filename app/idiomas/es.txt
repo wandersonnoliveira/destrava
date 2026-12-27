@@ -776,6 +776,58 @@ Grande	Grande
 Desligado	Desactivado
 Abrindo o jogo. O medidor aparece sozinho; {1} liga e desliga.	Abriendo el juego. El medidor aparece solo; {1} lo activa y desactiva.
 Escolhe a cara do programa. Muda na hora.	Elige el aspecto del programa. Cambia al momento.
+Visual do jogo (ReShade)	Aspecto del juego (ReShade)
+Cor	Color
+Contraste	Contraste
+Nitidez	Nitidez
+Clarear sombras	Aclarar sombras
+Redefinir	Restablecer
+Ativar	Activar
+Desativar	Desactivar
+Ativado	Activado
+Visual: {1}	Aspecto: {1}
+Natural	Natural
+Um pouco mais nítido e vivo, sem parecer filtro.	Un poco más nítido y vivo, sin parecer un filtro.
+Nítido	Nítido
+Tira o borrão da imagem. Bom junto com DLSS ou FSR.	Quita lo borroso de la imagen. Bueno junto con DLSS o FSR.
+Cores vivas	Colores vivos
+Céu, mato e carro mais coloridos.	Cielo, hierba y coches más coloridos.
+Realista	Realista
+Cor mais contida e contraste de câmera.	Color más contenido y contraste de cámara.
+Cinema	Cine
+Contraste forte, tom quente e bordas mais escuras.	Contraste fuerte, tono cálido y bordes más oscuros.
+Fim de tarde	Atardecer
+Tudo puxado pro dourado.	Todo tirando a dorado.
+Frio	Frío
+Tom azulado, bom pra neve, chuva e terror.	Tono azulado, bueno para nieve, lluvia y terror.
+Noite clara	Noche clara
+Clareia caverna, floresta e rua escura.	Aclara cuevas, bosques y calles oscuras.
+Preto profundo	Negro profundo
+Preto forte, cara de TV OLED. Fica escuro à noite.	Negros fuertes, estilo TV OLED. Queda oscuro de noche.
+Enxergar melhor	Ver mejor
+Sombra clara e imagem nítida pra achar inimigo.	Sombras claras e imagen nítida para ver enemigos.
+Escolhe outro estilo ou mexe na cor, e clica em Ativar. Dentro do jogo, F8 liga e desliga.	Elige otro estilo o ajusta el color y haz clic en Activar. Dentro del juego, F8 lo activa y desactiva.
+Escolhe um estilo e clica em Ativar. Dentro do jogo, F8 liga e desliga.	Elige un estilo y haz clic en Activar. Dentro del juego, F8 lo activa y desactiva.
+Visual {1} ativado no {2}. Abre o jogo: F8 liga e desliga pra comparar.	Aspecto {1} activado en {2}. Abre el juego: F8 lo activa y desactiva para comparar.
+Com o visual {1}. F8 liga e desliga dentro do jogo.	Con el aspecto {1}. F8 lo activa y desactiva dentro del juego.
+O {1} voltou ao visual original.	{1} volvió a su aspecto original.
+Vendo a versão mais nova do ReShade	Viendo la versión más nueva de ReShade
+Baixando o ReShade {1} do site oficial	Descargando ReShade {1} del sitio oficial
+Não consegui baixar o ReShade do site oficial: {1}	No pude descargar ReShade del sitio oficial: {1}
+Colocando no jogo	Poniéndolo en el juego
+Ativando o visual	Activando el aspecto
+Desativando o visual	Desactivando el aspecto
+Marca um estilo.	Marca un estilo.
+Não tem visual ativado neste jogo.	No hay aspecto activado en este juego.
+Já existe um {1} na pasta deste jogo (mod ou outro ReShade). Tira ele primeiro pra não brigar com o meu.	Ya existe un {1} en la carpeta de este juego (un mod u otro ReShade). Quítalo primero para que no choquen.
+Este jogo usa Vulkan, e nesse caso o filtro entraria em todos os jogos do PC. Se ele tiver a opção DirectX, troca dentro dele e tenta de novo.	Este juego usa Vulkan, y en ese caso el filtro entraría en todos los juegos del PC. Si tiene la opción DirectX, cámbiala dentro del juego e intenta de nuevo.
+Não achei o programa deste jogo. Usa "Não achou seu jogo? Procure" e mostra o arquivo que abre ele.	No encontré el programa de este juego. Usa "¿Falta tu juego? Búscalo" y muestra el archivo que lo abre.
+Este jogo já usa um programa próprio pra abrir, e um filtro por cima pode derrubar ele. Aqui eu não mexo.	Este juego ya usa un programa propio para abrirse, y un filtro encima puede tirarlo. Aquí no toco nada.
+Jogo online com proteção contra trapaça. O filtro pode dar banimento, então aqui eu não coloco.	Juego online con protección antitrampas. El filtro puede causar un baneo, así que aquí no lo pongo.
+No Minecraft o visual vem de shader próprio (Iris ou OptiFine). O ReShade não é o caminho.	En Minecraft el aspecto viene de sus propios shaders (Iris u OptiFine). ReShade no es el camino.
+Este jogo tem proteção contra trapaça na pasta dele. O filtro pode dar banimento, então aqui eu não coloco.	Este juego tiene protección antitrampas en su carpeta. El filtro puede causar un baneo, así que aquí no lo pongo.
+Visual do jogo	Aspecto del juego
+No {1}, o filtro é só pro modo história.\n\nNo online ele pode dar banimento. Antes de entrar no online, desativa ele aqui.\n\nNo iniciador da Rockstar, desliga o BattlEye pra jogar a história com o filtro.\n\nAtivar?	En {1}, el filtro es solo para el modo historia.\n\nEn el online puede causar un baneo. Antes de entrar al online, desactívalo aquí.\n\nEn el lanzador de Rockstar, desactiva BattlEye para jugar la historia con el filtro.\n\n¿Activar?
 Imagens|*.jpg;*.jpeg;*.png;*.bmp	Imágenes|*.jpg;*.jpeg;*.png;*.bmp
 Jogo|*.exe	Juego|*.exe
 Backup do Destrava|*.zip	Copia de Destrava|*.zip

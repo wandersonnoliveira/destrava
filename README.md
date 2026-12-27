@@ -28,6 +28,13 @@ O Windows pode avisar que não conhece o programa, porque ele não tem certifica
 | **Vírus** | Procura vírus e minerador, explica em português e remove o que você marcar. O que sai fica na quarentena. |
 | **Equipamentos** | Tudo o que tem no PC, e o que está rodando abaixo do que podia. |
 
+**Dentro de cada jogo:**
+
+- **Medidor na tela (F9):** FPS, quedas, uso e temperatura da placa, VRAM, processador e memória. Não entra no jogo.
+- **Visual (ReShade):** 10 estilos prontos, com cor, contraste e nitidez. O [ReShade](https://reshade.me) é baixado do site oficial na hora de ativar. Não entra em jogo online com proteção contra trapaça.
+
+![Visual do jogo](imagens/visual.png)
+
 ![Equipamentos](imagens/equipamentos.png)
 
 *As imagens usam dados de exemplo.*
