@@ -1,0 +1,764 @@
+Modo jogo	Modo juego
+Meus jogos	Mis juegos
+Limpeza	Limpieza
+Discos	Discos
+Drivers	Drivers
+Vírus	Virus
+Equipamentos	Equipo
+Clica pra buscar atualização	Haz clic para buscar actualizaciones
+Medindo	Midiendo
+Versão nova: atualizar	Versión nueva: actualizar
+Configurações	Ajustes
+Minimizar	Minimizar
+Tela cheia	Pantalla completa
+Fechar	Cerrar
+Processador	Procesador
+Memória	Memoria
+Placa de vídeo	Tarjeta gráfica
+Ligar sozinho quando abrir um jogo	Activarse solo al abrir un juego
+Ler os discos inteiros (pode levar horas)	Leer los discos completos (puede tardar horas)
+Ver o que achou da última vez	Ver lo que encontró la última vez
+Ver a quarentena	Ver la cuarentena
+Mais usa memória	Usa más memoria
+Mais usa VRAM	Usa más VRAM
+Grafite	Grafito
+Claro	Claro
+Preto	Negro
+Laranja	Naranja
+Azul	Azul
+Rosa	Rosa
+Tema	Tema
+Escolhe a cara do programa. Ele fecha e abre de novo com as cores novas.	Elige el aspecto del programa. Se cierra y vuelve a abrir con los colores nuevos.
+Criar um agora	Crear uno ahora
+Escolher e voltar	Elegir y volver
+Ponto de restauração	Punto de restauración
+É uma foto do Windows de antes da limpeza. Se algo parar de funcionar, você volta pra ela. Fotos, vídeos e documentos não mudam; programa instalado depois do ponto sai.	Es una foto de Windows de antes de la limpieza. Si algo deja de funcionar, vuelves a ella. Fotos, videos y documentos no cambian; los programas instalados después del punto se quitan.
+Desfazer	Deshacer
+Desfazer só os ajustes	Deshacer solo los ajustes
+Volta os ajustes que o Destrava fez no Windows, sem mexer no resto. Mais leve que o ponto de restauração.	Revierte los ajustes que Destrava hizo en Windows, sin tocar lo demás. Más ligero que el punto de restauración.
+Ligados	Activados
+Animações e sons	Animaciones y sonidos
+Desligar deixa a tela parada e sem som. Durante um jogo eles já param sozinhos.	Al desactivarlos, la pantalla queda quieta y sin sonido. Durante un juego ya se detienen solos.
+Ligado	Activado
+Modo jogo automático	Modo juego automático
+Quando você abre um jogo, ele libera o PC. Quando fecha, volta tudo ao normal.	Cuando abres un juego, libera el PC. Al cerrarlo, todo vuelve a la normalidad.
+Trazer de volta	Recuperar
+Guardar	Guardar
+Backup das suas preferências	Copia de tus preferencias
+Guarda num arquivo as opções do programa e as capas que você colocou. Serve pra formatar o PC ou levar pra outro.	Guarda en un archivo las opciones del programa y las portadas que pusiste. Sirve para formatear el PC o llevarlo a otro.
+Buscar agora	Buscar ahora
+Atualização	Actualización
+O programa procura sozinho quando abre e a cada meia hora.	El programa busca solo al abrirse y cada media hora.
+Parar	Parar
+Voltar	Volver
+Não achou seu jogo? Procure	¿Falta tu juego? Búscalo
+Trocar capa	Cambiar portada
+Marcar tudo	Marcar todo
+Reverter	Revertir
+Baixar e instalar	Descargar e instalar
+Pronto pra jogar	Listo para jugar
+Reiniciar agora	Reiniciar ahora
+Depois	Después
+Precisa reiniciar pra terminar. Salva o que estiver aberto antes.	Hay que reiniciar para terminar. Guarda lo que tengas abierto antes.
+Limpeza automática	Limpieza automática
+Toda semana	Cada semana
+Todo mês	Cada mes
+Desligada	Desactivada
+Desfazer ajustes do Windows	Deshacer ajustes de Windows
+Temporários do seu usuário	Temporales de tu usuario
+Temporários do Windows	Temporales de Windows
+Restos de programas que travaram	Restos de programas que se colgaron
+Relatórios de erro do Windows	Informes de error de Windows
+Registros de travamento da placa de vídeo	Registros de fallos de la tarjeta gráfica
+Registros de tela azul	Registros de pantalla azul
+Instaladores velhos de driver NVIDIA	Instaladores viejos de drivers NVIDIA
+Notícias	Noticias
+Clima	El tiempo
+Obter Ajuda	Obtener ayuda
+Dicas	Consejos
+Paciência (Solitaire)	Solitario
+Portal de Realidade Misturada	Portal de realidad mixta
+Visualizador 3D	Visor 3D
+Paint 3D (o Paint normal fica)	Paint 3D (el Paint normal se queda)
+Pessoas	Contactos
+Mapas	Mapas
+Hub de Comentários	Centro de opiniones
+Propaganda do Office	Publicidad de Office
+Mensagens	Mensajes
+Planos Móveis	Planes móviles
+Carteira	Cartera
+Filmes e TV	Películas y TV
+Email e Calendário	Correo y Calendario
+Groove Música	Groove Música
+Gravador de Voz	Grabadora de voz
+Xbox antigo	Xbox antigua
+Resto da barra do Xbox	Restos de la barra de Xbox
+Legendas do Xbox	Subtítulos de Xbox
+Busca do Bing	Búsqueda de Bing
+Desligar a telemetria (Windows mandando dados de uso pra Microsoft)	Desactivar la telemetría (Windows enviando datos de uso a Microsoft)
+Desligar tarefas que mandam dados de uso	Desactivar tareas que envían datos de uso
+Desligar serviços que quase ninguém usa: carteira, telefonia, testes do Windows	Desactivar servicios que casi nadie usa: cartera, telefonía, pruebas de Windows
+Juntar os processos svchost do Windows (de uns 70 pra uns 20)	Agrupar los procesos svchost de Windows (de unos 70 a unos 20)
+Dar mais processador pra jogo, som e vídeo (reserva do Windows cai de 20% pra 10%)	Dar más procesador a juegos, sonido y video (la reserva de Windows baja del 20% al 10%)
+Não deixar o Windows pôr freio em programa que trava	Evitar que Windows frene los programas que se cuelgan
+Desligar o assistente de compatibilidade e os relatórios de erro	Desactivar el asistente de compatibilidad y los informes de error
+Não deixar a manutenção do Windows ligar o PC sozinha	Evitar que el mantenimiento de Windows encienda el PC solo
+Desligar a barra de jogos do Xbox	Desactivar la barra de juegos de Xbox
+Desligar servidores que PC comum não usa (site IIS, filas MSMQ, compartilhamento .NET)	Desactivar servidores que un PC normal no usa (sitio IIS, colas MSMQ, uso compartido .NET)
+Desligar a sincronização de contatos, email e calendário do Windows (você não tem o app Email)	Desactivar la sincronización de contactos, correo y calendario (no tienes la app Correo)
+Desligar tarefas escondidas de diagnóstico, instalação remota e assistência	Desactivar tareas ocultas de diagnóstico, instalación remota y asistencia
+Desligar a sincronização de jogos do Xbox (só sem o app Xbox)	Desactivar la sincronización de juegos de Xbox (solo sin la app Xbox)
+Desligar localização e NFC (só em PC de mesa)	Desactivar ubicación y NFC (solo en PC de escritorio)
+Tirar Cortana, Bing e notícias do menu Iniciar e da barra	Quitar Cortana, Bing y noticias del menú Inicio y la barra
+Windows Update não usa mais tua internet pra enviar atualização pra outros PCs	Windows Update ya no usa tu internet para enviar actualizaciones a otros PC
+Edge e Chrome param de rodar escondidos depois de fechados	Edge y Chrome dejan de funcionar ocultos después de cerrarlos
+Parar o histórico de atividades do Windows	Parar el historial de actividad de Windows
+Tirar a IA de 4 GB que o Chrome e o Edge baixam escondido	Quitar la IA de 4 GB que Chrome y Edge descargan a escondidas
+Desligar Copilot, Recall e a barra lateral do Edge	Desactivar Copilot, Recall y la barra lateral de Edge
+Tirar o resto das propagandas: tela de bloqueio, Configurações, Explorador e avisos sugeridos	Quitar el resto de la publicidad: pantalla de bloqueo, Configuración, Explorador y avisos sugeridos
+Não deixar a placa-mãe e os acessórios instalarem programa sozinhos	Evitar que la placa base y los accesorios instalen programas solos
+Desligar a impressora (só marca se não imprime nem salva em PDF)	Desactivar la impresora (solo si no imprimes ni guardas en PDF)
+Desligar serviços inúteis: mapas offline, modo vitrine de loja, fax	Desactivar servicios inútiles: mapas sin conexión, modo demo de tienda, fax
+Desligar a indexação de arquivos (a busca do Windows fica mais lenta)	Desactivar la indexación de archivos (la búsqueda de Windows va más lenta)
+Desligar a gravação escondida do Xbox	Desactivar la grabación oculta de Xbox
+Tirar propagandas, dicas e apps instalados sozinhos	Quitar publicidad, consejos y apps que se instalan solas
+Tirar a transparência das janelas (deixa a GPU mais livre)	Quitar la transparencia de las ventanas (libera un poco la GPU)
+Impedir apps da Loja de rodar escondidos (pode cortar notificações deles)	Impedir que las apps de la Tienda funcionen ocultas (puede cortar sus notificaciones)
+ERRO ao desfazer {1}: {2}	ERROR al deshacer {1}: {2}
+Voltou ao original: {1}	Volvió al original: {1}
+Notebook na bateria: não mexi na energia.	Portátil con batería: no cambié la energía.
+Energia já está no máximo.	La energía ya está al máximo.
+Energia em alto desempenho.	Energía en alto rendimiento.
+Plano de alto desempenho não existe neste Windows. Energia não mudou.	Este Windows no tiene plan de alto rendimiento. La energía no cambió.
+Plano de energia anterior de volta.	Volvió el plan de energía anterior.
+Fechei: {1}	Cerré: {1}
+Deixei aberto: {1} (em uso)	Dejé abierto: {1} (en uso)
+Fechei: {1} (sem chamada)	Cerré: {1} (sin llamada)
+Fechei: {1} (estava escondido, sem janela)	Cerré: {1} (estaba oculto, sin ventana)
+MEMÓRIA RAM quase cheia: fecha navegador e o que aparece na lista ao lado.	MEMORIA RAM casi llena: cierra el navegador y lo que aparece en la lista de al lado.
+MEMÓRIA DA PLACA DE VÍDEO cheia: abaixa a qualidade das TEXTURAS no jogo.	MEMORIA DE LA TARJETA GRÁFICA llena: baja la calidad de TEXTURAS en el juego.
+PLACA DE VÍDEO QUENTE: confere as fans e a entrada de ar.	TARJETA GRÁFICA CALIENTE: revisa los ventiladores y la entrada de aire.
+PROCESSADOR no limite: fecha programas e abaixa multidão, tráfego e distância de visão.	PROCESADOR al límite: cierra programas y baja multitud, tráfico y distancia de visión.
+UM NÚCLEO DO PROCESSADOR no limite: abaixa multidão, tráfego e distância de visão, ou trava o FPS.	UN NÚCLEO DEL PROCESADOR al límite: baja multitud, tráfico y distancia de visión, o limita los FPS.
+DISCO no limite: pausa download, atualização e cópia de arquivo.	DISCO al límite: pausa descargas, actualizaciones y copias de archivos.
+PLACA DE VÍDEO no máximo: normal em jogo pesado. Pra mais FPS, usa DLSS ou abaixa sombras e ray tracing.	TARJETA GRÁFICA al máximo: normal en un juego pesado. Para más FPS, usa DLSS o baja sombras y ray tracing.
+Nenhum gargalo neste momento. Aperta de novo com o jogo aberto e na hora que estiver pesado.	Ningún cuello de botella ahora. Pulsa de nuevo con el juego abierto y cuando vaya pesado.
+Medindo o PC	Midiendo el PC
+Ajustando a energia	Ajustando la energía
+Fechando o que não está em uso	Cerrando lo que no está en uso
+Dando prioridade pro jogo	Dando prioridad al juego
+{1} programa(s) de fundo agora dão a vez pro jogo.	{1} programa(s) de fondo ahora ceden el paso al juego.
+Medindo de novo	Midiendo de nuevo
+Pronto	Listo
+Memória: {0:N0}% antes, {1:N0}% agora. {2}	Memoria: {0:N0}% antes, {1:N0}% ahora. {2}
+Modo jogo desligado.	Modo juego desactivado.
+Tudo de volta ao normal.	Todo volvió a la normalidad.
+O Destrava já está fazendo outra coisa. Espera terminar.	Destrava ya está haciendo otra cosa. Espera a que termine.
+O Windows não informou	Windows no lo informó
+sem leitura	sin lectura
+uso agora	uso ahora
+usa a RAM do PC	usa la RAM del PC
+Ponto de restauração: já existe um das últimas 24 horas.	Punto de restauración: ya existe uno de las últimas 24 horas.
+Ponto de restauração criado.	Punto de restauración creado.
+Feito: {1}	Hecho: {1}
+Removendo {1}	Quitando {1}
+Removido: {1}	Quitado: {1}
+Desinstalando {1}	Desinstalando {1}
+Não deu pra remover {1}: código {2}	No se pudo quitar {1}: código {2}
+Removido: {1} (foi pra Lixeira)	Quitado: {1} (fue a la Papelera)
+A Steam vai perguntar se pode desinstalar. Clica em Desinstalar lá.	Steam preguntará si puede desinstalar. Haz clic en Desinstalar allí.
+Não deu pra remover {1}: {2}	No se pudo quitar {1}: {2}
+Criando ponto de restauração	Creando punto de restauración
+Sem ponto de restauração (Proteção do Sistema desligada). O botão Desfazer continua valendo pros ajustes.	Sin punto de restauración (Protección del sistema desactivada). El botón Deshacer sigue sirviendo para los ajustes.
+Procurando o que o Windows deixa ligado à toa	Buscando lo que Windows deja activado sin necesidad
+ERRO em {1}: {2}	ERROR en {1}: {2}
+Vendo o que abre sozinho com o Windows	Viendo qué se abre solo con Windows
+Não abre mais sozinho: {1}	Ya no se abre solo: {1}
+Procurando programas inúteis do Windows	Buscando programas inútiles de Windows
+Limpando: {1}	Limpiando: {1}
+Limpando versões velhas do Windows (essa demora alguns minutos)	Limpiando versiones viejas de Windows (esta tarda unos minutos)
+Versões velhas do Windows limpas.	Versiones viejas de Windows limpiadas.
+Limpeza de versões velhas não rodou (código {1}).	La limpieza de versiones viejas no se ejecutó (código {1}).
+Conferindo tudo	Revisando todo
+Teu PC está sem antivírus ligado	Tu PC no tiene antivirus activado
+O Destrava não mexe nisso. Liga em Segurança do Windows > Proteção contra vírus e ameaças.	Destrava no toca eso. Actívalo en Seguridad de Windows > Protección contra virus y amenazas.
+Atenção	Atención
+{1} a mais no C:   |   ajustes feitos: {2}   |   programas do Windows removidos: {3}	{1} más en C:   |   ajustes hechos: {2}   |   programas de Windows quitados: {3}
+Limpeza terminada	Limpieza terminada
+Vendo o que está instalado	Viendo lo que está instalado
+Varrendo {1}	Revisando {1}
+Lixeira do disco {1}	Papelera del disco {1}
+Ainda ocupa espaço. Dois cliques abre a Lixeira: confere e clica em Esvaziar.	Aún ocupa espacio. Doble clic abre la Papelera: revisa y haz clic en Vaciar.
+{1}  dá pra liberar	{1}  se puede liberar
+Parada desde {1}. Pode ser resto de programa ou jogo salvo: confere antes	Sin uso desde {1}. Puede ser resto de programa o partida guardada: revisa antes
+{1}  sobra?	{1}  ¿sobra?
+Uma das maiores pastas do PC	Una de las carpetas más grandes del PC
+{1} possíveis sobras ({2}) e {3} na Lixeira. Nada foi apagado.	{1} posibles sobras ({2}) y {3} en la Papelera. No se borró nada.
+Varredura terminada	Revisión terminada
+data desconhecida	fecha desconocida
+Lendo os drivers instalados	Leyendo los drivers instalados
+Perguntando pra NVIDIA	Preguntando a NVIDIA
+Placa de vídeo NVIDIA	Tarjeta gráfica NVIDIA
+Não consegui consultar: {1}	No pude consultar: {1}
+Sem resposta	Sin respuesta
+Procurando aparelho com problema	Buscando dispositivos con problemas
+Código {1}	Código {1}
+Com problema	Con problema
+Perguntando pra Microsoft se tem driver novo (pode levar uns minutos)	Preguntando a Microsoft si hay drivers nuevos (puede tardar unos minutos)
+Não respondeu: {1}	No respondió: {1}
+{1}, disponível: {2}	{1}, disponible: {2}
+Sem driver	Sin driver
+Desatualizado	Desactualizado
+Opcional	Opcional
+Instalado	Instalado
+Marca o que quer atualizar. Ele baixa e instala por aqui mesmo.	Marca lo que quieras actualizar. Descarga e instala desde aquí.
+Tudo em dia.	Todo al día.
+Só consegui conferir uma parte. Tenta de novo depois.	Solo pude revisar una parte. Intenta de nuevo después.
+Fecha o OBS primeiro. Atualizar driver no meio da live derruba tudo.	Cierra OBS primero. Actualizar un driver en pleno directo lo tira todo.
+Parece que tem jogo aberto. Fecha e tenta de novo.	Parece que hay un juego abierto. Ciérralo e intenta de nuevo.
+Sem ponto de restauração. Se um driver der problema, volta ele pelo Gerenciador de Dispositivos.	Sin punto de restauración. Si un driver da problemas, reviértelo en el Administrador de dispositivos.
+Buscando os drivers	Buscando los drivers
+O Windows Update não respondeu: {1}	Windows Update no respondió: {1}
+Não instalou	No se instaló
+Na fila	En cola
+Pede pra aceitar um contrato. Faz esse pelo Windows Update.	Pide aceptar un contrato. Haz este desde Windows Update.
+Pulado	Omitido
+Preparando {1}	Preparando {1}
+Baixando	Descargando
+Baixando {1}	Descargando {1}
+O download falhou (resultado {1})	La descarga falló (resultado {1})
+Instalando	Instalando
+Instalando {1}	Instalando {1}
+Atualizado	Actualizado
+Resultado {1}	Resultado {1}
+Atualizando a placa de vídeo	Actualizando la tarjeta gráfica
+{1} de {2} atualizado(s).	{1} de {2} actualizado(s).
+A NVIDIA não devolveu nenhum driver pra este Windows	NVIDIA no devolvió ningún driver para este Windows
+Instalado: {1}. O que o Windows Update tiver de novo aparece aqui embaixo.	Instalado: {1}. Lo nuevo de Windows Update aparece aquí abajo.
+Instalado: {1}. Procurando pelo Windows Update.	Instalado: {1}. Buscando por Windows Update.
+Você tem o {1}. Novo: {2}, de {3} ({4}). Ao atualizar você aceita a licença da NVIDIA.	Tienes la {1}. Nueva: {2}, de {3} ({4}). Al actualizar aceptas la licencia de NVIDIA.
+Instalado: {1}	Instalado: {1}
+O servidor respondeu {1}	El servidor respondió {1}
+Baixando {0:N0}%	Descargando {0:N0}%
+O download veio incompleto	La descarga llegó incompleta
+Já está na versão mais nova.	Ya está en la versión más nueva.
+Precisa de 5 GB livres no C: pra atualizar a placa de vídeo	Necesitas 5 GB libres en C: para actualizar la tarjeta gráfica
+Baixando o driver {1} da NVIDIA	Descargando el driver {1} de NVIDIA
+Conferindo a assinatura da NVIDIA	Comprobando la firma de NVIDIA
+Conferindo se é original da NVIDIA	Comprobando que sea original de NVIDIA
+Conferindo	Comprobando
+O arquivo não tem a assinatura da NVIDIA. Não instalei.	El archivo no tiene la firma de NVIDIA. No lo instalé.
+Você parou antes de instalar.	Paraste antes de instalar.
+Parado	Parado
+Instalando o driver da placa de vídeo. A tela pode piscar.	Instalando el driver de video. La pantalla puede parpadear.
+Leva alguns minutos. A tela pode piscar ou apagar um instante.	Tarda unos minutos. La pantalla puede parpadear o apagarse un instante.
+O instalador da NVIDIA passou de 30 minutos. Reinicia o PC e confere.	El instalador de NVIDIA pasó de 30 minutos. Reinicia el PC y revisa.
+Agora no {1}.	Ahora en la {1}.
+O instalador terminou, mas o Windows ainda mostra o {1}. Reinicia e confere aqui de novo.	El instalador terminó, pero Windows aún muestra la {1}. Reinicia y revisa aquí de nuevo.
+Conferir	Revisar
+Instalado. Termina depois de reiniciar.	Instalado. Termina al reiniciar.
+Reiniciar	Reiniciar
+O instalador da NVIDIA recusou (código {1}). Pode ser que ele não aceite mais Windows 10.	El instalador de NVIDIA se negó (código {1}). Puede que ya no acepte Windows 10.
+Programa malicioso	Programa malicioso
+Perigo	Peligro
+O Windows não deixou ler esta parte.	Windows no dejó leer esta parte.
+Não conferido	No revisado
+Abre sozinho com o Windows, de uma pasta incomum e sem assinatura.	Se abre solo con Windows, desde una carpeta inusual y sin firma.
+Olhando os programas abertos	Mirando los programas abiertos
+Usa nome de arquivo do Windows, mas está na pasta errada. Golpe comum de vírus.	Usa el nombre de un archivo de Windows, pero está en la carpeta equivocada. Truco común de virus.
+Escondido, sem assinatura e usando {0:N0}% do processador. Pode estar minerando.	Oculto, sin firma y usando el {0:N0}% del procesador. Puede estar minando.
+Está aberto, sem assinatura e numa pasta incomum.	Está abierto, sin firma y en una carpeta inusual.
+Conferência de assinaturas	Comprobación de firmas
+O Windows deste PC não está conferindo assinatura de programas. Parte da procura ficou de fora.	El Windows de este PC no está comprobando firmas de programas. Parte de la búsqueda quedó fuera.
+Olhando as conexões de internet	Mirando las conexiones de internet
+Conectado numa porta muito usada por minerador ({1}).	Conectado a un puerto muy usado por mineros ({1}).
+Olhando o que abre com o Windows	Mirando lo que se abre con Windows
+Colocado direto na pasta Inicializar. Se não foi você, desconfie.	Puesto directamente en la carpeta Inicio. Si no fuiste tú, desconfía.
+Tela inicial do Windows trocada	Pantalla inicial de Windows cambiada
+Outro programa abre junto ou no lugar do Windows.	Otro programa se abre junto o en lugar de Windows.
+Entrada do Windows alterada	Entrada de Windows alterada
+Outro programa abre quando você entra no Windows.	Otro programa se abre cuando entras en Windows.
+Olhando as tarefas agendadas	Mirando las tareas programadas
+Olhando os serviços	Mirando los servicios
+Serviço do Windows que roda de uma pasta incomum, sem assinatura.	Servicio de Windows que se ejecuta desde una carpeta inusual, sin firma.
+Olhando os esconderijos comuns	Mirando los escondites comunes
+Site de segurança bloqueado	Sitio de seguridad bloqueado
+Este PC está impedido de abrir um site de antivírus ou atualização:	Este PC no puede abrir un sitio de antivirus o actualización:
+Internet passando por outro programa	Internet pasando por otro programa
+Se você não usa proxy, desconfie:	Si no usas proxy, desconfía:
+O antivírus do Windows foi travado por fora. Programa de desligar o Defender faz isso, e vírus também. Se foi você, tudo bem.	El antivirus de Windows fue bloqueado desde fuera. Los programas para desactivar Defender hacen eso, y los virus también. Si fuiste tú, todo bien.
+Quando você abre este programa, abre outro no lugar:	Cuando abres este programa, se abre otro en su lugar:
+Pasta inteira liberada no antivírus	Carpeta entera permitida en el antivirus
+Vírus faz isso pra não ser visto. Se não foi você, desconfie:	Los virus hacen esto para no ser vistos. Si no fuiste tú, desconfía:
+Gatilho escondido: {1}	Disparador oculto: {1}
+Roda um comando sem aparecer em lugar nenhum:	Ejecuta un comando sin aparecer en ningún lado:
+Finge ser documento, foto ou vídeo, mas é programa.	Finge ser documento, foto o video, pero es un programa.
+Nada suspeito nas partes que olhei	Nada sospechoso en las partes que miré
+Nada suspeito encontrado	No se encontró nada sospechoso
+Nenhuma varredura garante 100%, mas os lugares mais usados por vírus estão normais.	Ninguna revisión garantiza el 100%, pero los lugares más usados por virus están normales.
+Limpo	Limpio
+{1} com cara de perigo e {2} pra conferir. Nada foi apagado.	{1} con pinta de peligro y {2} por revisar. No se borró nada.
+Nada suspeito encontrado.	No se encontró nada sospechoso.
+{1} parte(s) não deu pra conferir.	{1} parte(s) no se pudieron revisar.
+O servidor da Microsoft respondeu {1}	El servidor de Microsoft respondió {1}
+{1} item(ns) da última leitura dos discos ainda estão no PC.	{1} elemento(s) de la última lectura de los discos siguen en el PC.
+Buscando o scanner da Microsoft	Buscando el escáner de Microsoft
+Scanner da Microsoft em todos os discos	Escáner de Microsoft en todos los discos
+Baixando a versão de hoje	Descargando la versión de hoy
+O arquivo baixado não tem a assinatura da Microsoft. Não abri.	El archivo descargado no tiene la firma de Microsoft. No lo abrí.
+Lendo arquivo por arquivo há {1}. Pode levar horas. Dá pra usar o PC enquanto isso.	Leyendo archivo por archivo desde hace {1}. Puede tardar horas. Puedes usar el PC mientras tanto.
+Procurando	Buscando
+O scanner da Microsoft está lendo todos os discos	El escáner de Microsoft está leyendo todos los discos
+O scanner fechou sem deixar resultado (código {1}).	El escáner se cerró sin dejar resultado (código {1}).
+Achou {1} item(ns). Estão na lista.	Encontró {1} elemento(s). Están en la lista.
+Terminou	Terminó
+Leu todos os discos e não achou ameaça.	Leyó todos los discos y no encontró amenazas.
+Você parou antes do fim.	Paraste antes del final.
+O scanner da Microsoft não terminou, então os discos inteiros não foram conferidos.	El escáner de Microsoft no terminó, así que los discos completos no se revisaron.
+É do próprio Destrava.	Es del propio Destrava.
+O arquivo não está mais lá.	El archivo ya no está.
+É uma peça do Windows, no lugar certo. Não mexo.	Es una pieza de Windows, en su lugar correcto. No la toco.
+O Windows não está conferindo assinaturas neste PC. Por segurança não mexo na pasta dele.	Windows no comprueba firmas en este PC. Por seguridad no toco su carpeta.
+É um arquivo original da Microsoft. Não mexo.	Es un archivo original de Microsoft. No lo toco.
+Está na pasta do Windows e não deu pra ler a assinatura. Não mexo.	Está en la carpeta de Windows y no se pudo leer la firma. No lo toco.
+O Windows não deixou tirar nem no reinício.	Windows no dejó quitarlo ni al reiniciar.
+Fechando e cortando o que faz ele voltar	Cerrándolo y cortando lo que lo hace volver
+Removendo	Quitando
+Sai de vez quando o PC reiniciar.	Se va del todo cuando el PC reinicie.
+Está preso na quarentena. Dá pra devolver.	Está en cuarentena. Se puede devolver.
+Removido	Quitado
+Não removeu	No se quitó
+{1} removido(s).	{1} quitado(s).
+{1} só sai(em) quando reiniciar.	{1} solo sale(n) al reiniciar.
+{1} resistiu(ram).	{1} resistió(eron).
+Tirado em {1}. {2} {3}	Quitado el {1}. {2} {3}
+Preso	En cuarentena
+{1} item(ns) na quarentena. Marca só o que você tem certeza que é seu.	{1} elemento(s) en cuarentena. Marca solo lo que estés seguro de que es tuyo.
+Já existe um arquivo com esse nome no lugar.	Ya existe un archivo con ese nombre allí.
+O arquivo guardado sumiu.	El archivo guardado desapareció.
+Voltou pra {1}	Volvió a {1}
+Devolvido	Devuelto
+Não devolveu	No se devolvió
+{1} devolvido(s){2}.	{1} devuelto(s){2}.
+, {1} não deu	, {1} no se pudo
+a placa de vídeo	la tarjeta gráfica
+a placa de vídeo, nos jogos novos	la tarjeta gráfica, en juegos nuevos
+a pouca memória	la poca memoria
+a memória abaixo de 16 GB	la memoria por debajo de 16 GB
+o processador	el procesador
+o processador de poucos núcleos	los pocos núcleos del procesador
+PC muito bom pra jogo	PC muy bueno para jugar
+PC bom pra jogo	PC bueno para jugar
+PC pra jogo leve e médio	PC para juegos ligeros y medios
+PC pra jogo leve	PC para juegos ligeros
+Voa	Vuela
+Roda no alto	Va en alto
+Roda no médio	Va en medio
+Roda bem	Va bien
+Só no baixo	Solo en bajo
+Vai sofrer	Va a sufrir
+O que segura: {1}.	Lo que lo frena: {1}.
+Placa, processador e memória equilibrados.	Tarjeta, procesador y memoria equilibrados.
+Estimativa pra 1080p.	Estimación para 1080p.
+Jogos leves	Juegos ligeros
+Jogos médios	Juegos medios
+Jogos pesados	Juegos pesados
+O Windows não informou.	Windows no lo informó.
+Lendo processador e placa-mãe	Leyendo procesador y placa base
+Processador. {1} núcleos, {2} threads, até {3} GHz de base. Soquete {4}	Procesador. {1} núcleos, {2} hilos, hasta {3} GHz de base. Socket {4}
+Placa-mãe. BIOS {1}, de {2}	Placa base. BIOS {1}, del {2}
+Lendo a placa de vídeo	Leyendo la tarjeta gráfica
+Placa de vídeo.{1} Driver {2}, de {3}	Tarjeta gráfica.{1} Driver {2}, del {3}
+{1} GB de memória.	{1} GB de memoria.
+Lendo a memória	Leyendo la memoria
+Memória RAM	Memoria RAM
+{1} GB de memória {2}	{1} GB de memoria {2}
+{1} pente(s){2}, rodando a {3} MHz	{1} módulo(s){2}, a {3} MHz
+em {1} espaço(s)	en {1} ranura(s)
+Pente de {1} GB, no espaço {2}	Módulo de {1} GB, en la ranura {2}
+Pente	Módulo
+Sua memória aguenta {1} MHz e está a {2}	Tu memoria aguanta {1} MHz y está a {2}
+Dá pra ganhar FPS de graça: entra na BIOS e liga o XMP, DOCP ou EXPO.	FPS gratis: entra en la BIOS y activa XMP, DOCP o EXPO.
+Melhorar	Mejorar
+Só um pente de memória	Un solo módulo de memoria
+Com dois pentes iguais o jogo engasga menos. Com vídeo integrado a diferença é bem grande.	Con dos módulos iguales el juego se traba menos. Con gráficos integrados la diferencia es bastante grande.
+Pouca memória para jogo atual	Poca memoria para juegos actuales
+Com 16 GB os jogos novos param de travar por falta de memória.	Con 16 GB los juegos nuevos dejan de trabarse por falta de memoria.
+Lendo os discos	Leyendo los discos
+Disco	Disco
+{1} de {2} GB. Saúde: {3}	{1} de {2} GB. Salud: {3}
+Disco do Windows	Disco de Windows
+O Windows está num HD	Windows está en un disco duro
+Trocar por um SSD é o que mais muda um PC lento: liga, abre jogo e carrega muito mais rápido.	Cambiar a un SSD es lo que más cambia un PC lento: enciende, abre juegos y carga mucho más rápido.
+Lendo os monitores	Leyendo los monitores
+, rodando a {1} Hz	, a {1} Hz
+O monitor {1} vai até {2} Hz e está em {3}	El monitor {1} llega a {2} Hz y está a {3}
+Mudar deixa tudo mais fluido. Marca e clica em Aplicar.	Cambiarlo hace todo más fluido. Márcalo y haz clic en Aplicar.
+Modelos dos monitores ligados	Modelos de los monitores conectados
+Lendo som e rede	Leyendo sonido y red
+Som	Sonido
+Aparelhos de som	Dispositivos de sonido
+Rede	Red
+Rede ligada a {1}	Red conectada a {1}
+Bateria	Batería
+Notebook	Portátil
+Está na bateria: o jogo roda bem mais lento. Liga na tomada pra jogar.	Está con batería: el juego va mucho más lento. Enchúfalo para jugar.
+Ligado na tomada.	Enchufado.
+Versão {1}, instalado em {2}	Versión {1}, instalado el {2}
+Integridade de memória ligada	Integridad de memoria activada
+É uma proteção contra vírus que custa uns 5% de FPS, e mais em processador antigo. Não desligo sozinho: a escolha é sua, em Segurança do Windows, Segurança do dispositivo.	Es una protección contra virus que cuesta alrededor del 5% de FPS, y más en procesadores antiguos. No la desactivo solo: la decisión es tuya, en Seguridad de Windows, Seguridad del dispositivo.
+Dica	Consejo
+{1} coisa(s) dão pra melhorar neste PC. Estão em amarelo.	{1} cosa(s) se pueden mejorar en este PC. Están en amarillo.
+Está tudo rodando como devia.	Todo funciona como debe.
+Agora em {1} Hz. Antes: {2} Hz.	Ahora a {1} Hz. Antes: {2} Hz.
+Feito	Hecho
+O monitor não aceitou. Ficou como estava.	El monitor no lo aceptó. Quedó como estaba.
+Erro	Error
+{1} monitor(es) ajustado(s).	{1} monitor(es) ajustado(s).
+Isso é do Windows, não é um jogo.	Eso es de Windows, no es un juego.
+O jogo precisa estar dentro de uma pasta.	El juego tiene que estar dentro de una carpeta.
+Pegando a capa de {1}	Buscando la portada de {1}
+Você colocou	Lo pusiste tú
+Procurando na Steam	Buscando en Steam
+Procurando na Epic, GOG, EA, Ubisoft e outras	Buscando en Epic, GOG, EA, Ubisoft y otras
+Procurando jogos soltos nos discos	Buscando juegos sueltos en los discos
+Olhando {1}	Mirando {1}
+No disco	En el disco
+Conferindo os jogos	Revisando los juegos
+{1} jogo(s) neste PC. Clica num pra ver o que dá pra melhorar.	{1} juego(s) en este PC. Haz clic en uno para ver qué se puede mejorar.
+Não achei jogos instalados neste PC.	No encontré juegos instalados en este PC.
+Sombras	Sombras
+Sombra é o que mais pesa em quase todo jogo.	Las sombras son lo que más pesa en casi todos los juegos.
+Iluminação global	Iluminación global
+Muito pesada em jogo novo.	Muy pesada en juegos nuevos.
+Reflexos	Reflejos
+Tira reflexo que quase não se nota jogando.	Quita reflejos que casi no se notan jugando.
+Efeitos	Efectos
+Explosão, fumaça e fogo mais leves: menos queda na hora da ação.	Explosiones, humo y fuego más ligeros: menos caídas en plena acción.
+Tira borrão de movimento e brilho exagerado.	Quita el desenfoque de movimiento y el brillo exagerado.
+Grama e plantas	Hierba y plantas
+Menos planta na tela, menos peso.	Menos plantas en pantalla, menos peso.
+Distância de visão	Distancia de visión
+Alivia o processador.	Alivia el procesador.
+Texturas	Texturas
+Tem que caber na memória da placa, senão engasga.	Tiene que caber en la memoria de la tarjeta, si no se traba.
+Resolução interna (a imagem fica mais borrada)	Resolución interna (la imagen queda más borrosa)
+O maior ganho de FPS em PC fraco.	La mayor ganancia de FPS en un PC débil.
+Grama	Hierba
+Uma das opções que mais tira FPS no GTA V, principalmente no mato.	Una de las opciones que más FPS quita en GTA V, sobre todo en el campo.
+Muito pesado. O FXAA faz quase o mesmo.	Muy pesado. FXAA hace casi lo mismo.
+MSAA dos reflexos	MSAA de los reflejos
+Pesado e quase não aparece.	Pesado y casi no se ve.
+Distância estendida	Distancia ampliada
+Sobrecarrega o processador.	Sobrecarga el procesador.
+Sombra mais simples.	Sombras más simples.
+Sombra suave	Sombras suaves
+Suaviza a borda da sombra e custa FPS.	Suaviza el borde de la sombra y cuesta FPS.
+Reflexo mais simples em carro e vidro.	Reflejos más simples en coches y cristales.
+Tira brilho e borrão extra.	Quita brillo y desenfoque extra.
+Tesselação	Teselación
+Detalhe em árvore e chão que mal se nota.	Detalle en árboles y suelo que apenas se nota.
+Oclusão de ambiente	Oclusión ambiental
+Sombra leve nos cantos.	Sombra leve en las esquinas.
+Tem que caber na memória da placa.	Tiene que caber en la memoria de la tarjeta.
+Distância dos blocos	Distancia de los bloques
+O que mais pesa no Minecraft.	Lo que más pesa en Minecraft.
+Distância de simulação	Distancia de simulación
+Gráficos	Gráficos
+Modo rápido.	Modo rápido.
+Partículas	Partículas
+Menos fumaça e faísca.	Menos humo y chispas.
+Mistura de biomas	Mezcla de biomas
+Cor da grama. Quase não se nota.	Color de la hierba. Casi no se nota.
+Suavização (MSAA)	Suavizado (MSAA)
+Um dos que mais pesa no CS2.	Uno de los que más pesa en CS2.
+Sombra é cara em mapa aberto.	Las sombras son caras en mapas abiertos.
+Qualidade dos efeitos de luz	Calidad de los efectos de luz
+Alivia a placa.	Alivia la tarjeta.
+Menos queda com smoke e molotov.	Menos caídas con humos y molotovs.
+Cabelo em fios	Pelo por hebras
+Pesado e quase não aparece durante a partida.	Pesado y casi no se ve durante el partido.
+Qualidade geral	Calidad general
+Baixa gramado, torcida e estádio.	Baja césped, público y estadio.
+Pesa bastante na placa.	Pesa bastante en la tarjeta.
+O que mais pesa neste jogo.	Lo que más pesa en este juego.
+Sombras de contato e ambiente	Sombras de contacto y ambiente
+Detalhe fino que quase não se nota andando.	Detalle fino que casi no se nota en movimiento.
+Pesa em água e vidro.	Pesa en agua y cristal.
+Neblina e luz no ar	Niebla y luz en el aire
+Pesado em cena com névoa.	Pesado en escenas con niebla.
+Borrão de movimento e fundo desfocado	Desenfoque de movimiento y de fondo
+Tirar ainda deixa a imagem mais limpa.	Quitarlo además deja la imagen más limpia.
+O maior ganho de FPS.	La mayor ganancia de FPS.
+Resolução da tela	Resolución de pantalla
+É o que mais dá FPS. A imagem fica menos nítida.	Es lo que más FPS da. La imagen queda menos nítida.
+Se o jogo tiver DLSS, liga em Qualidade: sobe bastante o FPS com imagem quase igual.	Si el juego tiene DLSS, ponlo en Calidad: sube bastante los FPS con imagen casi igual.
+Se o jogo tiver FSR ou XeSS, liga em Qualidade: é o maior ganho de FPS com a menor perda de imagem.	Si el juego tiene FSR o XeSS, ponlo en Calidad: la mayor ganancia de FPS con la menor pérdida de imagen.
+Ray tracing desligado: é o que mais derruba FPS.	Ray tracing desactivado: es lo que más FPS quita.
+Textura no {1}: sua placa tem {2} GB, e passar do limite dá travadinha.	Texturas en {1}: tu tarjeta tiene {2} GB, y pasar del límite causa tirones.
+alto, sem passar disso	alto, sin pasar de ahí
+Limita o FPS em {1}, que é o que seu monitor mostra: a placa esquenta menos e o jogo fica mais liso.	Limita los FPS a {1}, que es lo que muestra tu monitor: la tarjeta se calienta menos y el juego va más fluido.
+Esse jogo não está mais na lista. Procura de novo.	Ese juego ya no está en la lista. Busca de nuevo.
+Este jogo está num HD	Este juego está en un disco duro
+Passa pro SSD: carrega muito mais rápido e trava menos em mapa grande.	Pásalo al SSD: carga mucho más rápido y se traba menos en mapas grandes.
+Usar sempre a placa de vídeo mais forte	Usar siempre la tarjeta gráfica más potente
+Este PC tem duas placas. Sem isso o jogo pode abrir na fraca.	Este PC tiene dos tarjetas. Sin esto el juego puede abrirse en la débil.
+Já está	Ya está
+Recomendado	Recomendado
+{1} Hoje em {2}, vai pra {3}.	{1} Hoy en {2}, pasa a {3}.
+{1} Hoje em {2}. Marca se quiser mais FPS: vai pra {3}.	{1} Hoy en {2}. Márcalo si quieres más FPS: pasa a {3}.
+Já está bom	Ya está bien
+Muda dentro do jogo, nas opções de vídeo.	Se cambia dentro del juego, en las opciones de video.
+Marquei o que vale a pena pro seu PC ({1}). Desmarca o que não quiser e clica em Aplicar.	Marqué lo que vale la pena para tu PC ({1}). Desmarca lo que no quieras y haz clic en Aplicar.
+Seu PC dá conta deste jogo. Se quiser ainda mais FPS, marca o que topa baixar e clica em Aplicar.	Tu PC puede con este juego. Si quieres aún más FPS, marca lo que aceptas bajar y haz clic en Aplicar.
+Este jogo guarda as opções num formato que ainda não sei mexer. Segue as dicas dentro dele.	Este juego guarda sus opciones en un formato que aún no sé cambiar. Sigue los consejos dentro de él.
+Esse jogo não está mais na lista.	Ese juego ya no está en la lista.
+Fecha o {1} antes. Com ele aberto, ele desfaz o que eu mudar.	Cierra {1} antes. Si está abierto, deshace lo que yo cambie.
+Guardando a configuração original	Guardando la configuración original
+{1} Estava em {2}, agora {3}.	{1} Estaba en {2}, ahora {3}.
+O jogo vai abrir na placa forte.	El juego se abrirá en la tarjeta potente.
+{1} ajuste(s) no {2}. Abre o jogo e sente a diferença. Não gostou? Clica em Reverter.	{1} ajuste(s) en {2}. Abre el juego y nota la diferencia. ¿No te gustó? Haz clic en Revertir.
+Não tem nada guardado deste jogo.	No hay nada guardado de este juego.
+Fecha o {1} antes.	Cierra {1} antes.
+{1} voltou como era.	{1} volvió a como estaba.
+Lendo os pontos de restauração	Leyendo los puntos de restauración
+Antes de uma limpeza do Destrava	Antes de una limpieza de Destrava
+Criado em {1} às {2}	Creado el {1} a las {2}
+Data desconhecida	Fecha desconocida
+Disponível	Disponible
+{1} ponto(s). Marca um e clica em Voltar pra este ponto. Suas fotos, vídeos e documentos não mudam.	{1} punto(s). Marca uno y haz clic en Volver a este punto. Tus fotos, videos y documentos no cambian.
+Não tem nenhum ponto ainda. Volta e clica em Criar um agora.	Aún no hay ningún punto. Vuelve y haz clic en Crear uno ahora.
+Preparando. O PC vai reiniciar sozinho	Preparando. El PC se reiniciará solo
+O PC vai reiniciar pra terminar de voltar.	El PC se reiniciará para terminar de volver.
+Criando o ponto de restauração	Creando el punto de restauración
+Ponto criado. Se algo der errado, é só voltar pra ele.	Punto creado. Si algo sale mal, solo vuelve a él.
+Esse arquivo não é um backup do Destrava.	Ese archivo no es una copia de Destrava.
+A atualização não tem a assinatura certa. Ignorei.	La actualización no tiene la firma correcta. La ignoré.
+Conferindo a versão nova	Comprobando la versión nueva
+Você já está na versão mais nova.	Ya tienes la versión más nueva.
+Baixando a versão {1}	Descargando la versión {1}
+O arquivo baixado veio diferente do original. Não instalei.	El archivo descargado es distinto del original. No lo instalé.
+Abrindo o pacote	Abriendo el paquete
+Versão {1} pronta. O programa vai fechar e abrir de novo.	Versión {1} lista. El programa se cerrará y abrirá de nuevo.
+Você ainda não fez a limpeza.	Aún no hiciste la limpieza.
+Última limpeza: hoje.	Última limpieza: hoy.
+Última limpeza: há {1} dia(s).	Última limpieza: hace {1} día(s).
+Liga sozinho quando você abre um jogo. O botão é só pra quando sentir o PC engasgar.	Se activa solo cuando abres un juego. El botón es para cuando sientas el PC trabado.
+Fecha o que está aberto à toa	Cierra lo que está abierto sin necesidad
+Poupa jogo, OBS, microfone e Discord em call	Respeta juegos, OBS, micrófono y llamadas de Discord
+Mostra onde está o gargalo	Muestra dónde está el cuello de botella
+Liberando o PC	Liberando el PC
+Limpeza geral	Limpieza general
+Um clique e ele deixa o Windows só com o essencial.	Un clic y Windows queda solo con lo esencial.
+Remove Cortana, Skype, Mapas, Clima, Paciência e parecidos	Quita Cortana, Skype, Mapas, El tiempo, Solitario y similares
+Desliga serviços e propagandas que rodam escondidos	Desactiva servicios y publicidad que corren ocultos
+Apaga lixo e versões velhas do Windows	Borra basura y versiones viejas de Windows
+Não toca em jogos, gravações nem documentos	No toca juegos, grabaciones ni documentos
+Limpando o PC	Limpiando el PC
+Varrer discos	Revisar discos
+Olha o C:, o D: e os outros discos atrás de coisa perdida.	Mira C:, D: y los demás discos en busca de cosas olvidadas.
+Acha restos de programas que você já tirou	Encuentra restos de programas que ya quitaste
+Mostra as maiores pastas	Muestra las carpetas más grandes
+Só mostra. Nada é apagado aqui	Solo muestra. Aquí no se borra nada
+Varrendo os discos	Revisando los discos
+Placa de vídeo, som, rede e o resto, da fonte oficial.	Video, sonido, red y lo demás, de la fuente oficial.
+Mostra o que está desatualizado	Muestra lo que está desactualizado
+Você marca, ele baixa e instala por aqui	Tú marcas, él descarga e instala desde aquí
+Só fonte oficial e com assinatura conferida	Solo fuente oficial y con firma comprobada
+Não atualiza durante jogo ou live: a tela pode piscar	No actualiza durante un juego o directo: la pantalla puede parpadear
+Procurando drivers	Buscando drivers
+Acha os jogos deste PC e mostra o que melhora cada um, de acordo com a sua placa.	Encuentra los juegos de este PC y muestra qué mejora cada uno según tu tarjeta.
+Steam, Epic, GOG, EA, Ubisoft, Riot e jogo solto no disco	Steam, Epic, GOG, EA, Ubisoft, Riot y juegos sueltos en el disco
+Baixa só o que pesa, e só se o seu PC precisar	Baja solo lo que pesa, y solo si tu PC lo necesita
+Guarda a configuração original pra voltar quando quiser	Guarda la configuración original para volver cuando quieras
+Procurando jogos	Buscando juegos
+Tudo o que tem dentro do seu PC, com marca e modelo.	Todo lo que hay dentro de tu PC, con marca y modelo.
+Placa de vídeo, placa-mãe, processador, memória, discos e monitor	Tarjeta gráfica, placa base, procesador, memoria, discos y monitor
+Avisa se a memória está lenta, se o monitor está abaixo do que aguenta e outras perdas	Avisa si la memoria va lenta, si el monitor está por debajo de lo que puede y otras pérdidas
+Lendo o PC	Leyendo el PC
+Procurar vírus	Buscar virus
+Vírus, minerador e ladrão de senha, mesmo com o antivírus desligado.	Virus, mineros y ladrones de contraseñas, incluso con el antivirus desactivado.
+Olha o que está aberto e o que abre com o Windows	Mira lo que está abierto y lo que se abre con Windows
+Explica o tipo de ameaça em português	Explica el tipo de amenaza con palabras simples
+Você marca o que quer tirar, e ele força a remoção	Marcas lo que quieres quitar y él fuerza la eliminación
+O que sai fica preso e dá pra devolver	Lo que sale queda en cuarentena y se puede devolver
+Procurando vírus	Buscando virus
+Modo jogo ligado	Modo juego activado
+Parou de jogar? Desliga pra voltar ao normal.	¿Terminaste de jugar? Desactívalo para volver a la normalidad.
+Fechado	Cerrado
+Em uso	En uso
+Gargalo	Cuello de botella
+É uma foto do Windows de antes da limpeza. Se algo der errado, você volta por ela na engrenagem lá em cima.	Es una foto de Windows de antes de la limpieza. Si algo sale mal, vuelve a ella desde el engranaje de arriba.
+{1} está pronto pra jogar	{1} está listo para jugar
+Com o que você aplicou: {1}.	Con lo que aplicaste: {1}.
+Com as configurações que você já aplicou por aqui.	Con la configuración que ya aplicaste aquí.
+Jogar {1}	Jugar {1}
+Do jeito que está hoje. Se quiser mais FPS, aplica primeiro.	Tal como está hoy. Si quieres más FPS, aplica primero.
+Procurar de novo	Buscar de nuevo
+Começando	Empezando
+Devolver marcados	Devolver marcados
+Remover marcados	Quitar marcados
+Voltar pra este ponto	Volver a este punto
+Aplicar marcados	Aplicar marcados
+Aplicar	Aplicar
+Você parou no meio. O que já foi feito continua valendo.	Paraste a la mitad. Lo que ya se hizo sigue valiendo.
+Deu um problema	Hubo un problema
+Modo jogo desligado	Modo juego desactivado
+Dois cliques abre a pasta.	Doble clic abre la carpeta.
+{1} driver(s) disponível(is)	{1} driver(s) disponible(s)
+Conferência incompleta	Revisión incompleta
+Nenhum driver novo	Ningún driver nuevo
+Atualização terminada	Actualización terminada
+Pontos de restauração	Puntos de restauración
+Voltando	Volviendo
+Ponto criado	Punto creado
+Nenhum jogo encontrado	No se encontraron juegos
+Este PC	Este PC
+Monitor ajustado	Monitor ajustado
+Achei coisa perigosa	Encontré algo peligroso
+Tem coisa pra conferir	Hay cosas por revisar
+Nada suspeito	Nada sospechoso
+Remoção terminada	Eliminación terminada
+Quarentena	Cuarentena
+Devolução terminada	Devolución terminada
+Ajustes desfeitos	Ajustes deshechos
+Voltando ao normal	Volviendo a la normalidad
+Abrindo o jogo.	Abriendo el juego.
+Não abriu: {1}	No se abrió: {1}
+Voltando como era	Volviendo a como estaba
+Atualizando o Destrava	Actualizando Destrava
+versão {1}	versión {1}
+Buscando atualização	Buscando actualización
+Escolhe a capa de {1}	Elige la portada de {1}
+Desligados	Desactivados
+Lendo os pontos	Leyendo los puntos
+Criando o ponto	Creando el punto
+Escolhe o programa que abre o jogo	Elige el programa que abre el juego
+Colocando {1}	Añadiendo {1}
+Guardado: {1} item(ns).	Guardado: {1} elemento(s).
+Não deu pra guardar.\n\n{1}	No se pudo guardar.\n\n{1}
+Pronto: {1} item(ns) de volta.	Listo: {1} elemento(s) recuperados.
+Não deu pra trazer.\n\n{1}	No se pudo recuperar.\n\n{1}
+Parando	Parando
+Marca pelo menos um.	Marca al menos uno.
+Marca só um ponto.	Marca solo un punto.
+Voltando pro ponto	Volviendo al punto
+Aplicando	Aplicando
+Ajustando o monitor	Ajustando el monitor
+Devolvendo	Devolviendo
+Remover {1} item(ns) marcado(s)?\n\nO programa é fechado na hora e fica preso na quarentena. Se for alarme falso, dá pra devolver.	¿Quitar {1} elemento(s) marcado(s)?\n\nEl programa se cierra al momento y queda en cuarentena. Si es una falsa alarma, puedes devolverlo.
+Remover	Quitar
+Atualizando os drivers	Actualizando los drivers
+Voltar todos os ajustes do Windows como eram antes?\n\nArquivos apagados e apps removidos não voltam por aqui.	¿Volver todos los ajustes de Windows a como estaban?\n\nLos archivos borrados y las apps quitadas no vuelven por aquí.
+Desfazendo os ajustes	Deshaciendo los ajustes
+Lendo a última procura	Leyendo la última búsqueda
+Abrindo a quarentena	Abriendo la cuarentena
+O Windows não deixou o modo automático ligar neste PC. O botão funciona normal.	Windows no permitió el modo automático en este PC. El botón funciona normal.
+Parando. Clica no X de novo pra fechar	Parando. Haz clic en la X de nuevo para cerrar
+Espera terminar	Espera a que termine
+no limite	al límite
+Versão {1} disponível: atualizar	Versión {1} disponible: actualizar
+PC no limite	PC al límite
+PC pesado	PC cargado
+PC leve	PC ligero
+. Jogo aberto: {1}, modo jogo ligado sozinho	. Juego abierto: {1}, modo juego activado solo
+trabalhando	trabajando
+tranquilo	tranquilo
+{1} ajustado	{1} ajustado
+Pós-processamento	Posprocesado
+Pós-efeitos	Posefectos
+Suavização	Suavizado
+Água	Agua
+Materiais	Materiales
+Vai mudar	Va a cambiar
+Baixo	Bajo
+Médio	Medio
+Alto	Alto
+Ultra	Ultra
+baixo	bajo
+médio	medio
+alto	alto
+fraco	débil
+forte	potente
+Hoje em {1}, vai pra {2}.	Hoy en {1}, pasa a {2}.
+Estava em {1}, agora {2}.	Estaba en {1}, ahora {2}.
+Volta pra resolução do seu monitor.	Vuelve a la resolución de tu monitor.
+Modo {1}: {2} opção(ões) vão mudar. Clica em Aplicar.	Modo {1}: {2} opción(es) van a cambiar. Haz clic en Aplicar.
+O jogo já está no modo {1}.	El juego ya está en modo {1}.
+Pro seu PC pode ficar pesado: se engasgar, volta pro Recomendado.	Puede ser pesado para tu PC: si se traba, vuelve a Recomendado.
+No modo {1}: {2} opção(ões) mudaram.	En modo {1}: {2} opción(es) cambiaron.
+Idioma	Idioma
+O programa fecha e abre de novo no idioma escolhido.	El programa se cierra y vuelve a abrir en el idioma elegido.
+{1} arquivos vistos.  {2}	{1} archivos vistos.  {2}
+Voltar o Windows pra este ponto?\n\n{1}\n{2}\n\nO PC reinicia na hora e pode demorar alguns minutos. Salva tudo antes.\n\nFotos, vídeos e documentos não mudam. Programas e drivers instalados depois dessa data saem.	¿Volver Windows a este punto?\n\n{1}\n{2}\n\nEl PC se reinicia al momento y puede tardar unos minutos. Guarda todo antes.\n\nFotos, videos y documentos no cambian. Los programas y drivers instalados después de esa fecha se quitan.
+Não consegui abrir a tela.\n\n{1}\n\nO erro ficou salvo no historico.txt.	No pude abrir la ventana.\n\n{1}\n\nEl error quedó guardado en historico.txt.
+Está minerando criptomoeda no seu PC.	Está minando criptomonedas en tu PC.
+Roda um comando embaralhado escondido. Muito usado por vírus.	Ejecuta un comando ofuscado y oculto. Muy usado por virus.
+Baixa coisa da internet sozinho e executa.	Descarga cosas de internet solo y las ejecuta.
+Driver com falha de segurança que vírus aproveita	Driver con un fallo de seguridad que aprovechan los virus
+O antivírus do Windows foi desligado por fora. Se foi você, tudo bem	El antivirus de Windows fue desactivado desde fuera. Si fuiste tú, todo bien
+Mexe na identificação do PC (spoofer). Comum em cheat, e vírus também usa	Cambia la identificación del PC (spoofer). Común en cheats, y los virus también lo usan
+Minerador de criptomoeda: usa seu PC pra dar dinheiro pros outros	Minero de criptomonedas: usa tu PC para dar dinero a otros
+Ladrão de senhas	Ladrón de contraseñas
+Dá controle do seu PC pra outra pessoa	Da el control de tu PC a otra persona
+Sequestra seus arquivos e cobra resgate	Secuestra tus archivos y pide rescate
+Baixa outros vírus	Descarga otros virus
+Ferramenta de pirataria ou trapaça: pode ser alarme falso, confere antes	Herramienta de piratería o trampas: puede ser falsa alarma, revisa antes
+Programa chato que mostra propaganda	Programa molesto que muestra publicidad
+Vírus que se espalha pros outros arquivos	Virus que se propaga a otros archivos
+Parece vírus pelo comportamento: pode ser alarme falso, confere antes	Parece virus por su comportamiento: puede ser falsa alarma, revisa antes
+Vírus disfarçado de programa normal	Virus disfrazado de programa normal
+Densidade de população mais baixa ajuda bastante quando o processador é o gargalo (trânsito e pedestres).	Bajar la densidad de población ayuda mucho cuando el procesador es el cuello de botella (tráfico y peatones).
+MSAA mais baixo e sombra no médio dão o maior ganho. Deixa o NVIDIA Reflex ligado, se tiver.	MSAA más bajo y sombras en medio dan la mayor ganancia. Deja NVIDIA Reflex activado, si lo tienes.
+Liga a renderização com vários núcleos e deixa material, detalhe e interface no baixo.	Activa el renderizado multinúcleo y deja materiales, detalle e interfaz en bajo.
+Modo de renderização em Desempenho: é a opção que mais aumenta o FPS em PC fraco.	Modo de renderizado en Rendimiento: es la opción que más sube los FPS en un PC débil.
+O mod Sodium (com Fabric) aumenta muito o FPS sem mudar o visual.	El mod Sodium (con Fabric) sube mucho los FPS sin cambiar el aspecto.
+Tira a qualidade gráfica do automático e baixa até ficar liso.	Quita la calidad gráfica del automático y bájala hasta que vaya fluido.
+Desliga sombra e deixa efeitos no médio: ajuda na luta de time.	Desactiva las sombras y deja los efectos en medio: ayuda en las peleas de equipo.
+Desliga o cabelo em fios (strand hair): é pesado e quase não aparece durante a partida.	Desactiva el pelo por hebras (strand hair): es pesado y casi no se ve en el partido.
+Desliga o streaming de textura sob demanda e deixa a meta de VRAM em 80%.	Desactiva el streaming de texturas bajo demanda y deja el objetivo de VRAM en 80%.
+Densidade de multidão no baixo alivia o processador. Reflexo em tela no baixo alivia a placa.	Densidad de multitud en bajo alivia el procesador. Reflejos en pantalla en bajo alivian la tarjeta.
+MSAA desligado, física da água e volumétricos no médio: são os três que mais pesam.	MSAA desactivado, física del agua y volumétricos en medio: son los tres que más pesan.
+Sombra, pós-processamento e efeitos no muito baixo. Textura pode ficar no médio.	Sombras, posprocesado y efectos en muy bajo. Las texturas pueden quedarse en medio.
+Sombra e qualidade da água no mínimo ajudam muito em base cheia.	Sombras y calidad del agua al mínimo ayudan mucho en bases llenas.
+Espera terminar de montar os shaders no menu antes de jogar, senão trava muito.	Espera a que terminen de compilarse los shaders en el menú antes de jugar, si no se traba mucho.
+Reiniciando em {1}s	Reiniciando en {1}s
+Atualizar ou mudar de pasta	Actualizar o cambiar de carpeta
+Instalação	Instalación
+Onde instalar	Dónde instalar
+Escolher pasta	Elegir carpeta
+Cancelar	Cancelar
+Instalar	Instalar
+A pasta fica trancada: só você, como administrador, consegue mexer nela.	La carpeta queda protegida: solo tú, como administrador, puedes modificarla.
+Nesse disco ele precisa ficar em {1}, pra nenhum outro programa trocar os arquivos dele.	En este disco tiene que ir en {1}, para que ningún otro programa cambie sus archivos.
+Escolhe uma pasta num disco deste PC.	Elige una carpeta en un disco de este PC.
+Esse disco sai do PC. Escolhe um que fica sempre ligado.	Ese disco es extraíble. Elige uno que esté siempre conectado.
+Esse disco não aceita proteção de pasta. Escolhe outro.	Ese disco no admite protección de carpetas. Elige otro.
+Nesse disco qualquer programa pode mexer em tudo. Escolhe outro, ou deixa na pasta normal.	En ese disco cualquier programa puede modificar todo. Elige otro, o deja la carpeta normal.
+Entra no Windows com uma conta de administrador e faz por ela.\n\nAqui o administrador é {1} e quem está usando é {2}.	Entra en Windows con una cuenta de administrador y hazlo desde ella.\n\nAquí el administrador es {1} y quien lo usa es {2}.
+Tirar o Destrava e voltar os ajustes do Windows como eram?\n\nProgramas removidos e arquivos apagados não voltam.	¿Quitar Destrava y volver los ajustes de Windows a como estaban?\n\nLos programas quitados y los archivos borrados no vuelven.
+Alguns ajustes não voltaram. Deixei a pasta {1} com a lista deles.	Algunos ajustes no volvieron. Dejé la carpeta {1} con la lista.
+Destrava removido. Reinicia o PC pra terminar.	Destrava quitado. Reinicia el PC para terminar.
+Não consegui remover tudo.\n\n{1}	No pude quitar todo.\n\n{1}
+Precisa do Windows 10 ou 11.	Se necesita Windows 10 u 11.
+Extrai o arquivo zip inteiro antes de instalar.	Extrae el archivo zip completo antes de instalar.
+A pasta {1} já existe e tem outras coisas dentro. Escolhe outra ou esvazia ela.	La carpeta {1} ya existe y tiene otras cosas dentro. Elige otra o vacíala.
+A instalação falhou.\n\n{1}	La instalación falló.\n\n{1}
+JOGAR	JUGAR
+LIBERAR	LIBERAR
+DESLIGAR	APAGAR
+LIMPAR	LIMPIAR
+VARRER	REVISAR
+PROCURAR	BUSCAR
+{1} de {2} GB livres	{1} de {2} GB libres
+{1} de {2} GB	{1} de {2} GB
+{1} de {2} MB, {3} MB/s	{1} de {2} MB, {3} MB/s
+{1}, de {2}/{3}/{4}	{1}, del {2}/{3}/{4}
+nos jogos novos	en juegos nuevos
+Placa-mãe	Placa base
+{1} ajuste(s) de volta ao original.	{1} ajuste(s) de vuelta al original.
+Antes: CPU {1} (núcleo mais cheio {2}) RAM {3} Disco {4} Placa de vídeo {5} VRAM {6}	Antes: CPU {1} (núcleo más cargado {2}) RAM {3} Disco {4} Tarjeta gráfica {5} VRAM {6}
+Depois: CPU {1} (núcleo mais cheio {2}) RAM {3} Disco {4} Placa de vídeo {5} VRAM {6}	Después: CPU {1} (núcleo más cargado {2}) RAM {3} Disco {4} Tarjeta gráfica {5} VRAM {6}
+Imagens|*.jpg;*.jpeg;*.png;*.bmp	Imágenes|*.jpg;*.jpeg;*.png;*.bmp
+Jogo|*.exe	Juego|*.exe
+Backup do Destrava|*.zip	Copia de Destrava|*.zip

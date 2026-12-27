@@ -10,7 +10,8 @@
 
 1. Clica com o botão direito no arquivo baixado e escolhe **Extrair tudo**.
 2. Abre a pasta e dá dois cliques em **INSTALAR.bat**.
-3. Aceita o "Sim". O atalho **Destrava** aparece na área de trabalho.
+3. Aceita o "Sim", escolhe o idioma (português, inglês ou espanhol) e a pasta, e clica em **Instalar**.
+4. O atalho **Destrava** aparece na área de trabalho. Pra tirar, usa **Aplicativos** do próprio Windows.
 
 Funciona no Windows 10 e 11, com placa NVIDIA, AMD ou Intel, em PC de mesa ou notebook.
 O Windows pode avisar que não conhece o programa, porque ele não tem certificado pago. O código inteiro está aqui pra quem quiser ler.
@@ -20,7 +21,7 @@ O Windows pode avisar que não conhece o programa, porque ele não tem certifica
 | Aba | O que faz |
 |---|---|
 | **Modo jogo** | Liga sozinho quando um jogo abre: libera memória e dá prioridade pro jogo. Desliga quando você fecha. |
-| **Meus jogos** | Acha os jogos do PC e mostra o que melhora cada um, de acordo com a sua placa. Dá pra voltar como era. |
+| **Meus jogos** | Acha os jogos do PC e aplica o recomendado pra sua placa, ou os modos Baixo, Médio, Alto e Ultra. Dá pra voltar como era. |
 | **Limpeza** | Tira propaganda, apps inúteis, serviços escondidos e lixo do Windows. |
 | **Discos** | Mostra sobras de programas e as pastas que mais ocupam espaço. |
 | **Drivers** | Procura, baixa e instala da fonte oficial. |

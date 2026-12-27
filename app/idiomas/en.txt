@@ -1,0 +1,764 @@
+Modo jogo	Game mode
+Meus jogos	My games
+Limpeza	Cleanup
+Discos	Drives
+Drivers	Drivers
+Vírus	Viruses
+Equipamentos	Hardware
+Clica pra buscar atualização	Click to check for updates
+Medindo	Measuring
+Versão nova: atualizar	New version: update
+Configurações	Settings
+Minimizar	Minimize
+Tela cheia	Full screen
+Fechar	Close
+Processador	Processor
+Memória	Memory
+Placa de vídeo	Graphics card
+Ligar sozinho quando abrir um jogo	Turn on by itself when a game opens
+Ler os discos inteiros (pode levar horas)	Read every drive in full (can take hours)
+Ver o que achou da última vez	See what it found last time
+Ver a quarentena	See quarantine
+Mais usa memória	Using most memory
+Mais usa VRAM	Using most VRAM
+Grafite	Graphite
+Claro	Light
+Preto	Black
+Laranja	Orange
+Azul	Blue
+Rosa	Pink
+Tema	Theme
+Escolhe a cara do programa. Ele fecha e abre de novo com as cores novas.	Pick the look of the program. It closes and reopens with the new colors.
+Criar um agora	Create one now
+Escolher e voltar	Choose and go back
+Ponto de restauração	Restore point
+É uma foto do Windows de antes da limpeza. Se algo parar de funcionar, você volta pra ela. Fotos, vídeos e documentos não mudam; programa instalado depois do ponto sai.	It is a snapshot of Windows from before the cleanup. If something stops working, you can go back to it. Photos, videos and documents do not change; programs installed after the point are removed.
+Desfazer	Undo
+Desfazer só os ajustes	Undo only the tweaks
+Volta os ajustes que o Destrava fez no Windows, sem mexer no resto. Mais leve que o ponto de restauração.	Reverts the tweaks Destrava made to Windows and leaves the rest alone. Lighter than the restore point.
+Ligados	On
+Animações e sons	Animations and sounds
+Desligar deixa a tela parada e sem som. Durante um jogo eles já param sozinhos.	Turning them off leaves the screen still and silent. They already stop by themselves during a game.
+Ligado	On
+Modo jogo automático	Automatic game mode
+Quando você abre um jogo, ele libera o PC. Quando fecha, volta tudo ao normal.	When you open a game, it frees up the PC. When you close it, everything goes back to normal.
+Trazer de volta	Bring back
+Guardar	Save
+Backup das suas preferências	Backup of your preferences
+Guarda num arquivo as opções do programa e as capas que você colocou. Serve pra formatar o PC ou levar pra outro.	Saves the program options and the covers you added to a file. Useful for reinstalling Windows or moving to another PC.
+Buscar agora	Check now
+Atualização	Update
+O programa procura sozinho quando abre e a cada meia hora.	The program checks by itself when it opens and every half hour.
+Parar	Stop
+Voltar	Back
+Não achou seu jogo? Procure	Game missing? Find it
+Trocar capa	Change cover
+Marcar tudo	Select all
+Reverter	Revert
+Baixar e instalar	Download and install
+Pronto pra jogar	Ready to play
+Reiniciar agora	Restart now
+Depois	Later
+Precisa reiniciar pra terminar. Salva o que estiver aberto antes.	A restart is needed to finish. Save anything open first.
+Limpeza automática	Automatic cleanup
+Toda semana	Every week
+Todo mês	Every month
+Desligada	Off
+Desfazer ajustes do Windows	Undo Windows tweaks
+Temporários do seu usuário	Your user's temporary files
+Temporários do Windows	Windows temporary files
+Restos de programas que travaram	Leftovers from crashed programs
+Relatórios de erro do Windows	Windows error reports
+Registros de travamento da placa de vídeo	Graphics card crash logs
+Registros de tela azul	Blue screen logs
+Instaladores velhos de driver NVIDIA	Old NVIDIA driver installers
+Notícias	News
+Clima	Weather
+Obter Ajuda	Get Help
+Dicas	Tips
+Paciência (Solitaire)	Solitaire
+Portal de Realidade Misturada	Mixed Reality Portal
+Visualizador 3D	3D Viewer
+Paint 3D (o Paint normal fica)	Paint 3D (regular Paint stays)
+Pessoas	People
+Mapas	Maps
+Hub de Comentários	Feedback Hub
+Propaganda do Office	Office ad
+Mensagens	Messaging
+Planos Móveis	Mobile Plans
+Carteira	Wallet
+Filmes e TV	Movies & TV
+Email e Calendário	Mail and Calendar
+Groove Música	Groove Music
+Gravador de Voz	Voice Recorder
+Xbox antigo	Old Xbox app
+Resto da barra do Xbox	Xbox bar leftovers
+Legendas do Xbox	Xbox captions
+Busca do Bing	Bing Search
+Desligar a telemetria (Windows mandando dados de uso pra Microsoft)	Turn off telemetry (Windows sending usage data to Microsoft)
+Desligar tarefas que mandam dados de uso	Turn off tasks that send usage data
+Desligar serviços que quase ninguém usa: carteira, telefonia, testes do Windows	Turn off services almost nobody uses: wallet, telephony, Windows testing
+Juntar os processos svchost do Windows (de uns 70 pra uns 20)	Group Windows svchost processes (from about 70 to about 20)
+Dar mais processador pra jogo, som e vídeo (reserva do Windows cai de 20% pra 10%)	Give games, sound and video more processor (Windows reserve drops from 20% to 10%)
+Não deixar o Windows pôr freio em programa que trava	Stop Windows from slowing down programs that crash
+Desligar o assistente de compatibilidade e os relatórios de erro	Turn off the compatibility assistant and error reports
+Não deixar a manutenção do Windows ligar o PC sozinha	Stop Windows maintenance from waking the PC
+Desligar a barra de jogos do Xbox	Turn off the Xbox game bar
+Desligar servidores que PC comum não usa (site IIS, filas MSMQ, compartilhamento .NET)	Turn off servers a normal PC does not use (IIS site, MSMQ queues, .NET sharing)
+Desligar a sincronização de contatos, email e calendário do Windows (você não tem o app Email)	Turn off Windows contact, mail and calendar sync (you do not have the Mail app)
+Desligar tarefas escondidas de diagnóstico, instalação remota e assistência	Turn off hidden diagnostics, remote install and assistance tasks
+Desligar a sincronização de jogos do Xbox (só sem o app Xbox)	Turn off Xbox game sync (only without the Xbox app)
+Desligar localização e NFC (só em PC de mesa)	Turn off location and NFC (desktop PCs only)
+Tirar Cortana, Bing e notícias do menu Iniciar e da barra	Remove Cortana, Bing and news from the Start menu and taskbar
+Windows Update não usa mais tua internet pra enviar atualização pra outros PCs	Windows Update no longer uses your internet to send updates to other PCs
+Edge e Chrome param de rodar escondidos depois de fechados	Edge and Chrome stop running hidden after you close them
+Parar o histórico de atividades do Windows	Stop Windows activity history
+Tirar a IA de 4 GB que o Chrome e o Edge baixam escondido	Remove the 4 GB AI that Chrome and Edge download behind your back
+Desligar Copilot, Recall e a barra lateral do Edge	Turn off Copilot, Recall and the Edge sidebar
+Tirar o resto das propagandas: tela de bloqueio, Configurações, Explorador e avisos sugeridos	Remove the remaining ads: lock screen, Settings, Explorer and suggested notices
+Não deixar a placa-mãe e os acessórios instalarem programa sozinhos	Stop the motherboard and accessories from installing programs by themselves
+Desligar a impressora (só marca se não imprime nem salva em PDF)	Turn off the printer (only if you never print or save to PDF)
+Desligar serviços inúteis: mapas offline, modo vitrine de loja, fax	Turn off useless services: offline maps, store demo mode, fax
+Desligar a indexação de arquivos (a busca do Windows fica mais lenta)	Turn off file indexing (Windows search gets slower)
+Desligar a gravação escondida do Xbox	Turn off hidden Xbox recording
+Tirar propagandas, dicas e apps instalados sozinhos	Remove ads, tips and self-installed apps
+Tirar a transparência das janelas (deixa a GPU mais livre)	Remove window transparency (frees the GPU a bit)
+Impedir apps da Loja de rodar escondidos (pode cortar notificações deles)	Stop Store apps from running hidden (may cut their notifications)
+ERRO ao desfazer {1}: {2}	ERROR undoing {1}: {2}
+Voltou ao original: {1}	Back to original: {1}
+Notebook na bateria: não mexi na energia.	Laptop on battery: I did not change the power plan.
+Energia já está no máximo.	Power is already at maximum.
+Energia em alto desempenho.	Power set to high performance.
+Plano de alto desempenho não existe neste Windows. Energia não mudou.	This Windows has no high performance plan. Power was not changed.
+Plano de energia anterior de volta.	Previous power plan is back.
+Fechei: {1}	Closed: {1}
+Deixei aberto: {1} (em uso)	Left open: {1} (in use)
+Fechei: {1} (sem chamada)	Closed: {1} (not in a call)
+Fechei: {1} (estava escondido, sem janela)	Closed: {1} (was hidden, no window)
+MEMÓRIA RAM quase cheia: fecha navegador e o que aparece na lista ao lado.	RAM almost full: close the browser and whatever shows in the list beside.
+MEMÓRIA DA PLACA DE VÍDEO cheia: abaixa a qualidade das TEXTURAS no jogo.	GRAPHICS CARD MEMORY full: lower TEXTURE quality in the game.
+PLACA DE VÍDEO QUENTE: confere as fans e a entrada de ar.	GRAPHICS CARD HOT: check the fans and the air intake.
+PROCESSADOR no limite: fecha programas e abaixa multidão, tráfego e distância de visão.	PROCESSOR at its limit: close programs and lower crowds, traffic and view distance.
+UM NÚCLEO DO PROCESSADOR no limite: abaixa multidão, tráfego e distância de visão, ou trava o FPS.	ONE PROCESSOR CORE at its limit: lower crowds, traffic and view distance, or cap the FPS.
+DISCO no limite: pausa download, atualização e cópia de arquivo.	DRIVE at its limit: pause downloads, updates and file copies.
+PLACA DE VÍDEO no máximo: normal em jogo pesado. Pra mais FPS, usa DLSS ou abaixa sombras e ray tracing.	GRAPHICS CARD at maximum: normal in a heavy game. For more FPS, use DLSS or lower shadows and ray tracing.
+Nenhum gargalo neste momento. Aperta de novo com o jogo aberto e na hora que estiver pesado.	No bottleneck right now. Press again with the game open, at the moment it feels heavy.
+Medindo o PC	Measuring the PC
+Ajustando a energia	Adjusting power
+Fechando o que não está em uso	Closing what is not in use
+Dando prioridade pro jogo	Giving the game priority
+{1} programa(s) de fundo agora dão a vez pro jogo.	{1} background program(s) now give way to the game.
+Medindo de novo	Measuring again
+Pronto	Done
+Memória: {0:N0}% antes, {1:N0}% agora. {2}	Memory: {0:N0}% before, {1:N0}% now. {2}
+Modo jogo desligado.	Game mode off.
+Tudo de volta ao normal.	Everything back to normal.
+O Destrava já está fazendo outra coisa. Espera terminar.	Destrava is already doing something else. Wait for it to finish.
+O Windows não informou	Windows did not say
+sem leitura	no reading
+uso agora	usage now
+usa a RAM do PC	uses PC RAM
+Ponto de restauração: já existe um das últimas 24 horas.	Restore point: there is already one from the last 24 hours.
+Ponto de restauração criado.	Restore point created.
+Feito: {1}	Done: {1}
+Removendo {1}	Removing {1}
+Removido: {1}	Removed: {1}
+Desinstalando {1}	Uninstalling {1}
+Não deu pra remover {1}: código {2}	Could not remove {1}: code {2}
+Removido: {1} (foi pra Lixeira)	Removed: {1} (sent to the Recycle Bin)
+A Steam vai perguntar se pode desinstalar. Clica em Desinstalar lá.	Steam will ask if it can uninstall. Click Uninstall there.
+Não deu pra remover {1}: {2}	Could not remove {1}: {2}
+Criando ponto de restauração	Creating restore point
+Sem ponto de restauração (Proteção do Sistema desligada). O botão Desfazer continua valendo pros ajustes.	No restore point (System Protection is off). The Undo button still works for the tweaks.
+Procurando o que o Windows deixa ligado à toa	Looking for what Windows leaves on for no reason
+ERRO em {1}: {2}	ERROR in {1}: {2}
+Vendo o que abre sozinho com o Windows	Checking what starts with Windows
+Não abre mais sozinho: {1}	No longer starts by itself: {1}
+Procurando programas inúteis do Windows	Looking for useless Windows programs
+Limpando: {1}	Cleaning: {1}
+Limpando versões velhas do Windows (essa demora alguns minutos)	Cleaning old Windows versions (this one takes a few minutes)
+Versões velhas do Windows limpas.	Old Windows versions cleaned.
+Limpeza de versões velhas não rodou (código {1}).	Old version cleanup did not run (code {1}).
+Conferindo tudo	Checking everything
+Teu PC está sem antivírus ligado	Your PC has no antivirus turned on
+O Destrava não mexe nisso. Liga em Segurança do Windows > Proteção contra vírus e ameaças.	Destrava does not touch that. Turn it on in Windows Security > Virus & threat protection.
+Atenção	Attention
+{1} a mais no C:   |   ajustes feitos: {2}   |   programas do Windows removidos: {3}	{1} freed on C:   |   tweaks applied: {2}   |   Windows programs removed: {3}
+Limpeza terminada	Cleanup finished
+Vendo o que está instalado	Checking what is installed
+Varrendo {1}	Scanning {1}
+Lixeira do disco {1}	Recycle Bin of drive {1}
+Ainda ocupa espaço. Dois cliques abre a Lixeira: confere e clica em Esvaziar.	Still taking up space. Double-click opens the Recycle Bin: check it and click Empty.
+{1}  dá pra liberar	{1}  can be freed
+Parada desde {1}. Pode ser resto de programa ou jogo salvo: confere antes	Untouched since {1}. May be a program leftover or a saved game: check first
+{1}  sobra?	{1}  leftover?
+Uma das maiores pastas do PC	One of the largest folders on the PC
+{1} possíveis sobras ({2}) e {3} na Lixeira. Nada foi apagado.	{1} possible leftovers ({2}) and {3} in the Recycle Bin. Nothing was deleted.
+Varredura terminada	Scan finished
+data desconhecida	unknown date
+Lendo os drivers instalados	Reading installed drivers
+Perguntando pra NVIDIA	Asking NVIDIA
+Placa de vídeo NVIDIA	NVIDIA graphics card
+Não consegui consultar: {1}	Could not check: {1}
+Sem resposta	No answer
+Procurando aparelho com problema	Looking for devices with problems
+Código {1}	Code {1}
+Com problema	Problem
+Perguntando pra Microsoft se tem driver novo (pode levar uns minutos)	Asking Microsoft for new drivers (may take a few minutes)
+Não respondeu: {1}	Did not answer: {1}
+{1}, disponível: {2}	{1}, available: {2}
+Sem driver	No driver
+Desatualizado	Outdated
+Opcional	Optional
+Instalado	Installed
+Marca o que quer atualizar. Ele baixa e instala por aqui mesmo.	Select what you want to update. It downloads and installs right here.
+Tudo em dia.	Everything up to date.
+Só consegui conferir uma parte. Tenta de novo depois.	I could only check part of it. Try again later.
+Fecha o OBS primeiro. Atualizar driver no meio da live derruba tudo.	Close OBS first. Updating a driver during a stream drops everything.
+Parece que tem jogo aberto. Fecha e tenta de novo.	A game seems to be open. Close it and try again.
+Sem ponto de restauração. Se um driver der problema, volta ele pelo Gerenciador de Dispositivos.	No restore point. If a driver causes trouble, roll it back in Device Manager.
+Buscando os drivers	Getting the drivers
+O Windows Update não respondeu: {1}	Windows Update did not answer: {1}
+Não instalou	Not installed
+Na fila	Queued
+Pede pra aceitar um contrato. Faz esse pelo Windows Update.	It asks you to accept an agreement. Do this one in Windows Update.
+Pulado	Skipped
+Preparando {1}	Preparing {1}
+Baixando	Downloading
+Baixando {1}	Downloading {1}
+O download falhou (resultado {1})	Download failed (result {1})
+Instalando	Installing
+Instalando {1}	Installing {1}
+Atualizado	Updated
+Resultado {1}	Result {1}
+Atualizando a placa de vídeo	Updating the graphics card
+{1} de {2} atualizado(s).	{1} of {2} updated.
+A NVIDIA não devolveu nenhum driver pra este Windows	NVIDIA returned no driver for this Windows
+Instalado: {1}. O que o Windows Update tiver de novo aparece aqui embaixo.	Installed: {1}. Anything new from Windows Update shows up below.
+Instalado: {1}. Procurando pelo Windows Update.	Installed: {1}. Searching through Windows Update.
+Você tem o {1}. Novo: {2}, de {3} ({4}). Ao atualizar você aceita a licença da NVIDIA.	You have {1}. New: {2}, from {3} ({4}). By updating you accept the NVIDIA license.
+Instalado: {1}	Installed: {1}
+O servidor respondeu {1}	The server answered {1}
+Baixando {0:N0}%	Downloading {0:N0}%
+O download veio incompleto	The download came incomplete
+Já está na versão mais nova.	Already on the newest version.
+Precisa de 5 GB livres no C: pra atualizar a placa de vídeo	You need 5 GB free on C: to update the graphics card
+Baixando o driver {1} da NVIDIA	Downloading NVIDIA driver {1}
+Conferindo a assinatura da NVIDIA	Checking the NVIDIA signature
+Conferindo se é original da NVIDIA	Checking that it is genuine NVIDIA
+Conferindo	Checking
+O arquivo não tem a assinatura da NVIDIA. Não instalei.	The file does not have the NVIDIA signature. I did not install it.
+Você parou antes de instalar.	You stopped before installing.
+Parado	Stopped
+Instalando o driver da placa de vídeo. A tela pode piscar.	Installing the graphics driver. The screen may flicker.
+Leva alguns minutos. A tela pode piscar ou apagar um instante.	Takes a few minutes. The screen may flicker or go dark for a moment.
+O instalador da NVIDIA passou de 30 minutos. Reinicia o PC e confere.	The NVIDIA installer took over 30 minutes. Restart the PC and check.
+Agora no {1}.	Now on {1}.
+O instalador terminou, mas o Windows ainda mostra o {1}. Reinicia e confere aqui de novo.	The installer finished, but Windows still shows {1}. Restart and check here again.
+Conferir	Check
+Instalado. Termina depois de reiniciar.	Installed. Finishes after a restart.
+Reiniciar	Restart
+O instalador da NVIDIA recusou (código {1}). Pode ser que ele não aceite mais Windows 10.	The NVIDIA installer refused (code {1}). It may no longer support Windows 10.
+Programa malicioso	Malicious program
+Perigo	Danger
+O Windows não deixou ler esta parte.	Windows did not allow reading this part.
+Não conferido	Not checked
+Abre sozinho com o Windows, de uma pasta incomum e sem assinatura.	Starts with Windows from an unusual folder, with no signature.
+Olhando os programas abertos	Looking at open programs
+Usa nome de arquivo do Windows, mas está na pasta errada. Golpe comum de vírus.	Uses the name of a Windows file but sits in the wrong folder. A common virus trick.
+Escondido, sem assinatura e usando {0:N0}% do processador. Pode estar minerando.	Hidden, unsigned and using {0:N0}% of the processor. It may be mining.
+Está aberto, sem assinatura e numa pasta incomum.	It is open, unsigned and in an unusual folder.
+Conferência de assinaturas	Signature check
+O Windows deste PC não está conferindo assinatura de programas. Parte da procura ficou de fora.	Windows on this PC is not checking program signatures. Part of the search was left out.
+Olhando as conexões de internet	Looking at internet connections
+Conectado numa porta muito usada por minerador ({1}).	Connected on a port often used by miners ({1}).
+Olhando o que abre com o Windows	Looking at what starts with Windows
+Colocado direto na pasta Inicializar. Se não foi você, desconfie.	Placed straight in the Startup folder. If it was not you, be suspicious.
+Tela inicial do Windows trocada	Windows shell replaced
+Outro programa abre junto ou no lugar do Windows.	Another program opens with or instead of Windows.
+Entrada do Windows alterada	Windows sign-in changed
+Outro programa abre quando você entra no Windows.	Another program opens when you sign in to Windows.
+Olhando as tarefas agendadas	Looking at scheduled tasks
+Olhando os serviços	Looking at services
+Serviço do Windows que roda de uma pasta incomum, sem assinatura.	Windows service running from an unusual folder, unsigned.
+Olhando os esconderijos comuns	Looking at common hiding places
+Site de segurança bloqueado	Security site blocked
+Este PC está impedido de abrir um site de antivírus ou atualização:	This PC is blocked from opening an antivirus or update site:
+Internet passando por outro programa	Internet going through another program
+Se você não usa proxy, desconfie:	If you do not use a proxy, be suspicious:
+O antivírus do Windows foi travado por fora. Programa de desligar o Defender faz isso, e vírus também. Se foi você, tudo bem.	Windows antivirus was locked from outside. Defender-disabling tools do this, and so do viruses. If it was you, all good.
+Quando você abre este programa, abre outro no lugar:	When you open this program, another one opens instead:
+Pasta inteira liberada no antivírus	Whole folder allowed in the antivirus
+Vírus faz isso pra não ser visto. Se não foi você, desconfie:	Viruses do this to stay unseen. If it was not you, be suspicious:
+Gatilho escondido: {1}	Hidden trigger: {1}
+Roda um comando sem aparecer em lugar nenhum:	Runs a command without showing anywhere:
+Finge ser documento, foto ou vídeo, mas é programa.	Pretends to be a document, photo or video, but it is a program.
+Nada suspeito nas partes que olhei	Nothing suspicious in the parts I checked
+Nada suspeito encontrado	Nothing suspicious found
+Nenhuma varredura garante 100%, mas os lugares mais usados por vírus estão normais.	No scan is a 100% guarantee, but the places viruses use most look normal.
+Limpo	Clean
+{1} com cara de perigo e {2} pra conferir. Nada foi apagado.	{1} look dangerous and {2} to check. Nothing was deleted.
+Nada suspeito encontrado.	Nothing suspicious found.
+{1} parte(s) não deu pra conferir.	{1} part(s) could not be checked.
+O servidor da Microsoft respondeu {1}	The Microsoft server answered {1}
+{1} item(ns) da última leitura dos discos ainda estão no PC.	{1} item(s) from the last full read are still on the PC.
+Buscando o scanner da Microsoft	Getting the Microsoft scanner
+Scanner da Microsoft em todos os discos	Microsoft scanner on every drive
+Baixando a versão de hoje	Downloading today's version
+O arquivo baixado não tem a assinatura da Microsoft. Não abri.	The downloaded file has no Microsoft signature. I did not open it.
+Lendo arquivo por arquivo há {1}. Pode levar horas. Dá pra usar o PC enquanto isso.	Reading file by file for {1}. It can take hours. You can use the PC meanwhile.
+Procurando	Searching
+O scanner da Microsoft está lendo todos os discos	The Microsoft scanner is reading every drive
+O scanner fechou sem deixar resultado (código {1}).	The scanner closed without leaving a result (code {1}).
+Achou {1} item(ns). Estão na lista.	Found {1} item(s). They are in the list.
+Terminou	Finished
+Leu todos os discos e não achou ameaça.	Read every drive and found no threat.
+Você parou antes do fim.	You stopped before the end.
+O scanner da Microsoft não terminou, então os discos inteiros não foram conferidos.	The Microsoft scanner did not finish, so the drives were not fully checked.
+É do próprio Destrava.	It belongs to Destrava itself.
+O arquivo não está mais lá.	The file is no longer there.
+É uma peça do Windows, no lugar certo. Não mexo.	It is a part of Windows, in the right place. I will not touch it.
+O Windows não está conferindo assinaturas neste PC. Por segurança não mexo na pasta dele.	Windows is not checking signatures on this PC. For safety I do not touch its folder.
+É um arquivo original da Microsoft. Não mexo.	It is an original Microsoft file. I will not touch it.
+Está na pasta do Windows e não deu pra ler a assinatura. Não mexo.	It is in the Windows folder and the signature could not be read. I will not touch it.
+O Windows não deixou tirar nem no reinício.	Windows did not allow removing it, not even on restart.
+Fechando e cortando o que faz ele voltar	Closing it and cutting what brings it back
+Removendo	Removing
+Sai de vez quando o PC reiniciar.	Gone for good once the PC restarts.
+Está preso na quarentena. Dá pra devolver.	Locked in quarantine. You can put it back.
+Removido	Removed
+Não removeu	Not removed
+{1} removido(s).	{1} removed.
+{1} só sai(em) quando reiniciar.	{1} will only leave after a restart.
+{1} resistiu(ram).	{1} resisted.
+Tirado em {1}. {2} {3}	Removed on {1}. {2} {3}
+Preso	Locked
+{1} item(ns) na quarentena. Marca só o que você tem certeza que é seu.	{1} item(s) in quarantine. Select only what you are sure is yours.
+Já existe um arquivo com esse nome no lugar.	There is already a file with that name there.
+O arquivo guardado sumiu.	The stored file is gone.
+Voltou pra {1}	Back to {1}
+Devolvido	Put back
+Não devolveu	Not put back
+{1} devolvido(s){2}.	{1} put back{2}.
+, {1} não deu	, {1} failed
+a placa de vídeo	the graphics card
+a placa de vídeo, nos jogos novos	the graphics card, in new games
+a pouca memória	low memory
+a memória abaixo de 16 GB	memory below 16 GB
+o processador	the processor
+o processador de poucos núcleos	the processor's few cores
+PC muito bom pra jogo	Great gaming PC
+PC bom pra jogo	Good gaming PC
+PC pra jogo leve e médio	PC for light and medium games
+PC pra jogo leve	PC for light games
+Voa	Flies
+Roda no alto	Runs on high
+Roda no médio	Runs on medium
+Roda bem	Runs well
+Só no baixo	Only on low
+Vai sofrer	Will struggle
+O que segura: {1}.	What holds it back: {1}.
+Placa, processador e memória equilibrados.	Graphics card, processor and memory are balanced.
+Estimativa pra 1080p.	Estimate for 1080p.
+Jogos leves	Light games
+Jogos médios	Medium games
+Jogos pesados	Heavy games
+O Windows não informou.	Windows did not say.
+Lendo processador e placa-mãe	Reading processor and motherboard
+Processador. {1} núcleos, {2} threads, até {3} GHz de base. Soquete {4}	Processor. {1} cores, {2} threads, up to {3} GHz base. Socket {4}
+Placa-mãe. BIOS {1}, de {2}	Motherboard. BIOS {1}, from {2}
+Lendo a placa de vídeo	Reading the graphics card
+Placa de vídeo.{1} Driver {2}, de {3}	Graphics card.{1} Driver {2}, from {3}
+{1} GB de memória.	{1} GB of memory.
+Lendo a memória	Reading memory
+Memória RAM	RAM
+{1} GB de memória {2}	{1} GB of {2} memory
+{1} pente(s){2}, rodando a {3} MHz	{1} stick(s){2}, running at {3} MHz
+em {1} espaço(s)	in {1} slot(s)
+Pente de {1} GB, no espaço {2}	{1} GB stick, in slot {2}
+Pente	Stick
+Sua memória aguenta {1} MHz e está a {2}	Your memory can do {1} MHz and is at {2}
+Dá pra ganhar FPS de graça: entra na BIOS e liga o XMP, DOCP ou EXPO.	Free FPS: go into the BIOS and turn on XMP, DOCP or EXPO.
+Melhorar	Improve
+Só um pente de memória	Only one memory stick
+Com dois pentes iguais o jogo engasga menos. Com vídeo integrado a diferença é bem grande.	With two equal sticks games stutter less. With integrated graphics the difference is quite big.
+Pouca memória para jogo atual	Low memory for current games
+Com 16 GB os jogos novos param de travar por falta de memória.	With 16 GB, new games stop stuttering from lack of memory.
+Lendo os discos	Reading the drives
+Disco	Drive
+{1} de {2} GB. Saúde: {3}	{1}, {2} GB. Health: {3}
+Disco do Windows	Windows drive
+O Windows está num HD	Windows is on a hard disk
+Trocar por um SSD é o que mais muda um PC lento: liga, abre jogo e carrega muito mais rápido.	Switching to an SSD is what changes a slow PC the most: it starts, opens games and loads much faster.
+Lendo os monitores	Reading the monitors
+, rodando a {1} Hz	, running at {1} Hz
+O monitor {1} vai até {2} Hz e está em {3}	Monitor {1} goes up to {2} Hz and is at {3}
+Mudar deixa tudo mais fluido. Marca e clica em Aplicar.	Changing it makes everything smoother. Select it and click Apply.
+Modelos dos monitores ligados	Models of the connected monitors
+Lendo som e rede	Reading sound and network
+Som	Sound
+Aparelhos de som	Sound devices
+Rede	Network
+Rede ligada a {1}	Network connected at {1}
+Bateria	Battery
+Notebook	Laptop
+Está na bateria: o jogo roda bem mais lento. Liga na tomada pra jogar.	On battery: games run much slower. Plug it in to play.
+Ligado na tomada.	Plugged in.
+Versão {1}, instalado em {2}	Version {1}, installed on {2}
+Integridade de memória ligada	Memory integrity on
+É uma proteção contra vírus que custa uns 5% de FPS, e mais em processador antigo. Não desligo sozinho: a escolha é sua, em Segurança do Windows, Segurança do dispositivo.	It is a virus protection that costs around 5% of FPS, more on older processors. I do not turn it off by myself: the choice is yours, in Windows Security, Device security.
+Dica	Tip
+{1} coisa(s) dão pra melhorar neste PC. Estão em amarelo.	{1} thing(s) can be improved on this PC. They are in yellow.
+Está tudo rodando como devia.	Everything is running as it should.
+Agora em {1} Hz. Antes: {2} Hz.	Now at {1} Hz. Before: {2} Hz.
+Feito	Done
+O monitor não aceitou. Ficou como estava.	The monitor did not accept it. It stayed as it was.
+Erro	Error
+{1} monitor(es) ajustado(s).	{1} monitor(s) adjusted.
+Isso é do Windows, não é um jogo.	That belongs to Windows, it is not a game.
+O jogo precisa estar dentro de uma pasta.	The game must be inside a folder.
+Pegando a capa de {1}	Getting the cover of {1}
+Você colocou	Added by you
+Procurando na Steam	Searching Steam
+Procurando na Epic, GOG, EA, Ubisoft e outras	Searching Epic, GOG, EA, Ubisoft and others
+Procurando jogos soltos nos discos	Searching for loose games on the drives
+Olhando {1}	Looking at {1}
+No disco	On disk
+Conferindo os jogos	Checking the games
+{1} jogo(s) neste PC. Clica num pra ver o que dá pra melhorar.	{1} game(s) on this PC. Click one to see what can be improved.
+Não achei jogos instalados neste PC.	I found no games installed on this PC.
+Sombras	Shadows
+Sombra é o que mais pesa em quase todo jogo.	Shadows are the heaviest thing in almost every game.
+Iluminação global	Global illumination
+Muito pesada em jogo novo.	Very heavy in new games.
+Reflexos	Reflections
+Tira reflexo que quase não se nota jogando.	Removes reflections you barely notice while playing.
+Efeitos	Effects
+Explosão, fumaça e fogo mais leves: menos queda na hora da ação.	Lighter explosions, smoke and fire: fewer drops in the action.
+Tira borrão de movimento e brilho exagerado.	Removes motion blur and excessive glow.
+Grama e plantas	Grass and plants
+Menos planta na tela, menos peso.	Fewer plants on screen, less weight.
+Distância de visão	View distance
+Alivia o processador.	Relieves the processor.
+Texturas	Textures
+Tem que caber na memória da placa, senão engasga.	Must fit in the graphics card memory, otherwise it stutters.
+Resolução interna (a imagem fica mais borrada)	Internal resolution (the image gets blurrier)
+O maior ganho de FPS em PC fraco.	The biggest FPS gain on a weak PC.
+Grama	Grass
+Uma das opções que mais tira FPS no GTA V, principalmente no mato.	One of the options that costs the most FPS in GTA V, especially in the countryside.
+Muito pesado. O FXAA faz quase o mesmo.	Very heavy. FXAA does almost the same.
+MSAA dos reflexos	Reflection MSAA
+Pesado e quase não aparece.	Heavy and barely visible.
+Distância estendida	Extended distance
+Sobrecarrega o processador.	Overloads the processor.
+Sombra mais simples.	Simpler shadows.
+Sombra suave	Soft shadows
+Suaviza a borda da sombra e custa FPS.	Softens shadow edges and costs FPS.
+Reflexo mais simples em carro e vidro.	Simpler reflections on cars and glass.
+Tira brilho e borrão extra.	Removes extra glow and blur.
+Tesselação	Tessellation
+Detalhe em árvore e chão que mal se nota.	Detail on trees and ground you barely notice.
+Oclusão de ambiente	Ambient occlusion
+Sombra leve nos cantos.	Light shadow in corners.
+Tem que caber na memória da placa.	Must fit in the graphics card memory.
+Distância dos blocos	Block distance
+O que mais pesa no Minecraft.	The heaviest thing in Minecraft.
+Distância de simulação	Simulation distance
+Gráficos	Graphics
+Modo rápido.	Fast mode.
+Partículas	Particles
+Menos fumaça e faísca.	Less smoke and sparks.
+Mistura de biomas	Biome blending
+Cor da grama. Quase não se nota.	Grass color. Barely noticeable.
+Suavização (MSAA)	Anti-aliasing (MSAA)
+Um dos que mais pesa no CS2.	One of the heaviest in CS2.
+Sombra é cara em mapa aberto.	Shadows are expensive on open maps.
+Qualidade dos efeitos de luz	Light effects quality
+Alivia a placa.	Relieves the graphics card.
+Menos queda com smoke e molotov.	Fewer drops with smokes and molotovs.
+Cabelo em fios	Strand hair
+Pesado e quase não aparece durante a partida.	Heavy and barely visible during a match.
+Qualidade geral	Overall quality
+Baixa gramado, torcida e estádio.	Lowers pitch, crowd and stadium.
+Pesa bastante na placa.	Quite heavy on the graphics card.
+O que mais pesa neste jogo.	The heaviest thing in this game.
+Sombras de contato e ambiente	Contact and ambient shadows
+Detalhe fino que quase não se nota andando.	Fine detail you barely notice while moving.
+Pesa em água e vidro.	Heavy on water and glass.
+Neblina e luz no ar	Fog and light in the air
+Pesado em cena com névoa.	Heavy in foggy scenes.
+Borrão de movimento e fundo desfocado	Motion blur and blurred background
+Tirar ainda deixa a imagem mais limpa.	Removing it also makes the image cleaner.
+O maior ganho de FPS.	The biggest FPS gain.
+Resolução da tela	Screen resolution
+É o que mais dá FPS. A imagem fica menos nítida.	Gives the most FPS. The image gets less sharp.
+Se o jogo tiver DLSS, liga em Qualidade: sobe bastante o FPS com imagem quase igual.	If the game has DLSS, set it to Quality: much more FPS with almost the same image.
+Se o jogo tiver FSR ou XeSS, liga em Qualidade: é o maior ganho de FPS com a menor perda de imagem.	If the game has FSR or XeSS, set it to Quality: the biggest FPS gain for the smallest image loss.
+Ray tracing desligado: é o que mais derruba FPS.	Ray tracing off: it is what costs the most FPS.
+Textura no {1}: sua placa tem {2} GB, e passar do limite dá travadinha.	Textures on {1}: your card has {2} GB, and going over the limit causes stutter.
+alto, sem passar disso	high, no more than that
+Limita o FPS em {1}, que é o que seu monitor mostra: a placa esquenta menos e o jogo fica mais liso.	Cap FPS at {1}, which is what your monitor shows: the card runs cooler and the game feels smoother.
+Esse jogo não está mais na lista. Procura de novo.	That game is no longer in the list. Search again.
+Este jogo está num HD	This game is on a hard disk
+Passa pro SSD: carrega muito mais rápido e trava menos em mapa grande.	Move it to the SSD: it loads much faster and stutters less on big maps.
+Usar sempre a placa de vídeo mais forte	Always use the strongest graphics card
+Este PC tem duas placas. Sem isso o jogo pode abrir na fraca.	This PC has two cards. Without this the game may open on the weak one.
+Já está	Already set
+Recomendado	Recommended
+{1} Hoje em {2}, vai pra {3}.	{1} Now at {2}, goes to {3}.
+{1} Hoje em {2}. Marca se quiser mais FPS: vai pra {3}.	{1} Now at {2}. Select it for more FPS: goes to {3}.
+Já está bom	Already fine
+Muda dentro do jogo, nas opções de vídeo.	Change it inside the game, in the video options.
+Marquei o que vale a pena pro seu PC ({1}). Desmarca o que não quiser e clica em Aplicar.	I selected what is worth it for your PC ({1}). Uncheck what you do not want and click Apply.
+Seu PC dá conta deste jogo. Se quiser ainda mais FPS, marca o que topa baixar e clica em Aplicar.	Your PC handles this game. If you want even more FPS, select what you accept to lower and click Apply.
+Este jogo guarda as opções num formato que ainda não sei mexer. Segue as dicas dentro dele.	This game stores its options in a format I cannot change yet. Follow the tips inside it.
+Esse jogo não está mais na lista.	That game is no longer in the list.
+Fecha o {1} antes. Com ele aberto, ele desfaz o que eu mudar.	Close {1} first. While it is open, it undoes my changes.
+Guardando a configuração original	Saving the original settings
+{1} Estava em {2}, agora {3}.	{1} Was {2}, now {3}.
+O jogo vai abrir na placa forte.	The game will open on the strong card.
+{1} ajuste(s) no {2}. Abre o jogo e sente a diferença. Não gostou? Clica em Reverter.	{1} change(s) in {2}. Open the game and feel the difference. Do not like it? Click Revert.
+Não tem nada guardado deste jogo.	Nothing saved for this game.
+Fecha o {1} antes.	Close {1} first.
+{1} voltou como era.	{1} is back as it was.
+Lendo os pontos de restauração	Reading restore points
+Antes de uma limpeza do Destrava	Before a Destrava cleanup
+Criado em {1} às {2}	Created on {1} at {2}
+Data desconhecida	Unknown date
+Disponível	Available
+{1} ponto(s). Marca um e clica em Voltar pra este ponto. Suas fotos, vídeos e documentos não mudam.	{1} point(s). Select one and click Go back to this point. Your photos, videos and documents do not change.
+Não tem nenhum ponto ainda. Volta e clica em Criar um agora.	There is no point yet. Go back and click Create one now.
+Preparando. O PC vai reiniciar sozinho	Preparing. The PC will restart by itself
+O PC vai reiniciar pra terminar de voltar.	The PC will restart to finish going back.
+Criando o ponto de restauração	Creating the restore point
+Ponto criado. Se algo der errado, é só voltar pra ele.	Point created. If anything goes wrong, just go back to it.
+Esse arquivo não é um backup do Destrava.	That file is not a Destrava backup.
+A atualização não tem a assinatura certa. Ignorei.	The update does not have the right signature. I ignored it.
+Conferindo a versão nova	Checking the new version
+Você já está na versão mais nova.	You are already on the newest version.
+Baixando a versão {1}	Downloading version {1}
+O arquivo baixado veio diferente do original. Não instalei.	The downloaded file differs from the original. I did not install it.
+Abrindo o pacote	Opening the package
+Versão {1} pronta. O programa vai fechar e abrir de novo.	Version {1} ready. The program will close and open again.
+Você ainda não fez a limpeza.	You have not run the cleanup yet.
+Última limpeza: hoje.	Last cleanup: today.
+Última limpeza: há {1} dia(s).	Last cleanup: {1} day(s) ago.
+Liga sozinho quando você abre um jogo. O botão é só pra quando sentir o PC engasgar.	Turns on by itself when you open a game. The button is for when the PC feels sluggish.
+Fecha o que está aberto à toa	Closes what is open for nothing
+Poupa jogo, OBS, microfone e Discord em call	Spares games, OBS, microphone and Discord calls
+Mostra onde está o gargalo	Shows where the bottleneck is
+Liberando o PC	Freeing the PC
+Limpeza geral	Full cleanup
+Um clique e ele deixa o Windows só com o essencial.	One click and Windows keeps only the essentials.
+Remove Cortana, Skype, Mapas, Clima, Paciência e parecidos	Removes Cortana, Skype, Maps, Weather, Solitaire and the like
+Desliga serviços e propagandas que rodam escondidos	Turns off services and ads running hidden
+Apaga lixo e versões velhas do Windows	Deletes junk and old Windows versions
+Não toca em jogos, gravações nem documentos	Does not touch games, recordings or documents
+Limpando o PC	Cleaning the PC
+Varrer discos	Scan drives
+Olha o C:, o D: e os outros discos atrás de coisa perdida.	Looks at C:, D: and the other drives for forgotten stuff.
+Acha restos de programas que você já tirou	Finds leftovers of programs you already removed
+Mostra as maiores pastas	Shows the largest folders
+Só mostra. Nada é apagado aqui	It only shows. Nothing is deleted here
+Varrendo os discos	Scanning the drives
+Placa de vídeo, som, rede e o resto, da fonte oficial.	Graphics, sound, network and the rest, from the official source.
+Mostra o que está desatualizado	Shows what is outdated
+Você marca, ele baixa e instala por aqui	You select, it downloads and installs right here
+Só fonte oficial e com assinatura conferida	Official sources only, with verified signature
+Não atualiza durante jogo ou live: a tela pode piscar	Does not update during a game or stream: the screen may flicker
+Procurando drivers	Searching drivers
+Acha os jogos deste PC e mostra o que melhora cada um, de acordo com a sua placa.	Finds the games on this PC and shows what improves each one for your graphics card.
+Steam, Epic, GOG, EA, Ubisoft, Riot e jogo solto no disco	Steam, Epic, GOG, EA, Ubisoft, Riot and loose games on disk
+Baixa só o que pesa, e só se o seu PC precisar	Lowers only what is heavy, and only if your PC needs it
+Guarda a configuração original pra voltar quando quiser	Keeps the original settings so you can go back anytime
+Procurando jogos	Searching games
+Tudo o que tem dentro do seu PC, com marca e modelo.	Everything inside your PC, with brand and model.
+Placa de vídeo, placa-mãe, processador, memória, discos e monitor	Graphics card, motherboard, processor, memory, drives and monitor
+Avisa se a memória está lenta, se o monitor está abaixo do que aguenta e outras perdas	Warns if memory is slow, the monitor is below what it can do and other losses
+Lendo o PC	Reading the PC
+Procurar vírus	Search for viruses
+Vírus, minerador e ladrão de senha, mesmo com o antivírus desligado.	Viruses, miners and password stealers, even with the antivirus off.
+Olha o que está aberto e o que abre com o Windows	Looks at what is open and what starts with Windows
+Explica o tipo de ameaça em português	Explains the type of threat in plain words
+Você marca o que quer tirar, e ele força a remoção	You select what to remove, and it forces the removal
+O que sai fica preso e dá pra devolver	What is removed stays locked and can be put back
+Procurando vírus	Searching for viruses
+Modo jogo ligado	Game mode on
+Parou de jogar? Desliga pra voltar ao normal.	Done playing? Turn it off to go back to normal.
+Fechado	Closed
+Em uso	In use
+Gargalo	Bottleneck
+É uma foto do Windows de antes da limpeza. Se algo der errado, você volta por ela na engrenagem lá em cima.	It is a snapshot of Windows from before the cleanup. If something goes wrong, go back to it through the gear above.
+{1} está pronto pra jogar	{1} is ready to play
+Com o que você aplicou: {1}.	With what you applied: {1}.
+Com as configurações que você já aplicou por aqui.	With the settings you already applied here.
+Jogar {1}	Play {1}
+Do jeito que está hoje. Se quiser mais FPS, aplica primeiro.	As it is today. If you want more FPS, apply first.
+Procurar de novo	Search again
+Começando	Starting
+Devolver marcados	Put back selected
+Remover marcados	Remove selected
+Voltar pra este ponto	Go back to this point
+Aplicar marcados	Apply selected
+Aplicar	Apply
+Você parou no meio. O que já foi feito continua valendo.	You stopped halfway. What was already done still counts.
+Deu um problema	Something went wrong
+Modo jogo desligado	Game mode off
+Dois cliques abre a pasta.	Double-click opens the folder.
+{1} driver(s) disponível(is)	{1} driver(s) available
+Conferência incompleta	Incomplete check
+Nenhum driver novo	No new drivers
+Atualização terminada	Update finished
+Pontos de restauração	Restore points
+Voltando	Going back
+Ponto criado	Point created
+Nenhum jogo encontrado	No games found
+Este PC	This PC
+Monitor ajustado	Monitor adjusted
+Achei coisa perigosa	I found something dangerous
+Tem coisa pra conferir	There are things to check
+Nada suspeito	Nothing suspicious
+Remoção terminada	Removal finished
+Quarentena	Quarantine
+Devolução terminada	Put back finished
+Ajustes desfeitos	Tweaks undone
+Voltando ao normal	Going back to normal
+Abrindo o jogo.	Opening the game.
+Não abriu: {1}	Did not open: {1}
+Voltando como era	Putting it back as it was
+Atualizando o Destrava	Updating Destrava
+versão {1}	version {1}
+Buscando atualização	Checking for updates
+Escolhe a capa de {1}	Choose the cover for {1}
+Desligados	Off
+Lendo os pontos	Reading the points
+Criando o ponto	Creating the point
+Escolhe o programa que abre o jogo	Choose the program that opens the game
+Colocando {1}	Adding {1}
+Guardado: {1} item(ns).	Saved: {1} item(s).
+Não deu pra guardar.\n\n{1}	Could not save.\n\n{1}
+Pronto: {1} item(ns) de volta.	Done: {1} item(s) back.
+Não deu pra trazer.\n\n{1}	Could not bring it back.\n\n{1}
+Parando	Stopping
+Marca pelo menos um.	Select at least one.
+Marca só um ponto.	Select only one point.
+Voltando pro ponto	Going back to the point
+Aplicando	Applying
+Ajustando o monitor	Adjusting the monitor
+Devolvendo	Putting back
+Remover {1} item(ns) marcado(s)?\n\nO programa é fechado na hora e fica preso na quarentena. Se for alarme falso, dá pra devolver.	Remove {1} selected item(s)?\n\nThe program is closed right away and locked in quarantine. If it is a false alarm, you can put it back.
+Remover	Remove
+Atualizando os drivers	Updating drivers
+Voltar todos os ajustes do Windows como eram antes?\n\nArquivos apagados e apps removidos não voltam por aqui.	Put all Windows tweaks back as they were?\n\nDeleted files and removed apps do not come back this way.
+Desfazendo os ajustes	Undoing the tweaks
+Lendo a última procura	Reading the last search
+Abrindo a quarentena	Opening quarantine
+O Windows não deixou o modo automático ligar neste PC. O botão funciona normal.	Windows did not allow automatic mode on this PC. The button works normally.
+Parando. Clica no X de novo pra fechar	Stopping. Click the X again to close
+Espera terminar	Wait for it to finish
+no limite	at the limit
+Versão {1} disponível: atualizar	Version {1} available: update
+PC no limite	PC at its limit
+PC pesado	PC under load
+PC leve	PC running light
+. Jogo aberto: {1}, modo jogo ligado sozinho	. Game open: {1}, game mode turned on by itself
+trabalhando	working
+tranquilo	calm
+{1} ajustado	{1} adjusted
+Pós-processamento	Post-processing
+Pós-efeitos	Post effects
+Suavização	Anti-aliasing
+Água	Water
+Materiais	Shaders
+Vai mudar	Will change
+Baixo	Low
+Médio	Medium
+Alto	High
+Ultra	Ultra
+baixo	low
+médio	medium
+alto	high
+fraco	weak
+forte	strong
+Hoje em {1}, vai pra {2}.	Now at {1}, goes to {2}.
+Estava em {1}, agora {2}.	Was {1}, now {2}.
+Volta pra resolução do seu monitor.	Back to your monitor's resolution.
+Modo {1}: {2} opção(ões) vão mudar. Clica em Aplicar.	{1} mode: {2} option(s) will change. Click Apply.
+O jogo já está no modo {1}.	The game is already in {1} mode.
+Pro seu PC pode ficar pesado: se engasgar, volta pro Recomendado.	It may be heavy for your PC: if it stutters, go back to Recommended.
+No modo {1}: {2} opção(ões) mudaram.	In {1} mode: {2} option(s) changed.
+Idioma	Language
+O programa fecha e abre de novo no idioma escolhido.	The program closes and reopens in the chosen language.
+{1} arquivos vistos.  {2}	{1} files checked.  {2}
+Voltar o Windows pra este ponto?\n\n{1}\n{2}\n\nO PC reinicia na hora e pode demorar alguns minutos. Salva tudo antes.\n\nFotos, vídeos e documentos não mudam. Programas e drivers instalados depois dessa data saem.	Take Windows back to this point?\n\n{1}\n{2}\n\nThe PC restarts right away and it may take a few minutes. Save everything first.\n\nPhotos, videos and documents do not change. Programs and drivers installed after that date are removed.
+Não consegui abrir a tela.\n\n{1}\n\nO erro ficou salvo no historico.txt.	I could not open the window.\n\n{1}\n\nThe error was saved in historico.txt.
+Está minerando criptomoeda no seu PC.	It is mining cryptocurrency on your PC.
+Roda um comando embaralhado escondido. Muito usado por vírus.	Runs a hidden scrambled command. Very common in viruses.
+Baixa coisa da internet sozinho e executa.	Downloads things from the internet by itself and runs them.
+Driver com falha de segurança que vírus aproveita	Driver with a security flaw that viruses exploit
+O antivírus do Windows foi desligado por fora. Se foi você, tudo bem	Windows antivirus was turned off from outside. If it was you, all good
+Mexe na identificação do PC (spoofer). Comum em cheat, e vírus também usa	Changes the PC's identification (spoofer). Common in cheats, and viruses use it too
+Minerador de criptomoeda: usa seu PC pra dar dinheiro pros outros	Cryptocurrency miner: uses your PC to make money for others
+Ladrão de senhas	Password stealer
+Dá controle do seu PC pra outra pessoa	Gives someone else control of your PC
+Sequestra seus arquivos e cobra resgate	Locks your files and asks for ransom
+Baixa outros vírus	Downloads other viruses
+Ferramenta de pirataria ou trapaça: pode ser alarme falso, confere antes	Piracy or cheat tool: may be a false alarm, check first
+Programa chato que mostra propaganda	Annoying program that shows ads
+Vírus que se espalha pros outros arquivos	Virus that spreads to other files
+Parece vírus pelo comportamento: pode ser alarme falso, confere antes	Behaves like a virus: may be a false alarm, check first
+Vírus disfarçado de programa normal	Virus disguised as a normal program
+Densidade de população mais baixa ajuda bastante quando o processador é o gargalo (trânsito e pedestres).	Lower population density helps a lot when the processor is the bottleneck (traffic and pedestrians).
+MSAA mais baixo e sombra no médio dão o maior ganho. Deixa o NVIDIA Reflex ligado, se tiver.	Lower MSAA and medium shadows give the biggest gain. Keep NVIDIA Reflex on, if available.
+Liga a renderização com vários núcleos e deixa material, detalhe e interface no baixo.	Turn on multithreaded rendering and set materials, detail and interface to low.
+Modo de renderização em Desempenho: é a opção que mais aumenta o FPS em PC fraco.	Performance rendering mode: the option that raises FPS the most on a weak PC.
+O mod Sodium (com Fabric) aumenta muito o FPS sem mudar o visual.	The Sodium mod (with Fabric) raises FPS a lot without changing the look.
+Tira a qualidade gráfica do automático e baixa até ficar liso.	Take graphics quality off automatic and lower it until it runs smoothly.
+Desliga sombra e deixa efeitos no médio: ajuda na luta de time.	Turn off shadows and set effects to medium: it helps in team fights.
+Desliga o cabelo em fios (strand hair): é pesado e quase não aparece durante a partida.	Turn off strand hair: it is heavy and barely visible during a match.
+Desliga o streaming de textura sob demanda e deixa a meta de VRAM em 80%.	Turn off on-demand texture streaming and set the VRAM target to 80%.
+Densidade de multidão no baixo alivia o processador. Reflexo em tela no baixo alivia a placa.	Low crowd density relieves the processor. Low screen-space reflections relieve the graphics card.
+MSAA desligado, física da água e volumétricos no médio: são os três que mais pesam.	MSAA off, water physics and volumetrics on medium: those three are the heaviest.
+Sombra, pós-processamento e efeitos no muito baixo. Textura pode ficar no médio.	Shadows, post-processing and effects on very low. Textures can stay on medium.
+Sombra e qualidade da água no mínimo ajudam muito em base cheia.	Minimum shadows and water quality help a lot in crowded bases.
+Espera terminar de montar os shaders no menu antes de jogar, senão trava muito.	Wait for shaders to finish building in the menu before playing, otherwise it stutters a lot.
+Reiniciando em {1}s	Restarting in {1}s
+Atualizar ou mudar de pasta	Update or change folder
+Instalação	Setup
+Onde instalar	Where to install
+Escolher pasta	Choose folder
+Cancelar	Cancel
+Instalar	Install
+A pasta fica trancada: só você, como administrador, consegue mexer nela.	The folder is locked: only you, as administrator, can change it.
+Nesse disco ele precisa ficar em {1}, pra nenhum outro programa trocar os arquivos dele.	On this drive it must go in {1}, so no other program can swap its files.
+Escolhe uma pasta num disco deste PC.	Choose a folder on a drive of this PC.
+Esse disco sai do PC. Escolhe um que fica sempre ligado.	That drive is removable. Choose one that is always connected.
+Esse disco não aceita proteção de pasta. Escolhe outro.	That drive does not support folder protection. Choose another one.
+Nesse disco qualquer programa pode mexer em tudo. Escolhe outro, ou deixa na pasta normal.	On that drive any program can change anything. Choose another one, or keep the default folder.
+Entra no Windows com uma conta de administrador e faz por ela.\n\nAqui o administrador é {1} e quem está usando é {2}.	Sign in to Windows with an administrator account and do it from there.\n\nHere the administrator is {1} and the current user is {2}.
+Tirar o Destrava e voltar os ajustes do Windows como eram?\n\nProgramas removidos e arquivos apagados não voltam.	Remove Destrava and put the Windows tweaks back as they were?\n\nRemoved programs and deleted files do not come back.
+Alguns ajustes não voltaram. Deixei a pasta {1} com a lista deles.	Some tweaks were not reverted. I left the folder {1} with the list.
+Destrava removido. Reinicia o PC pra terminar.	Destrava removed. Restart the PC to finish.
+Não consegui remover tudo.\n\n{1}	I could not remove everything.\n\n{1}
+Precisa do Windows 10 ou 11.	Windows 10 or 11 is required.
+Extrai o arquivo zip inteiro antes de instalar.	Extract the whole zip file before installing.
+A pasta {1} já existe e tem outras coisas dentro. Escolhe outra ou esvazia ela.	The folder {1} already exists and has other things in it. Choose another one or empty it.
+A instalação falhou.\n\n{1}	Setup failed.\n\n{1}
+JOGAR	PLAY
+LIBERAR	FREE UP
+DESLIGAR	TURN OFF
+LIMPAR	CLEAN
+VARRER	SCAN
+PROCURAR	SEARCH
+{1} de {2} GB livres	{1} of {2} GB free
+{1} de {2} GB	{1} of {2} GB
+{1} de {2} MB, {3} MB/s	{1} of {2} MB, {3} MB/s
+{1}, de {2}/{3}/{4}	{1}, from {2}/{3}/{4}
+nos jogos novos	in new games
+Placa-mãe	Motherboard
+{1} ajuste(s) de volta ao original.	{1} tweak(s) back to the original.
+Antes: CPU {1} (núcleo mais cheio {2}) RAM {3} Disco {4} Placa de vídeo {5} VRAM {6}	Before: CPU {1} (busiest core {2}) RAM {3} Drive {4} Graphics card {5} VRAM {6}
+Depois: CPU {1} (núcleo mais cheio {2}) RAM {3} Disco {4} Placa de vídeo {5} VRAM {6}	After: CPU {1} (busiest core {2}) RAM {3} Drive {4} Graphics card {5} VRAM {6}
+Imagens|*.jpg;*.jpeg;*.png;*.bmp	Images|*.jpg;*.jpeg;*.png;*.bmp
+Jogo|*.exe	Game|*.exe
+Backup do Destrava|*.zip	Destrava backup|*.zip
