@@ -759,6 +759,23 @@ Placa-mãe	Placa base
 {1} ajuste(s) de volta ao original.	{1} ajuste(s) de vuelta al original.
 Antes: CPU {1} (núcleo mais cheio {2}) RAM {3} Disco {4} Placa de vídeo {5} VRAM {6}	Antes: CPU {1} (núcleo más cargado {2}) RAM {3} Disco {4} Tarjeta gráfica {5} VRAM {6}
 Depois: CPU {1} (núcleo mais cheio {2}) RAM {3} Disco {4} Placa de vídeo {5} VRAM {6}	Después: CPU {1} (núcleo más cargado {2}) RAM {3} Disco {4} Tarjeta gráfica {5} VRAM {6}
+{1} liga e desliga o medidor	{1} activa y desactiva el medidor
+Medidor desligado. {1} liga de novo	Medidor desactivado. {1} lo activa de nuevo
+Placa	Gráfica
+Quedas	Caídas
+de	de
+Medidor na tela do jogo	Medidor en la pantalla del juego
+FPS, uso, temperatura e memória da placa, processador e RAM. Aparece sozinho quando o jogo abre.	FPS, uso, temperatura y memoria de la tarjeta, procesador y RAM. Aparece solo cuando se abre el juego.
+Em cima, esquerda	Arriba, izquierda
+Em cima, direita	Arriba, derecha
+Embaixo, esquerda	Abajo, izquierda
+Embaixo, direita	Abajo, derecha
+Pequeno	Pequeño
+Normal	Normal
+Grande	Grande
+Desligado	Desactivado
+Abrindo o jogo. O medidor aparece sozinho; {1} liga e desliga.	Abriendo el juego. El medidor aparece solo; {1} lo activa y desactiva.
+Escolhe a cara do programa. Muda na hora.	Elige el aspecto del programa. Cambia al momento.
 Imagens|*.jpg;*.jpeg;*.png;*.bmp	Imágenes|*.jpg;*.jpeg;*.png;*.bmp
 Jogo|*.exe	Juego|*.exe
 Backup do Destrava|*.zip	Copia de Destrava|*.zip

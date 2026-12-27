@@ -838,6 +838,19 @@ function Definir-Automatico([int]$dias) {
 # ---------- MODO JOGO AUTOMATICO ----------
 # vigia.exe: 10 KB, sem administrador. Percebe o jogo abrindo e fechando.
 $script:TarefaJogo = 'Turbo PC - Modo jogo automatico'
+# ---------- medidor na tela do jogo ----------
+$script:TarefaMed='Turbo PC - Medidor'; $script:ArqMed=Join-Path $script:Pasta 'medidor.json'
+function Ler-Medidor { $m=@{ usar=1; canto=0; tamanho=1; tecla=120 }; try { if (Test-Path -LiteralPath $script:ArqMed) { $j=ConvertFrom-Json ([IO.File]::ReadAllText($script:ArqMed)); foreach ($k in 'usar','canto','tamanho','tecla') { if ($null -ne $j.$k) { $m[$k]=[int]$j.$k } } } } catch {}; $m }
+function Guardar-Medidor($m) {
+    [IO.File]::WriteAllText($script:ArqMed,(ConvertTo-Json $m)); $t="F$([int]$m.tecla-111)"; $esc=@('0.85','1','1.3')[[Math]::Max(0,[Math]::Min(2,[int]$m.tamanho))]
+    $l=@("usar=$($m.usar)","canto=$($m.canto)","tamanho=$esc","tecla=$($m.tecla)","liga=$(Tr "$t liga e desliga o medidor")","desligou=$(Tr "Medidor desligado. $t liga de novo")","placa=$(Tr 'Placa')","cpu=$(Tr 'Processador')","ram=$(Tr 'Memória')","quedas=$(Tr 'Quedas')","de=$(Tr 'de')")
+    [IO.File]::WriteAllLines((Join-Path $script:Pasta 'medidor.txt'),$l,(New-Object Text.UTF8Encoding $false))
+}
+function Criar-Tarefa-Medidor {
+    $eu="$env:USERDOMAIN\$env:USERNAME"; $a=New-ScheduledTaskAction -Execute (Join-Path $script:Pasta 'medidor.exe')
+    $c=New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero) -Priority 6
+    [void](Register-ScheduledTask -TaskName $script:TarefaMed -Action $a -Settings $c -Principal (New-ScheduledTaskPrincipal -UserId $eu -LogonType Interactive -RunLevel Highest) -Force)
+}
 function Vigia-Ligado { $t = Get-ScheduledTask -TaskName $script:TarefaJogo -ErrorAction SilentlyContinue; [bool]($t -and "$($t.State)" -ne 'Disabled') }
 function Parar-Vigia { Get-Process -Name vigia -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$script:Pasta\*" } | Stop-Process -Force -ErrorAction SilentlyContinue }
 function Definir-Vigia([bool]$on) {
@@ -1614,6 +1627,7 @@ function Achar-Jogos {
     foreach ($j in $l) { if (-not $j.Exe -or -not (Test-Path -LiteralPath $j.Exe)) { $j.Exe=Exe-Do-Jogo $j.Pasta } }
     $f=@($l | Sort-Object Nome); $global:Sync.Jogos=$f; Buscar-Capas; try { Levantar-Configs } catch { Gravar "Configurações dos jogos: $($_.Exception.Message)" }
     Set-Content -LiteralPath (Join-Path $script:Dados 'jogos.txt') -Encoding UTF8 -Value (@("MEUS JOGOS $(Get-Date -Format 'dd/MM/yyyy HH:mm') | PC $((Nivel-Pc).Nivel) | $((Nivel-Pc).Nome)")+@($f | ForEach-Object { "$($_.Nome) | $($_.Loja) | $($_.Pasta) | $($_.Exe) | capa: $([bool]$_.Capa) | config: $(@(Configs-Do-Jogo $_ | ForEach-Object { "$($_.Tipo) $($_.Arquivo)" }) -join ' ; ')" })+$falhas)
+    try { [IO.File]::WriteAllLines((Join-Path $script:Dados 'jogos_pastas.txt'),[string[]]@($f | ForEach-Object { $_.Pasta }),(New-Object Text.UTF8Encoding $false)) } catch {}
     Etapa 100 ''; $(if ($f.Count) { "$($f.Count) jogo(s) neste PC. Clica num pra ver o que dá pra melhorar." } else { 'Não achei jogos instalados neste PC.' })
 }
 
@@ -1812,7 +1826,7 @@ function Novo-Ponto {
     Gravar 'PONTO: criado pela pessoa'; Etapa 100 ''; 'Ponto criado. Se algo der errado, é só voltar pra ele.'
 }
 # copia das preferencias do programa num arquivo so, que a pessoa guarda onde quiser
-$script:ArqBackup = 'efeitos.txt','frequencia.txt','nao_refazer.txt','tema.txt','idioma.txt','jogos_meus.json'
+$script:ArqBackup = 'efeitos.txt','frequencia.txt','nao_refazer.txt','tema.txt','idioma.txt','medidor.json','jogos_meus.json'
 function Guardar-Backup([string]$destino) {
     Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem; $t=Join-Path $env:TEMP "destrava_$([guid]::NewGuid().ToString('N')).zip"
     $z=[IO.Compression.ZipFile]::Open($t,'Create'); $n=0
@@ -1844,6 +1858,16 @@ function Tema-Atual { $t="$(Get-Content -LiteralPath $script:ArqTema -TotalCount
 function Tom([string]$s) {
     if ($null -eq $script:MapaTema) { $script:MapaTema=$script:Temas[(Tema-Atual)] }; if (-not $script:MapaTema.Count) { return $s }
     [regex]::Replace($s,'#([0-9A-Fa-f]{2})?([0-9A-Fa-f]{6})\b',{ param($m) $k=$m.Groups[2].Value.ToUpper(); if ($script:MapaTema.ContainsKey($k)) { '#'+$m.Groups[1].Value+$script:MapaTema[$k] } else { $m.Value } })
+}
+
+# troca as cores com a janela aberta
+function Trocar-Tema([string]$novo) {
+    Set-Content -LiteralPath $script:ArqTema -Value $novo; $script:MapaTema=$script:Temas[$novo]
+    foreach ($k in @($win.Resources.Keys)) { if ("$k" -match '^([ck])([0-9A-Fa-f]{6,8})$') { $c=[Windows.Media.ColorConverter]::ConvertFromString((Tom "#$($matches[2])")); if ($matches[1] -eq 'k') { $win.Resources[$k]=[Windows.Media.Color]$c } else { $win.Resources[$k]=[Windows.Media.SolidColorBrush]::new($c) } } }
+    $script:verde=Cor '#8DC5A5'; $script:amarelo=Cor '#DDBE7C'; $script:vermelho=Cor '#DE7F76'; $script:corCalma=Cor '#8DB5A5'; $script:MAnt=$null
+    foreach ($l in $script:Linhas) { $l.Cor=Tom (Cor-Estado $l.Cru) }
+    if ("$($ui.Nota.Visibility)" -eq 'Visible') { Mostrar-Nota }
+    foreach ($n in $script:Temas.Keys) { $ui["Tema$n"].IsEnabled=($n -ne $novo) }
 }
 
 # ================= IDIOMAS =================
@@ -1907,7 +1931,7 @@ function Caixa([string]$t,[string]$tit='Destrava',$b='OK',$i='None') { [Windows.
 
 # ================= ATUALIZACAO ONLINE =================
 # versao.json diz qual e a versao nova e o sha256 do zip; versao.sig e a assinatura dele. Sem assinatura valida, nada e instalado.
-$script:Versao = '3.6'
+$script:Versao = '3.7'
 $script:ChavePublica = '<RSAKeyValue><Modulus>wlLjKOD8JUcEzf/B96eKZha7dj1VdNvM3/Va7/A6BOFithiZw2ou9fQR5K1OIiSxr93lVEthq+UT5dgxHEgC3i7RjQGzxYEXSKCyNvelnx8Jh8hYebYe86ZsjiI1AiQ0/yNQw6pHwuyhl09pSyIXYDKSlb4bMmWzl7lpbUBvXE0Db0fB4GqgIpzwIj/KpdUOovQ94RPuCut+sweQaG0JB4PUkE9w6GeOO/hC1z8T96lKFHxCFnkh1v3VBB/OloYCAP4qLRpIhyJ+Ckfd1RPLH7ysttb850RwC6TdB+nG6rUmgRWvskjnT/Of2YGRzr8jJgV3M9cuvomGMSBJQgLI/HeMgNXW3dGMBkAq0oSyLYzJhLBf7gNw/8st83mSTd37aekMcrRFdCyi5QWa+nccYHQcit1Cm9aWDvPP4a8CMFA4eEgGRECpQn5+P6T8Tlk8mIngJl+c1B5l1gJs7PRrP5+2AC8+XYKMuYZfYO38e2yP7zDnn3PBzMIdOHaiJl4b</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>'
 function Repo-Online { $a=Join-Path $script:Pasta 'repo.txt'; if (Test-Path -LiteralPath $a) { $r="$(Get-Content -LiteralPath $a -TotalCount 1)".Trim([char]0xFEFF,' '); if ($r -match '^[\w.-]+/[\w.-]+$') { $r } } }
 function Pegar-Online([string]$n) {
@@ -1982,7 +2006,7 @@ Carregar-Nativo
 try { Add-Type -Namespace TurboPC -Name Identidade -MemberDefinition '[DllImport("shell32.dll", CharSet=CharSet.Unicode)] public static extern int SetCurrentProcessExplicitAppUserModelID(string id);'; $script:IdOk=[TurboPC.Identidade]::SetCurrentProcessExplicitAppUserModelID('Destrava.Programa') } catch { Gravar "Identidade: $($_.Exception.Message)" }
 $global:Sync = [hashtable]::Synchronized(@{ Pct=0; Etapa=''; Msgs=([System.Collections.Queue]::Synchronized((New-Object System.Collections.Queue))); M=$null; Fim=$false; Reiniciar=$false; Resultado=$null; Drivers=0; Escolha=@(); Parar=$false; Parcial=$false; SemOpcional=$false; Instalando=$false; Erro=$null; Pausa=$false; Virus=@{}; Jogos=@(); JogoId=''; TemCopia=$false; Nota=$null; Modo='rec'; TemModos=$false; Instalar=$null; Nova=$null; NivelPc=$null })
 $arq = Join-Path $script:Pasta 'turbo.ps1'
-$xaml = Tr-Tela (Tom ([IO.File]::ReadAllText((Join-Path $script:Pasta 'tela.xaml'), [Text.Encoding]::UTF8)))
+$xaml = Tr-Tela ([IO.File]::ReadAllText((Join-Path $script:Pasta 'tela.xaml'), [Text.Encoding]::UTF8))
 $win = [Windows.Markup.XamlReader]::Parse($xaml)
 $ui = @{}
 foreach ($m in [regex]::Matches($xaml, 'x:Name="([A-Za-z0-9]+)"')) { $n=$m.Groups[1].Value; $e=$win.FindName($n); if ($e) { $ui[$n]=$e } }
@@ -2159,7 +2183,7 @@ $ui.BtnGrande.Add_Click({
 })
 $ui.BtnVoltar.Add_Click({ Som 'clique'; Abrir-Pagina $script:Pag })
 $ui.ListaJogos.AddHandler([Windows.Controls.Primitives.ButtonBase]::ClickEvent,[Windows.RoutedEventHandler]{ param($s,$e) $id="$($e.OriginalSource.Tag)"; if ($id -and -not $script:Trab) { $global:Sync.JogoId=$id; $global:Sync.Modo='rec'; $global:Sync.TemModos=$false; Comecar 'opcoes' 'Opcoes-Do-Jogo' (Jogo-Atual).Nome } })
-$ui.BtnJogar.Add_Click({ $a=Como-Abrir (Jogo-Atual); if ($a) { try { Start-Process explorer.exe $a; Gravar "JOGAR: $((Jogo-Atual).Nome)"; $ui.TxtEtapa.Text='Abrindo o jogo.'; $win.WindowState='Minimized' } catch { $ui.TxtEtapa.Text="Não abriu: $($_.Exception.Message)" } } })
+$ui.BtnJogar.Add_Click({ $a=Como-Abrir (Jogo-Atual); if ($a) { try { Start-Process explorer.exe $a; Gravar "JOGAR: $((Jogo-Atual).Nome)"; $ui.TxtEtapa.Text=$(if ($script:Med.usar) {"Abrindo o jogo. O medidor aparece sozinho; F$($script:Med.tecla-111) liga e desliga."} else {'Abrindo o jogo.'}); $win.WindowState='Minimized' } catch { $ui.TxtEtapa.Text="Não abriu: $($_.Exception.Message)" } } })
 $ui.BtnOriginal.Add_Click({ if (-not $script:Trab) { Comecar 'voltarjogo' 'Restaurar-Jogo' 'Voltando como era' } })
 $ui.BtnNova.Add_Click({ if (-not $script:Trab) { Comecar 'novaversao' 'Baixar-Atualizacao' 'Atualizando o Destrava' } })
 $ui.TxtVersao.Content="versão $script:Versao"
@@ -2172,9 +2196,13 @@ $ui.BtnPontos.Add_Click({ Comecar 'pontos' 'Listar-Pontos' 'Lendo os pontos' })
 $ui.BtnCriarPonto.Add_Click({ Comecar 'novoponto' 'Novo-Ponto' 'Criando o ponto' })
 foreach ($m in $script:NomeModo.Keys) { $ui["Modo$m"].Tag=$m; $ui["Modo$m"].Add_Click({ if ($script:Trab) { return }; $global:Sync.Modo="$($this.Tag)"; Comecar 'opcoes' 'Opcoes-Do-Jogo' (Jogo-Atual).Nome }) }
 function Reabrir { Start-Process powershell -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File `"$arq`""; $win.Close() }
-foreach ($c in $script:Idiomas.Keys) { $ui["Lingua$c"].Tag=$c; $ui["Lingua$c"].IsEnabled=($c -ne (Idioma-Atual)); $ui["Lingua$c"].Add_Click({ try { Set-Content -LiteralPath $script:ArqIdioma -Value $this.Tag; Reabrir } catch { Gravar "Idioma: $($_.Exception.Message)" } }) }
-$ui["Tema$(Tema-Atual)"].IsEnabled=$false
-foreach ($n in $script:Temas.Keys) { $ui["Tema$n"].Add_Click({ try { Set-Content -LiteralPath $script:ArqTema -Value $this.Tag; Reabrir } catch { Gravar "Tema: $($_.Exception.Message)" } }) }
+foreach ($c in $script:Idiomas.Keys) { $ui["Lingua$c"].Tag=$c; $ui["Lingua$c"].IsEnabled=($c -ne (Idioma-Atual)); $ui["Lingua$c"].Add_Click({ try { Set-Content -LiteralPath $script:ArqIdioma -Value $this.Tag; $script:IdiomaAtual=$null; $script:Frases=$null; Mudar-Medidor; Reabrir } catch { Gravar "Idioma: $($_.Exception.Message)" } }) }
+foreach ($n in $script:Temas.Keys) { $ui["Tema$n"].Add_Click({ try { Trocar-Tema "$($this.Tag)"; Animar 'AnimFlash' } catch { Gravar "Tema: $($_.Exception.Message)" } }) }
+# medidor
+function Texto-Medidor { $m=$script:Med; $ui.MedUsar.Content=$(if ($m.usar) {'Ligado'} else {'Desligado'}); $ui.MedCanto.Content=@('Em cima, esquerda','Em cima, direita','Embaixo, esquerda','Embaixo, direita')[$m.canto]; $ui.MedTam.Content=@('Pequeno','Normal','Grande')[$m.tamanho]; $ui.MedTecla.Content="F$($m.tecla-111)"; foreach ($b in 'MedCanto','MedTam','MedTecla') { $ui[$b].Visibility=$(if ($m.usar) {'Visible'} else {'Collapsed'}) } }
+function Mudar-Medidor { try { Guardar-Medidor $script:Med } catch { Gravar "Medidor: $($_.Exception.Message)" }; Texto-Medidor; Som 'clique' }
+$script:Med=Ler-Medidor; Texto-Medidor
+$ui.MedUsar.Add_Click({ $script:Med.usar=1-[int]$script:Med.usar; Mudar-Medidor }); $ui.MedCanto.Add_Click({ $script:Med.canto=($script:Med.canto+1)%4; Mudar-Medidor }); $ui.MedTam.Add_Click({ $script:Med.tamanho=($script:Med.tamanho+1)%3; Mudar-Medidor }); $ui.MedTecla.Add_Click({ $script:Med.tecla=$(if ($script:Med.tecla -ge 121) {117} else {$script:Med.tecla+1}); Mudar-Medidor })
 $ui.BtnAchar.Add_Click({ if ($script:Trab) { return }; $d=New-Object Microsoft.Win32.OpenFileDialog; $d.Title=Tr 'Escolhe o programa que abre o jogo'; $d.Filter=Tr 'Jogo|*.exe'; if ($d.ShowDialog($win)) { try { $n=Adicionar-Jogo $d.FileName; Gravar "JOGO adicionado: $n | $($d.FileName)"; Comecar 'jogos' 'Achar-Jogos' "Colocando $n" } catch { $ui.TxtEtapa.Text=$_.Exception.Message } } })
 $ui.BtnBuscar.Add_Click({ Comecar 'novaversao' 'Baixar-Atualizacao' 'Buscando atualização' })
 $ui.BtnDesfazer2.Add_Click({ $ui.BtnDesfazer.RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.Primitives.ButtonBase]::ClickEvent)) })
@@ -2264,6 +2292,7 @@ $tm.Add_Tick({
         }
     } catch { if (-not $script:JaErrou) { $script:JaErrou=$true; Registrar "ERRO na tela: $($_.Exception.Message) $($_.ScriptStackTrace)" } }
 })
+if ((Tema-Atual) -ne 'Grafite') { Trocar-Tema (Tema-Atual) } else { $ui.TemaGrafite.IsEnabled=$false }
 Abrir-Pagina 'Jogo'
 $win.Add_ContentRendered({ Mostrar-Ultima; $tm.Start(); Acertar-Fundo; Gravar 'Destrava aberto.'; if ($JaLimpar) { $ui.AbaLimpar.IsChecked=$true; Abrir-Pagina 'Limpar'; Comecar 'limpar' 'Limpeza-Geral' 'Limpando o PC' } })
 [void]$win.ShowDialog()

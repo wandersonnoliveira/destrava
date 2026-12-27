@@ -20,10 +20,18 @@ public static class Vigia {
   static readonly Regex NaoEJogo = new Regex(@"^(explorer|chrome|msedge|firefox|opera|brave|vivaldi|obs64|obs32|discord|spotify|vlc|mpc-hc.*|mpv|potplayer.*|video\.ui|microsoft\.media.*|applicationframehost|searchapp|shellexperiencehost|startmenuexperiencehost|lockapp|logonui|textinputhost|powershell|pwsh|cmd|windowsterminal|mstsc|teamviewer.*|anydesk|parsec.*|claude|code|winword|excel|powerpnt|acrobat.*|photos|capcut.*|jianying.*|premiere.*|afterfx.*|resolve|photoshop|tikfinity.*|rainmeter|wallpaper.*|steam|steamwebhelper|.*launcher.*|.*crash.*|riotclient.*|eadesktop|socialclubhelper|galaxyclient|battle\.net|nvidia.*|steelseries.*|fifine.*|aula.*|youtube.*music.*|taskmgr|vigia|idle|telegram.*|whatsapp.*|slack|notion.*|zoom|ms-teams.*|teams|skype.*|devenv|unrealeditor|unity|blender|snippingtool|screenclippinghost|sumatrapdf|foxit.*|onenote.*|outlook.*|olk|thunderbird|vscodium|notepad.*|calculator.*|kodi|plex.*|stremio|netflix.*|disney.*|primevideo.*|amazon.*)$", RegexOptions.IgnoreCase);
   static readonly string[] Fundo = { "chrome","msedge","firefox","opera","brave","OneDrive","Teams","ms-teams","WINWORD","EXCEL","steamwebhelper","PhoneExperienceHost","AdobeARM","CCleaner64" };
 
+  // pastas dos jogos que o programa achou neste PC (uma por linha)
+  static string[] minhas = new string[0]; static DateTime minhasEm;
+  static void Pastas(string pasta) { try { string a = Path.Combine(pasta, "jogos_pastas.txt"); DateTime d = File.GetLastWriteTimeUtc(a); if (d != minhasEm) { minhasEm = d; minhas = File.Exists(a) ? File.ReadAllLines(a, Encoding.UTF8) : new string[0]; } } catch { } }
+  static bool Minha(string c) { if (c != null) foreach (string p in minhas) if (p.Trim().Length > 3 && c.StartsWith(p.Trim().TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)) return true; return false; }
+  // o medidor precisa de permissao do Windows pra contar quadros: roda por uma tarefa agendada propria
+  static void Medidor() { try { string a = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "medidor.txt"); if (!File.Exists(a) || File.ReadAllText(a).IndexOf("usar=1") < 0) return;
+    ProcessStartInfo i = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "schtasks.exe"), "/run /tn \"Turbo PC - Medidor\""); i.UseShellExecute = false; i.CreateNoWindow = true; using (Process p = Process.Start(i)) { } } catch { } }
+
   public static bool EhJogo(string nome, string caminho, bool telaCheia, int larg, int alt) {
     if (String.IsNullOrEmpty(nome) || NaoEJogo.IsMatch(nome)) return false;
     if (caminho != null && caminho.IndexOf(@"\Windows\", StringComparison.OrdinalIgnoreCase) == 2) return false;
-    if (caminho != null && Biblioteca.IsMatch(caminho)) return larg >= 800 && alt >= 600;
+    if (caminho != null && (Biblioteca.IsMatch(caminho) || Minha(caminho))) return larg >= 800 && alt >= 600;
     return telaCheia;
   }
   static string Caminho(uint pid) {
@@ -54,6 +62,7 @@ public static class Vigia {
       while (true) {
         try {
           if (jogo == 0) {
+            Pastas(pasta);
             uint pid; IntPtr h = GetForegroundWindow(); GetWindowThreadProcessId(h, out pid); bool sim = false; string nome = null;
             if (h != IntPtr.Zero && pid != 0) {
               using (Process p = Process.GetProcessById((int)pid)) nome = p.ProcessName;
@@ -61,7 +70,7 @@ public static class Vigia {
               if (GetWindowRect(h, out r) && GetMonitorInfo(MonitorFromWindow(h, 2), ref i))
                 sim = EhJogo(nome, Caminho(pid), (GetWindowLong(h, -16) & 0x00C00000) != 0x00C00000 && r.L <= i.mon.L && r.T <= i.mon.T && r.R >= i.mon.R && r.B >= i.mon.B, r.R - r.L, r.B - r.T);
             }
-            if (sim && suspeito == pid) { jogo = (int)pid; nomeJogo = nome; volta = 0; vistoEm = DateTime.Now; string cam = Caminho(pid); daBiblioteca = cam != null && Biblioteca.IsMatch(cam); Baixar(); Estado(pasta, nome); Log(pasta, "Jogo detectado: " + nome + ". Modo jogo ligado sozinho."); }
+            if (sim && suspeito == pid) { jogo = (int)pid; nomeJogo = nome; volta = 0; vistoEm = DateTime.Now; string cam = Caminho(pid); daBiblioteca = cam != null && (Biblioteca.IsMatch(cam) || Minha(cam)); Baixar(); Estado(pasta, nome + "\r\n" + jogo); Medidor(); Log(pasta, "Jogo detectado: " + nome + ". Modo jogo ligado sozinho."); }
             suspeito = sim ? pid : 0;
           } else if (!Vivo(jogo, nomeJogo)) { Voltar(); Estado(pasta, ""); Log(pasta, nomeJogo + " fechou. Tudo voltou ao normal."); jogo = 0; suspeito = 0; }
           else {
@@ -71,7 +80,7 @@ public static class Vigia {
             else if (++volta % 6 == 0) Baixar();
           }
         } catch { suspeito = 0; }
-        Thread.Sleep(5000);
+        Thread.Sleep(jogo == 0 ? 3000 : 5000);
       }
     }
   }

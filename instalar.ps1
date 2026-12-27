@@ -10,12 +10,12 @@ if (-not $atual -or -not (Test-Path -LiteralPath (Join-Path $atual 'turbo.ps1'))
 # ---- idioma ----
 $lingua="$(if ($atual) { Get-Content -LiteralPath (Join-Path $atual 'idioma.txt') -TotalCount 1 -ErrorAction SilentlyContinue })".Trim([char]0xFEFF,' ')
 if ($lingua -notin 'pt','en','es') { $lingua="$((Get-UICulture).TwoLetterISOLanguageName)"; if ($lingua -notin 'pt','en','es') { $lingua='en' } }
-$frases=@{}
+$textos=@{}
 function Ler-Lingua([string]$c) {
-    $script:lingua=$c; $script:frases=@{}; if ($c -eq 'pt') { return }
-    foreach ($a in (Join-Path $aqui "app\idiomas\$c.txt"),(Join-Path $aqui "idiomas\$c.txt")) { if (Test-Path -LiteralPath $a) { foreach ($x in [IO.File]::ReadAllLines($a)) { $q=$x.Split("`t"); if ($q.Count -eq 2) { $script:frases[$q[0]]=$q[1] } }; return } }
+    $script:lingua=$c; $script:textos=@{}; if ($c -eq 'pt') { return }
+    foreach ($a in (Join-Path $aqui "app\idiomas\$c.txt"),(Join-Path $aqui "idiomas\$c.txt")) { if (Test-Path -LiteralPath $a) { foreach ($x in [IO.File]::ReadAllLines($a)) { $q=$x.Split("`t"); if ($q.Count -eq 2) { $script:textos[$q[0]]=$q[1] } }; return } }
 }
-function T([string]$t,$um='',$dois='') { $v=$(if ($script:frases.ContainsKey($t)) {$script:frases[$t]} else {$t}); $v.Replace('\n',"`n").Replace('{1}',"$um").Replace('{2}',"$dois") }
+function T([string]$t,$um='',$dois='') { $v=$(if ($script:textos.ContainsKey($t)) {$script:textos[$t]} else {$t}); $v.Replace('\n',"`n").Replace('{1}',"$um").Replace('{2}',"$dois") }
 function Aviso([string]$t,$b='OK',$i='None') { [Windows.MessageBox]::Show($t,'Destrava',$b,$i) }
 Ler-Lingua $lingua
 # ---- pasta ----
@@ -87,7 +87,7 @@ if ($Remover) {
             . (Join-Path $dest 'turbo.ps1') -SemTela
             Com-Trava { Definir-Vigia $false; Energia-Normal; [void](Desfazer-Ajustes) }; $sobrou = Test-Path -LiteralPath $script:Backup
         }
-        foreach ($t in 'Turbo PC - Limpeza automatica','Turbo PC - Modo jogo automatico') { Unregister-ScheduledTask -TaskName $t -Confirm:$false -ErrorAction SilentlyContinue }
+        foreach ($t in 'Turbo PC - Limpeza automatica','Turbo PC - Modo jogo automatico','Turbo PC - Medidor') { Unregister-ScheduledTask -TaskName $t -Confirm:$false -ErrorAction SilentlyContinue }
         foreach ($p in [Environment]::GetFolderPath('Desktop'),[Environment]::GetFolderPath('Programs')) { Remove-Item -LiteralPath (Join-Path $p 'Destrava.lnk') -Force -ErrorAction SilentlyContinue }
         if ($sobrou) { [void](Aviso (T 'Alguns ajustes não voltaram. Deixei a pasta {1} com a lista deles.' $dest)); return }
         Parar-DaPasta $dest; Set-Location $env:SystemRoot; [Environment]::CurrentDirectory=$env:SystemRoot
@@ -104,7 +104,7 @@ try {
     if ($dest -ne $atual -and (Test-Path -LiteralPath $dest) -and @(Get-ChildItem -LiteralPath $dest -Force).Count) { throw (T 'A pasta {1} já existe e tem outras coisas dentro. Escolhe outra ou esvazia ela.' $dest) }
     Fechar-Aberto; Parar-DaPasta $dest; if ($atual) { Parar-DaPasta $atual }
     [void](New-Item -ItemType Directory -Path $dest -Force); Trancar-Pasta $dest
-    $doPrograma='turbo.ps1','tela.xaml','abrir.vbs','automatico.vbs','turbo.ico','vigia.cs','sinais.txt','clique.wav','comeco.wav','item.wav','pronto.wav','alerta.wav'
+    $doPrograma='turbo.ps1','tela.xaml','abrir.vbs','automatico.vbs','turbo.ico','vigia.cs','medidor.cs','sinais.txt','clique.wav','comeco.wav','item.wav','pronto.wav','alerta.wav'
     # mudou de pasta: leva junto preferencias, capas, copias dos jogos, quarentena e o que serve pra desfazer
     if ($atual -and $dest -ne $atual) {
         foreach ($i in @(Get-ChildItem -LiteralPath $atual -Force | Where-Object { $doPrograma -notcontains $_.Name -and $_.Name -notin 'vigia.exe','medidor.exe','destrava.ico','idiomas','baixados','instalar.ps1','DESINSTALAR.bat' })) { Copy-Item -LiteralPath $i.FullName -Destination $dest -Recurse -Force }
@@ -140,8 +140,12 @@ try {
     if (-not (Test-Path -LiteralPath $script:Freq)) { Definir-Automatico 7 } else { Definir-Automatico (Frequencia) }
     # o vigia e montado aqui mesmo, a partir do codigo aberto em vigia.cs
     try {
-    Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $dest 'vigia.cs'))) -OutputAssembly (Join-Path $dest 'vigia.exe') -OutputType WindowsApplication
+    Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $dest 'vigia.cs'))) -OutputAssembly (Join-Path $dest 'vigia.exe') -OutputType WindowsApplication -IgnoreWarnings
     if (-not (Get-ScheduledTask -TaskName $script:TarefaJogo -ErrorAction SilentlyContinue) -or (Vigia-Ligado)) { Definir-Vigia $true }
+    try {
+        Add-Type -TypeDefinition ([IO.File]::ReadAllText((Join-Path $dest 'medidor.cs'))) -ReferencedAssemblies System.Windows.Forms,System.Drawing -OutputAssembly (Join-Path $dest 'medidor.exe') -OutputType WindowsApplication -IgnoreWarnings
+        $script:IdiomaAtual=$null; $script:Frases=$null; Guardar-Medidor (Ler-Medidor); Criar-Tarefa-Medidor
+    } catch { Registrar "Medidor indisponível neste PC: $($_.Exception.Message)" }
     } catch { Registrar "Modo jogo automático indisponível neste PC: $($_.Exception.Message)" }
     Unregister-ScheduledTask -TaskName 'Turbo PC - Limpeza mensal' -Confirm:$false -ErrorAction SilentlyContinue
     Voltar-Antigos

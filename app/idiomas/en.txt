@@ -759,6 +759,23 @@ Placa-mãe	Motherboard
 {1} ajuste(s) de volta ao original.	{1} tweak(s) back to the original.
 Antes: CPU {1} (núcleo mais cheio {2}) RAM {3} Disco {4} Placa de vídeo {5} VRAM {6}	Before: CPU {1} (busiest core {2}) RAM {3} Drive {4} Graphics card {5} VRAM {6}
 Depois: CPU {1} (núcleo mais cheio {2}) RAM {3} Disco {4} Placa de vídeo {5} VRAM {6}	After: CPU {1} (busiest core {2}) RAM {3} Drive {4} Graphics card {5} VRAM {6}
+{1} liga e desliga o medidor	{1} turns the meter on and off
+Medidor desligado. {1} liga de novo	Meter off. {1} turns it back on
+Placa	GPU
+Quedas	Lows
+de	of
+Medidor na tela do jogo	On-screen game meter
+FPS, uso, temperatura e memória da placa, processador e RAM. Aparece sozinho quando o jogo abre.	FPS, graphics card usage, temperature and memory, processor and RAM. Shows up by itself when the game opens.
+Em cima, esquerda	Top left
+Em cima, direita	Top right
+Embaixo, esquerda	Bottom left
+Embaixo, direita	Bottom right
+Pequeno	Small
+Normal	Normal
+Grande	Large
+Desligado	Off
+Abrindo o jogo. O medidor aparece sozinho; {1} liga e desliga.	Opening the game. The meter shows up by itself; {1} turns it on and off.
+Escolhe a cara do programa. Muda na hora.	Pick the look of the program. It changes right away.
 Imagens|*.jpg;*.jpeg;*.png;*.bmp	Images|*.jpg;*.jpeg;*.png;*.bmp
 Jogo|*.exe	Game|*.exe
 Backup do Destrava|*.zip	Destrava backup|*.zip
