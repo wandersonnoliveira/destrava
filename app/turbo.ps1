@@ -28,8 +28,12 @@ function Tamanho([double]$b) {
 
 # ---------- LIMPEZA ----------
 # Nao entra em atalhos de pasta (junction/symlink) e ignora tudo com menos de 2 dias.
+# Cache de shader NUNCA e apagado: sem ele todo jogo remonta tudo na proxima abertura. Vale pra NVIDIA, AMD, Intel, DirectX, Steam e Vodka,
+# em qualquer lugar do disco, inclusive o antigo da NVIDIA que ficava dentro dos temporarios (Temp\NVIDIA Corporation\NV_Cache).
+$script:SoShader = '(?i)\\(DX(9|11|12)?Cache|DxcCache|GLCache|OglCache|VkCache|VulkanCache|NV_Cache|PerDriverVersion|D3DSCache|OptixCache|ComputeCache|app\.skuza\.vodka|[^\\]*(shader|pipeline|pso)[ _.-]?(pre)?cache[^\\]*)(\\|$)'
+function Eh-Shader([string]$c) { $c -match $script:SoShader }
 function Arquivos-Velhos([string]$raiz, [int]$dias = 2) {
-    if (-not $raiz -or -not (Test-Path -LiteralPath $raiz)) { return }
+    if (-not $raiz -or (Eh-Shader $raiz) -or -not (Test-Path -LiteralPath $raiz)) { return }
     $corte = (Get-Date).AddDays(-$dias)
     $fila = New-Object System.Collections.Queue
     $fila.Enqueue($raiz)
@@ -37,6 +41,7 @@ function Arquivos-Velhos([string]$raiz, [int]$dias = 2) {
         $dir = $fila.Dequeue()
         foreach ($i in @(Get-ChildItem -LiteralPath $dir -Force -ErrorAction SilentlyContinue)) {
             if ($i.Attributes -band [IO.FileAttributes]::ReparsePoint) { continue }
+            if (Eh-Shader $i.FullName) { continue }
             if ($i.PSIsContainer) { $fila.Enqueue($i.FullName) }
             elseif ($i.LastWriteTime -lt $corte -and $i.CreationTime -lt $corte) { $i }
         }
@@ -697,7 +702,7 @@ function Atender-Pedidos {
                 # so pasta de programa, um nivel abaixo dos lugares de programa, e vai pra Lixeira
                 $c=[Environment]::ExpandEnvironmentVariables($q.Valor)
                 $pais=@($env:ProgramData,$env:ProgramFiles,${env:ProgramFiles(x86)},$env:APPDATA,$env:LOCALAPPDATA) | Where-Object { $_ }
-                if ($pais -contains (Split-Path $c) -and (Split-Path $c -Leaf) -notmatch $script:DoSistema -and (Test-Path -LiteralPath $c)) {
+                if ($pais -contains (Split-Path $c) -and (Split-Path $c -Leaf) -notmatch $script:DoSistema -and -not (Eh-Shader $c) -and (Test-Path -LiteralPath $c)) {
                     Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$c\*" } | Stop-Process -Force -ErrorAction SilentlyContinue
                     Mandar-Lixeira $c; Registrar "Removido: $c (foi pra Lixeira)"
                 }
@@ -790,7 +795,7 @@ function Varrer-Discos {
         $i++; Etapa ([int](5 + 90*$i/$alvos.Count)) "Varrendo $($a[0])"
         $m = [TurboPC.Disco]::Medir($a[0])
         if ((Split-Path $a[0] -Leaf) -eq '$Recycle.Bin') { if ($m.Bytes -ge 100MB) { [void]$lix.Add($m) }; continue }
-        $sob = $a[1] -and $m.Bytes -ge 10MB -and $m.Ultima -lt (Get-Date).AddDays(-60) -and (Eh-Sobra (Split-Path $a[0] -Leaf) $con)
+        $sob = $a[1] -and -not (Eh-Shader $a[0]) -and $m.Bytes -ge 10MB -and $m.Ultima -lt (Get-Date).AddDays(-60) -and (Eh-Sobra (Split-Path $a[0] -Leaf) $con)
         # pasta com programa dentro ou muito grande: jogo sem instalador, nao e resto
         if ($sob -and ($m.Bytes -ge 5GB -or $m.Programas)) { $sob=$false }
         [void]$res.Add([pscustomobject]@{ Caminho=$a[0]; Bytes=[double]$m.Bytes; Ultima=$m.Ultima; Sobra=[bool]$sob })
@@ -903,8 +908,9 @@ function Buscar-Drivers {
         $id=$u.Identity.UpdateID; if ($visto[$id] -or -not (Driver-Serve $u) -or (Driver-Velho $u $tenho)) { continue }
         $visto[$id]=1; $u }); Tenho=$tenho; Falta=$falta }
 }
+$script:ArqDepois = Join-Path $script:Pasta 'driver_depois.txt'
 function Varrer-Drivers {
-    $global:Sync.SemOpcional=$false
+    $global:Sync.SemOpcional=$false; $global:Sync.Video=@()
     Etapa 10 'Lendo os drivers instalados'
     $o = New-Object System.Collections.ArrayList
     [void]$o.Add("DRIVERS $(Get-Date -Format 'dd/MM/yyyy HH:mm')"); [void]$o.Add(''); [void]$o.Add('INSTALADOS')
@@ -921,7 +927,7 @@ function Varrer-Drivers {
     $tenho=@{}; $falta=@{}
     try { $bd = Buscar-Drivers; $l = @($bd.Lista); if ($bd.Tenho) { $tenho = $bd.Tenho }; if ($bd.Falta) { $falta = $bd.Falta }; if ($global:Sync.SemOpcional) { $wu=$false } } catch { $wu=$false; Mostrar 'wu' 'Windows Update' "Não respondeu: $($_.Exception.Message)" 'Sem resposta' }
     [void]$o.Add(''); [void]$o.Add('NOVOS DISPONÍVEIS')
-    foreach ($u in $l) { [void]$o.Add("  $($u.DriverClass) | $($u.Title) | $($u.DriverVerDate)"); Mostrar $u.Identity.UpdateID "$(if ($u.DriverModel) { $u.DriverModel } else { $u.Title })" "$($u.DriverProvider), disponível: $(Dia-Br $u.DriverVerDate)" $(if ($falta["$($u.DriverHardwareID)".ToLower()]) {'Sem driver'} elseif ($tenho["$($u.DriverHardwareID)".ToLower()]) {'Desatualizado'} else {'Opcional'}) $true (-not ($falta["$($u.DriverHardwareID)".ToLower()] -or $tenho["$($u.DriverHardwareID)".ToLower()])) }
+    foreach ($u in $l) { $vd="$($u.DriverClass)" -match '^(Display|Video)'; if ($vd) { $global:Sync.Video=@($global:Sync.Video)+$u.Identity.UpdateID }; [void]$o.Add("  $($u.DriverClass) | $($u.Title) | $($u.DriverVerDate)"); Mostrar $u.Identity.UpdateID "$(if ($u.DriverModel) { $u.DriverModel } else { $u.Title })" "$($u.DriverProvider), disponível: $(Dia-Br $u.DriverVerDate)" $(if ($falta["$($u.DriverHardwareID)".ToLower()]) {'Sem driver'} elseif ($tenho["$($u.DriverHardwareID)".ToLower()]) {'Desatualizado'} else {'Opcional'}) $true ($vd -or -not ($falta["$($u.DriverHardwareID)".ToLower()] -or $tenho["$($u.DriverHardwareID)".ToLower()])) }
     $vistos=@{}
     foreach ($d in $ins) { if ($d.DeviceClass -in 'MEDIA','NET','BLUETOOTH','SYSTEM','USB','HDC','SCSIADAPTER','IMAGE','CAMERA','HIDCLASS','PORTS','XBOXCOMPOSITE','PRINTER' -and -not $vistos["$($d.DeviceName)"]) { $vistos["$($d.DeviceName)"]=1; Mostrar "i$($d.DeviceID)" $d.DeviceName "$($d.DriverProviderName) $($d.DriverVersion), de $(Dia-Br $(if ($d.DriverDate) { ([datetime]$d.DriverDate).ToUniversalTime() }))" 'Instalado' } }
     Set-Content -LiteralPath $script:Drv -Value $o -Encoding UTF8
@@ -931,6 +937,9 @@ function Varrer-Drivers {
     if ($tot) { 'Marca o que quer atualizar. Ele baixa e instala por aqui mesmo.' } elseif ($wu -and $nvOk) { 'Tudo em dia.' } else { 'Só consegui conferir uma parte. Tenta de novo depois.' }
 }
 function Atualizar-Drivers {
+    # so passa quem clicou no botao agora: nada agendado, nem a limpeza, consegue trocar driver
+    $ok1="$($global:Sync.DriverOk)"; $global:Sync.DriverOk=''; $temVideo=@($global:Sync.Escolha | Where-Object { $_ -eq 'nvidia' -or $global:Sync.Video -contains $_ }).Count -gt 0
+    if (-not $ok1 -or ($temVideo -and $ok1 -ne 'video')) { throw 'Driver só atualiza quando você clica e confirma.' }
     if (Get-Process -Name obs64 -ErrorAction SilentlyContinue) { throw 'Fecha o OBS primeiro. Atualizar driver no meio da live derruba tudo.' }
     $g=$null; try { $g=Ler-Gpu } catch {}
     if ($g -and $g[0] -ge 50) { throw 'Parece que tem jogo aberto. Fecha e tenta de novo.' }
@@ -961,7 +970,8 @@ function Atualizar-Drivers {
         try { if (Nv-Atualizar) { $ok++; $global:Sync.Reiniciar=$true } }
         catch { if ($_.Exception.Message -eq 'PARADO') { throw }; Mostrar 'nvidia' $null $_.Exception.Message 'Não instalou'; Gravar "NVIDIA não instalou: $($_.Exception.Message)" }
     }
-    $q=$quer.Count; Etapa 100 'Pronto'; "$ok de $q atualizado(s)."
+    if ($temVideo -and $ok) { Remove-Item -LiteralPath $script:ArqDepois -Force -ErrorAction SilentlyContinue }
+    $q=$quer.Count; Etapa 100 'Pronto'; "$ok de $q atualizado(s).$(if ($temVideo -and $ok) {' A primeira abertura de cada jogo vai demorar mais, por causa dos shaders.'})"
 }
 
 # ---------- NVIDIA (direto do servidor oficial) ----------
@@ -1004,7 +1014,7 @@ function Nv-Procurar {
     $global:NvDireto=$true
     $d = Nv-Escolher (Nv-Consultar $p) $n.Versao ([Environment]::OSVersion.Version.Build -ge 22000)
     if ($d) { $dt=$(try { ([datetime]::Parse($d.Data,[Globalization.CultureInfo]::InvariantCulture)).ToString('dd/MM/yyyy') } catch { $d.Data })
-        Mostrar 'nvidia' $n.Nome "Você tem o $($n.Versao). Novo: $($d.Versao), de $dt ($($d.Tamanho)). Ao atualizar você aceita a licença da NVIDIA." 'Desatualizado' $true; $d }
+        Mostrar 'nvidia' $n.Nome "Você tem o $($n.Versao). Novo: $($d.Versao), de $dt ($($d.Tamanho)). Ao atualizar você aceita a licença da NVIDIA." 'Desatualizado' $true $true; $d }
     else { Mostrar 'nvidia' $n.Nome "Instalado: $($n.Versao)" 'Atualizado' }
 }
 function Baixar-Arquivo([string]$url, [string]$destino, [string]$id) {
@@ -2036,7 +2046,7 @@ function Caixa([string]$t,[string]$tit='Destrava',$b='OK',$i='None') { [Windows.
 
 # ================= ATUALIZACAO ONLINE =================
 # versao.json diz qual e a versao nova e o sha256 do zip; versao.sig e a assinatura dele. Sem assinatura valida, nada e instalado.
-$script:Versao = '3.8'
+$script:Versao = '3.9'
 $script:ChavePublica = '<RSAKeyValue><Modulus>wlLjKOD8JUcEzf/B96eKZha7dj1VdNvM3/Va7/A6BOFithiZw2ou9fQR5K1OIiSxr93lVEthq+UT5dgxHEgC3i7RjQGzxYEXSKCyNvelnx8Jh8hYebYe86ZsjiI1AiQ0/yNQw6pHwuyhl09pSyIXYDKSlb4bMmWzl7lpbUBvXE0Db0fB4GqgIpzwIj/KpdUOovQ94RPuCut+sweQaG0JB4PUkE9w6GeOO/hC1z8T96lKFHxCFnkh1v3VBB/OloYCAP4qLRpIhyJ+Ckfd1RPLH7ysttb850RwC6TdB+nG6rUmgRWvskjnT/Of2YGRzr8jJgV3M9cuvomGMSBJQgLI/HeMgNXW3dGMBkAq0oSyLYzJhLBf7gNw/8st83mSTd37aekMcrRFdCyi5QWa+nccYHQcit1Cm9aWDvPP4a8CMFA4eEgGRECpQn5+P6T8Tlk8mIngJl+c1B5l1gJs7PRrP5+2AC8+XYKMuYZfYO38e2yP7zDnn3PBzMIdOHaiJl4b</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>'
 function Repo-Online { $a=Join-Path $script:Pasta 'repo.txt'; if (Test-Path -LiteralPath $a) { $r="$(Get-Content -LiteralPath $a -TotalCount 1)".Trim([char]0xFEFF,' '); if ($r -match '^[\w.-]+/[\w.-]+$') { $r } } }
 function Pegar-Online([string]$n) {
@@ -2109,7 +2119,7 @@ try {
 Carregar-Nativo
 # identidade propria: na barra de tarefas aparece o icone do programa, nao o do PowerShell
 try { Add-Type -Namespace TurboPC -Name Identidade -MemberDefinition '[DllImport("shell32.dll", CharSet=CharSet.Unicode)] public static extern int SetCurrentProcessExplicitAppUserModelID(string id);'; $script:IdOk=[TurboPC.Identidade]::SetCurrentProcessExplicitAppUserModelID('Destrava.Programa') } catch { Gravar "Identidade: $($_.Exception.Message)" }
-$global:Sync = [hashtable]::Synchronized(@{ Pct=0; Etapa=''; Msgs=([System.Collections.Queue]::Synchronized((New-Object System.Collections.Queue))); M=$null; Fim=$false; Reiniciar=$false; Resultado=$null; Drivers=0; Escolha=@(); Parar=$false; Parcial=$false; SemOpcional=$false; Instalando=$false; Erro=$null; Pausa=$false; Virus=@{}; Jogos=@(); JogoId=''; TemCopia=$false; Nota=$null; Modo='rec'; TemModos=$false; VisualOk=$false; VisualLigado=$false; VisualAtual=''; VisualVal=@{}; Instalar=$null; Nova=$null; NivelPc=$null })
+$global:Sync = [hashtable]::Synchronized(@{ Pct=0; Etapa=''; Msgs=([System.Collections.Queue]::Synchronized((New-Object System.Collections.Queue))); M=$null; Fim=$false; Reiniciar=$false; Resultado=$null; Drivers=0; DriverOk=''; Video=@(); Escolha=@(); Parar=$false; Parcial=$false; SemOpcional=$false; Instalando=$false; Erro=$null; Pausa=$false; Virus=@{}; Jogos=@(); JogoId=''; TemCopia=$false; Nota=$null; Modo='rec'; TemModos=$false; VisualOk=$false; VisualLigado=$false; VisualAtual=''; VisualVal=@{}; Instalar=$null; Nova=$null; NivelPc=$null })
 $arq = Join-Path $script:Pasta 'turbo.ps1'
 $xaml = Tr-Tela ([IO.File]::ReadAllText((Join-Path $script:Pasta 'tela.xaml'), [Text.Encoding]::UTF8))
 $win = [Windows.Markup.XamlReader]::Parse($xaml)
@@ -2148,9 +2158,9 @@ function Mostrar-Ultima {
 }
 $Paginas=@{
     Jogo=@{ B='LIBERAR'; T='Modo jogo'; S='Liga sozinho quando você abre um jogo. O botão é só pra quando sentir o PC engasgar.'; L='Fecha o que está aberto à toa','Poupa jogo, OBS, microfone e Discord em call','Mostra onde está o gargalo'; Q='jogo'; C='Ligar-Turbo'; W='Liberando o PC' }
-    Limpar=@{ B='LIMPAR'; T='Limpeza geral'; S='Um clique e ele deixa o Windows só com o essencial.'; L='Remove Cortana, Skype, Mapas, Clima, Paciência e parecidos','Desliga serviços e propagandas que rodam escondidos','Apaga lixo e versões velhas do Windows','Não toca em jogos, gravações nem documentos'; Q='limpar'; C='Limpeza-Geral'; W='Limpando o PC' }
+    Limpar=@{ B='LIMPAR'; T='Limpeza geral'; S='Um clique e ele deixa o Windows só com o essencial.'; L='Remove Cortana, Skype, Mapas, Clima, Paciência e parecidos','Desliga serviços e propagandas que rodam escondidos','Apaga lixo e versões velhas do Windows','Não mexe em jogo, gravação, documento nem cache de shader'; Q='limpar'; C='Limpeza-Geral'; W='Limpando o PC' }
     Discos=@{ B='VARRER'; T='Varrer discos'; S='Olha o C:, o D: e os outros discos atrás de coisa perdida.'; L='Acha restos de programas que você já tirou','Mostra as maiores pastas','Só mostra. Nada é apagado aqui'; Q='varrer'; C='Varrer-Discos'; W='Varrendo os discos' }
-    Drivers=@{ B='PROCURAR'; T='Drivers'; S='Placa de vídeo, som, rede e o resto, da fonte oficial.'; L='Mostra o que está desatualizado','Você marca, ele baixa e instala por aqui','Só fonte oficial e com assinatura conferida','Não atualiza durante jogo ou live: a tela pode piscar'; Q='drivers'; C='Varrer-Drivers'; W='Procurando drivers' }
+    Drivers=@{ B='PROCURAR'; T='Drivers'; S='Placa de vídeo, som, rede e o resto, da fonte oficial.'; L='Mostra o que está desatualizado','Você marca, ele baixa e instala por aqui','Só fonte oficial e com assinatura conferida','Nunca atualiza sozinho: só quando você clica e confirma'; Q='drivers'; C='Varrer-Drivers'; W='Procurando drivers' }
     Jogos=@{ B='PROCURAR'; T='Meus jogos'; S='Acha os jogos deste PC e mostra o que melhora cada um, de acordo com a sua placa.'; L='Steam, Epic, GOG, EA, Ubisoft, Riot e jogo solto no disco','Baixa só o que pesa, e só se o seu PC precisar','Guarda a configuração original pra voltar quando quiser'; Q='jogos'; C='Achar-Jogos'; W='Procurando jogos' }
     Equip=@{ B='VER'; T='Equipamentos'; S='Tudo o que tem dentro do seu PC, com marca e modelo.'; L='Placa de vídeo, placa-mãe, processador, memória, discos e monitor','Avisa se a memória está lenta, se o monitor está abaixo do que aguenta e outras perdas'; Q='equip'; C='Ver-Equipamentos'; W='Lendo o PC' }
     Virus=@{ B='PROCURAR'; T='Procurar vírus'; S='Vírus, minerador e ladrão de senha, mesmo com o antivírus desligado.'; L='Olha o que está aberto e o que abre com o Windows','Explica o tipo de ameaça em português','Você marca o que quer tirar, e ele força a remoção','O que sai fica preso e dá pra devolver'; Q='virus'; C='Procurar-Virus'; W='Procurando vírus' }
@@ -2179,6 +2189,7 @@ function Abrir-Pagina($p) {
     if ($p -eq 'Jogo' -and $script:JogoLigado) { $ui.TxtGrande.Text='DESLIGAR'; $ui.TitPag.Text='Modo jogo ligado'; $ui.SubPag.Text='Parou de jogar? Desliga pra voltar ao normal.' }
     $ui.ChkAuto.Visibility=$(if ($p -eq 'Jogo') {'Visible'} else {'Collapsed'})
     $ui.ChkFundo.Visibility=$(if ($p -eq 'Virus') {'Visible'} else {'Collapsed'}); $ui.BtnUltimo.Visibility=$(if ($p -eq 'Virus' -and (Tem-Ultimo)) {'Visible'} else {'Collapsed'}); $ui.BtnQuar.Visibility=$(if ($p -eq 'Virus' -and @(Ler-Quarentena).Count) {'Visible'} else {'Collapsed'})
+    if ($p -eq 'Drivers' -and (Test-Path -LiteralPath $script:ArqDepois)) { $ui.SubPag.Text='Você deixou a placa de vídeo pra depois. Só atualiza quando não for jogar nem abrir live.' }
     $ui.PainelTrab.Visibility='Collapsed'; $ui.PainelInicio.Visibility='Visible'; Animar 'AnimEntrar'
 }
 $script:Linhas = New-Object 'System.Collections.ObjectModel.ObservableCollection[object]'
@@ -2354,8 +2365,15 @@ $ui.BtnAtualizar.Add_Click({
         if ((Caixa "Remover $($ids.Count) item(ns) marcado(s)?`n`nO programa é fechado na hora e fica preso na quarentena. Se for alarme falso, dá pra devolver." 'Remover' 'YesNo' 'Warning') -ne 'Yes') { return }
         $global:Sync.Escolha=$ids; Comecar 'remover' 'Remover-Ameacas' 'Removendo'; return
     }
-    $global:Sync.Escolha=$ids; Comecar 'atualizar' 'Atualizar-Drivers' 'Atualizando os drivers'
+    if ($script:Acao -ne 'atualizar') { return }
+    $script:IdsDriver=$ids; $v=@($script:Linhas | Where-Object { $ids -contains $_.Id -and ($_.Id -eq 'nvidia' -or $global:Sync.Video -contains $_.Id) })
+    if ($v.Count) { $ui.AvisoQual.Text="$($v[0].Nome)"; $ui.Aviso.Visibility='Visible'; [void]$ui.AvisoDepois.Focus(); Som 'alerta'; return }
+    $global:Sync.DriverOk='outros'; $global:Sync.Escolha=$ids; Comecar 'atualizar' 'Atualizar-Drivers' 'Atualizando os drivers'
 })
+$ui.AvisoSim.Add_Click({ $ui.Aviso.Visibility='Collapsed'; if ($script:Trab) { return }; Gravar 'Driver de vídeo: a pessoa leu o aviso e mandou atualizar'; $global:Sync.DriverOk='video'; $global:Sync.Escolha=$script:IdsDriver; Comecar 'atualizar' 'Atualizar-Drivers' 'Atualizando os drivers' })
+$ui.AvisoNao.Add_Click({ $ui.Aviso.Visibility='Collapsed'; Som 'clique'; $ui.TxtEtapa.Text='Cancelado. Nenhum driver foi trocado.' })
+$ui.AvisoDepois.Add_Click({ $ui.Aviso.Visibility='Collapsed'; Som 'clique'; try { Set-Content -LiteralPath $script:ArqDepois -Value (Get-Date -Format 'yyyy-MM-dd') } catch {}; $ui.TxtEtapa.Text='Ficou pra depois. Nenhum driver foi trocado. Quando for uma boa hora, volta aqui em Drivers.' })
+$win.Add_PreviewKeyDown({ param($s,$e) if ("$($ui.Aviso.Visibility)" -eq 'Visible' -and "$($e.Key)" -eq 'Escape') { $ui.Aviso.Visibility='Collapsed'; $e.Handled=$true } })
 $script:CodDesfazer='$n=Desfazer-Ajustes; $Sync.Reiniciar=[bool]$n; Etapa 100 ""; "$n ajuste(s) de volta ao original."'
 $ui.BtnDesfazer.Add_Click({
     if ((Caixa "Voltar todos os ajustes do Windows como eram antes?`n`nArquivos apagados e apps removidos não voltam por aqui." 'Desfazer' 'YesNo' 'Question') -eq 'Yes') {

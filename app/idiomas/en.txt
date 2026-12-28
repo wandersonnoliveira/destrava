@@ -828,6 +828,17 @@ No Minecraft o visual vem de shader próprio (Iris ou OptiFine). O ReShade não 
 Este jogo tem proteção contra trapaça na pasta dele. O filtro pode dar banimento, então aqui eu não coloco.	This game has anti-cheat in its folder. The filter could get you banned, so I do not add it here.
 Visual do jogo	Game look
 No {1}, o filtro é só pro modo história.\n\nNo online ele pode dar banimento. Antes de entrar no online, desativa ele aqui.\n\nNo iniciador da Rockstar, desliga o BattlEye pra jogar a história com o filtro.\n\nAtivar?	In {1}, the filter is for story mode only.\n\nOnline it could get you banned. Before going online, deactivate it here.\n\nIn the Rockstar launcher, turn off BattlEye to play the story with the filter.\n\nActivate?
+Antes de trocar o driver da placa de vídeo	Before changing the graphics driver
+Depois de atualizar, seus jogos vão recompilar os shaders. A primeira abertura pode demorar bastante e pode engasgar no começo. Não faça isso perto de jogar ou de abrir live.	After updating, your games will recompile their shaders. The first launch can take a long time and may stutter at the start. Do not do this right before playing or going live.
+Atualizar agora	Update now
+Deixar pra depois	Leave for later
+Cancelado. Nenhum driver foi trocado.	Canceled. No driver was changed.
+Ficou pra depois. Nenhum driver foi trocado. Quando for uma boa hora, volta aqui em Drivers.	Left for later. No driver was changed. When it is a good time, come back here to Drivers.
+Você deixou a placa de vídeo pra depois. Só atualiza quando não for jogar nem abrir live.	You left the graphics card for later. Only update when you are not about to play or go live.
+Nunca atualiza sozinho: só quando você clica e confirma	Never updates by itself: only when you click and confirm
+Não mexe em jogo, gravação, documento nem cache de shader	Does not touch games, recordings, documents or the shader cache
+Driver só atualiza quando você clica e confirma.	Drivers only update when you click and confirm.
+{1} de {2} atualizado(s). A primeira abertura de cada jogo vai demorar mais, por causa dos shaders.	{1} of {2} updated. The first launch of each game will take longer because of the shaders.
 Imagens|*.jpg;*.jpeg;*.png;*.bmp	Images|*.jpg;*.jpeg;*.png;*.bmp
 Jogo|*.exe	Game|*.exe
 Backup do Destrava|*.zip	Destrava backup|*.zip

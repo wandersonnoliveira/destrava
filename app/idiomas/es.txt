@@ -828,6 +828,17 @@ No Minecraft o visual vem de shader próprio (Iris ou OptiFine). O ReShade não 
 Este jogo tem proteção contra trapaça na pasta dele. O filtro pode dar banimento, então aqui eu não coloco.	Este juego tiene protección antitrampas en su carpeta. El filtro puede causar un baneo, así que aquí no lo pongo.
 Visual do jogo	Aspecto del juego
 No {1}, o filtro é só pro modo história.\n\nNo online ele pode dar banimento. Antes de entrar no online, desativa ele aqui.\n\nNo iniciador da Rockstar, desliga o BattlEye pra jogar a história com o filtro.\n\nAtivar?	En {1}, el filtro es solo para el modo historia.\n\nEn el online puede causar un baneo. Antes de entrar al online, desactívalo aquí.\n\nEn el lanzador de Rockstar, desactiva BattlEye para jugar la historia con el filtro.\n\n¿Activar?
+Antes de trocar o driver da placa de vídeo	Antes de cambiar el driver de la tarjeta gráfica
+Depois de atualizar, seus jogos vão recompilar os shaders. A primeira abertura pode demorar bastante e pode engasgar no começo. Não faça isso perto de jogar ou de abrir live.	Después de actualizar, tus juegos van a recompilar los shaders. La primera vez que los abras puede tardar bastante y puede ir a tirones al principio. No lo hagas justo antes de jugar o de abrir directo.
+Atualizar agora	Actualizar ahora
+Deixar pra depois	Dejar para después
+Cancelado. Nenhum driver foi trocado.	Cancelado. No se cambió ningún driver.
+Ficou pra depois. Nenhum driver foi trocado. Quando for uma boa hora, volta aqui em Drivers.	Quedó para después. No se cambió ningún driver. Cuando sea buen momento, vuelve aquí a Drivers.
+Você deixou a placa de vídeo pra depois. Só atualiza quando não for jogar nem abrir live.	Dejaste la tarjeta gráfica para después. Actualiza solo cuando no vayas a jugar ni abrir directo.
+Nunca atualiza sozinho: só quando você clica e confirma	Nunca actualiza solo: solo cuando haces clic y confirmas
+Não mexe em jogo, gravação, documento nem cache de shader	No toca juegos, grabaciones, documentos ni la caché de shaders
+Driver só atualiza quando você clica e confirma.	Los drivers solo se actualizan cuando haces clic y confirmas.
+{1} de {2} atualizado(s). A primeira abertura de cada jogo vai demorar mais, por causa dos shaders.	{1} de {2} actualizado(s). La primera vez que abras cada juego tardará más, por los shaders.
 Imagens|*.jpg;*.jpeg;*.png;*.bmp	Imágenes|*.jpg;*.jpeg;*.png;*.bmp
 Jogo|*.exe	Juego|*.exe
 Backup do Destrava|*.zip	Copia de Destrava|*.zip
